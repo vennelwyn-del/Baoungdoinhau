@@ -43,7 +43,7 @@ window.CHAR_LIST = [
     creator: "Rz",
     tags: ["#Character", "#BL", "#R21+", "#Slowburn", "User Top", "Char bot", "#Slice of life", "#BL", "#BG", "#Tình cảm"],
     lore: '“Chưa từng sợ tôi, vậy từng ham muốn tôi chưa? ... Nhưng nhớ cho kỹ: đừng thương tôi. Không thì ngay cả cơ hội gặp nhau cũng không thể.”',
-    img: "./assets/Chars/Chuthualuc/01.png",
+    img: "./assets/Chars/Chuthualuc/chuthualuc.png",
     imgSource: "https://tensor.art/images/1073303916919160040?post_id=1073303905107988156&source_id=v1.QVLndiDCjNrHhNyp15kgIZc18GvoEOWpCvGCKxrTm2g",
     webLink: "https://vennelwyn-del.github.io/chuthualuc-rz/",
     ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221rtYc0poROsaOiXD-LscQ2w4x7CiTGH9y%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
