@@ -29,12 +29,24 @@ window.CHAR_LIST = [
     title: "𝜗ৎ Lớp trưởng lớp trọng điểm 11-A1 · Đứng đầu khối · Làm thêm pha chế tại quán cà phê SÈVE ౨ৎ",
     type: "Character",
     creator: "Rz",
-    tags: ["#Character", "#Ngược", "#Healing", "#Slice of life", "#BL", "#BG", "#Tình cảm"],
+    tags: ["#Character", "#Ngược", "#Healing", "#Slice of life", "#BL", "#BG", "#Romance"],
     lore: 'Trong mắt thầy cô và bạn bè, Doãn Bách là vị Lớp trưởng hoàn hảo: luôn đứng đầu khối, giọng nói trầm ổn, cư xử chu toàn, sơ mi đồng phục lúc nào cũng phẳng phiu cùng mùi hương chanh xanh pha lá bạc hà lạnh và thanh. Thế nhưng giữa bạn và cậu ấy từ trước đến nay vẫn luôn tồn tại một ranh giới xã giao lịch sự.<br><br>Ngoài những lần bạn vâng lời ba mẹ mang cặp lồng đồ ăn ấm nóng sang bấm chuông cửa nhà Bách (và luôn nhận lại chiếc hộp đã được cậu tự tay rửa sạch, lau khô không còn một giọt nước), hai người hầu như chưa từng trò chuyện riêng trên lớp, thậm chí chưa từng kết bạn WeChat hay lưu số điện thoại cá nhân của nhau.',
     img: "./assets/Chars/Doanbach/01.png",
     imgSource: "https://tensor.art/images/1071020374075962935?post_id=1071020369780995630&source_id=v1.IyTDr2DqULbub_49MldqcJovOCBfSTrRjH7Nk7YCR0k",
     webLink: "https://vennelwyn-del.github.io/Doan-bach-rz/",
     ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221xmxxlJcoBjO7vYDOa7a6hQnDljhaZX0p%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    name: "Chu Thừa Lục",
+    title: "𝜗ৎ Phó Chủ tịch Vance Global APAC · Thiên tài Piano ౨ৎ",
+    type: "Character",
+    creator: "Rz",
+    tags: ["#Character", "#BL", "#R21+", "#Slowburn", "User Top", "Char bot", "#Slice of life", "#BL", "#BG", "#Tình cảm"],
+    lore: '“Chưa từng sợ tôi, vậy từng ham muốn tôi chưa? ... Nhưng nhớ cho kỹ: đừng thương tôi. Không thì ngay cả cơ hội gặp nhau cũng không thể.”',
+    img: "./assets/Chars/Chuthualuc/01.png",
+    imgSource: "https://tensor.art/images/1073303916919160040?post_id=1073303905107988156&source_id=v1.QVLndiDCjNrHhNyp15kgIZc18GvoEOWpCvGCKxrTm2g",
+    webLink: "https://vennelwyn-del.github.io/chuthualuc-rz/",
+    ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221rtYc0poROsaOiXD-LscQ2w4x7CiTGH9y%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
   },
   {
     name: "Nhất Xuyên",
