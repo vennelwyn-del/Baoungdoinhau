@@ -41,7 +41,7 @@ window.CHAR_LIST = [
     title: "𝜗ৎ Phó Chủ tịch Vance Global APAC · Thiên tài Piano ౨ৎ",
     type: "Character",
     creator: "Rz",
-    tags: ["#Character", "#R18+", "#Slowburn", "User Top", "#Slice of life", "#BL", "#Romance"],
+    tags: ["#Character", "#R18+", "#Slowburn", "#User Top", "#Slice of life", "#BL", "#Romance"],
     lore: '“Chưa từng sợ tôi, vậy từng ham muốn tôi chưa? ... Nhưng nhớ cho kỹ: đừng thương tôi. Không thì ngay cả cơ hội gặp nhau cũng không thể.”',
     img: "./assets/Chars/Chuthualuc/chuthualuc.png",
     imgSource: "https://tensor.art/images/1073303916919160040?post_id=1073303905107988156&source_id=v1.QVLndiDCjNrHhNyp15kgIZc18GvoEOWpCvGCKxrTm2g",
