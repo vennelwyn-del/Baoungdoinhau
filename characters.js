@@ -59,5 +59,16 @@ window.CHAR_LIST = [
     imgSource: "https://opengen.ai/image/",
     webLink: "https://vennelwyn-del.github.io/-Nhat-Xuyen-/",
     ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221hmLAGWwYaJwhFgJy6T278FRbFWy49_c6%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  }, 
+  {
+    name: "M.E.G.",
+    title: "Backrooks Terminal V2.4.", 
+    type: "Open World",creator: "SD.", 
+    tags: ["#Open World", "#Backrooms", "#Horror", "#Survival"],
+    lore: "Bạn vừa no-clip ra khỏi thực tại. Chào mừng đến Level 0<br><br>Mùi thảm ẩm mốc. Ánh đèn huỳnh quang ù ù không bao giờ tắt. Những hành lang vàng vô tận, và không ai biết lối ra nằm ở đâu.<br><br>Đây là thế giới mở Backrooms nơi bạn không đọc truyện của người khác. Bạn là nhân vật chính.<br><br>Đây là thế giới mở Backrooms nơi bạn không đọc truyện của người khác. Bạn là nhân vật chính.", 
+    img: "./assets/OPW/Backrooms.jpg", 
+    imgLink: "https://chatgpt.com/?utm_source=google&utm_medium=paid_search&c_id=22196290286&c_agid=176486813258&c_crid=792780730552&c_kwid=kwd-1927051708782&c_ims=&c_pms=9265095&c_nw=g&c_dvc=m&gad_source=1&gad_campaignid=22196290286&gbraid=0AAAAA-I0E5d4lcraHA9QAaaAb6zhfNxkc&gclid=Cj0KCQiAic_YBhDZARIsAK9OqTuP05wuU8KQ36pn9jQZGOJX-Ei58cTAHobS5IRZ6mMwuewZPgVVJxwaArccEALw_wcB", 
+    webLink: "https://salvinolombardi.github.io/BACKROOM-TERMINAL/", 
+    ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2219LrklaWd9vqczCTUMvFNN9QK6OPGzKkL%22%5D,%22action%22:%22open%22,%22userId%22:%22107971835660775466235%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing", 
   }
 ];
