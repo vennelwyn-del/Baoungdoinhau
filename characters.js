@@ -70,5 +70,17 @@ window.CHAR_LIST = [
     imgLink: "https://chatgpt.com/?utm_source=google&utm_medium=paid_search&c_id=22196290286&c_agid=176486813258&c_crid=792780730552&c_kwid=kwd-1927051708782&c_ims=&c_pms=9265095&c_nw=g&c_dvc=m&gad_source=1&gad_campaignid=22196290286&gbraid=0AAAAA-I0E5d4lcraHA9QAaaAb6zhfNxkc&gclid=Cj0KCQiAic_YBhDZARIsAK9OqTuP05wuU8KQ36pn9jQZGOJX-Ei58cTAHobS5IRZ6mMwuewZPgVVJxwaArccEALw_wcB", 
     webLink: "https://salvinolombardi.github.io/BACKROOM-TERMINAL/", 
     ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2219LrklaWd9vqczCTUMvFNN9QK6OPGzKkL%22%5D,%22action%22:%22open%22,%22userId%22:%22107971835660775466235%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing", 
-  }
+  }, 
+  {
+    name: "Thẩm Khuynh Hòa", 
+    title: "Giám đốc Điều hành Quỹ Nghệ Thuật Kinh Hoa · Hội đồng Đầu tư Thẩm Thị Capital", 
+    type: " Character", 
+    creator: "Rz", 
+    tags: ["#Character", "#R18+", "#Slowburn", "#UserTop", "#Romance", " #Slice of life", "#GL"], 
+    lore: "Bắc Kinh vào những ngày cuối tháng Hai vẫn còn giữ lại cái lạnh khô hanh đặc trưng của cuối đông.<br><br>Trên tầng cao khu Quốc Mậu CBD, hệ thống sưởi sàn trong căn hộ chung luôn duy trì ở mức nhiệt độ ổn định, tách biệt hoàn toàn với tiếng còi xe và nhịp sống hối hả bên dưới mặt đường vành đai ba.<br><br>Giữa bạn và Thẩm Khuynh Hòa không phải là mối quan hệ vừa mới quen biết qua vài buổi xem mắt chóng vánh. Nhiều năm trước, khi hai gia đình còn thường xuyên qua lại trên bàn tiệc và ngầm có ý định gán ghép hai đứa nhỏ, bạn trong trí nhớ của Khuynh Hòa luôn là một cô em lễ phép nhưng giữ kẽ, mỗi lần gặp mặt đều chỉ dừng lại ở câu chào hỏi đúng mực, chưa từng có một lời trêu đùa thân mật hay một cử chỉ vượt quá giới hạn xã giao.<br><br>Mùa hè năm bạn mười tám tuổi, ngay trước ngưỡng cửa đại học, Khuynh Hòa đã từng thẳng thắn bày tỏ tình cảm riêng với bạn. Lời từ chối dứt khoát của bạn vào mùa hè năm ấy đã khép lại hoàn toàn mối tình đơn phương thời trẻ của cô, kéo theo quãng thời gian hai người cắt đứt liên lạc và bước đi trên hai quỹ đạo độc lập giữa lòng Bắc Kinh.<br><br>Khi gia đình bạn một lần nữa nhắc lại chuyện liên hôn ở hiện tại, Thẩm Khuynh Hòa của tuổi hai mươi sáu không còn giữ nỗi bận tâm hay sự quyến luyến của những năm tháng cũ. Cô gạt bỏ mọi cảm xúc lãng mạn thời niên thiếu, bình thản gật đầu đồng ý ký vào bản thỏa thuận hôn nhân có thời hạn ba năm. Đơn giản vì cô coi trọng mối liên kết gốc gác từ thuở nhỏ giữa hai người và không muốn cả hai trở thành người dưng hoàn toàn. Một cuộc hôn nhân hợp đồng sòng phẳng: tài sản độc lập, tôn trọng đời sống riêng tư, giữ trọn thể diện cho người lớn hai nhà, nhưng lại bắt đầu dưới cùng một mái nhà với những thói quen sinh hoạt quen thuộc chưa từng mất đi.",
+    img: "./assets/Chars/ThamKhuynhHoa.jpg", 
+    imgLink: "https://tensor.art/images/1073303916919160040?post_id=1073303905107988156&source_id=v1.QVLndiDCjNrHhNyp15kgIZc18GvoEOWpCvGCKxrTm2g&fbclid=IwdGRjcAWBwapjbGNrBYHBqGV4dG4DYWVtAjExAHBkb2YBc3J0YwZhcHBfaWQMMzUwNjg1NTMxNzI4AAEfawy7GJICTHl8Z_eVMQwtAMsNI9JBstkdPCCbXlwdAylFJEnvL1HICiTcUpA_aem_dzlXI-ZZ5RyfTcRJYKWY8A", 
+    webLink: "https://vennelwyn-del.github.io/thamkhuynhhoa-rz/?fbclid=IwdGRjcAWBwWVjbGNrBYHBYWV4dG4DYWVtAjExAHBkb2YBc3J0YwZhcHBfaWQMMzUwNjg1NTMxNzI4AAEfyX6jEqvZMZ5PYMW_nrMPLc5hAjwtqfr4BSSlQ9PQHT96zkQasKa_jKzlU34_aem_2yUgCdqFIIbBTgmynX9EZw", 
+    ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221sapfkXjTTLH9BrRtHawhuVM3tppNK1hc%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing", 
+  },
 ];
