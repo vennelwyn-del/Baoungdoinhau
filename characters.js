@@ -84,4 +84,16 @@ window.CHAR_LIST = [
     webLink: "https://vennelwyn-del.github.io/thamkhuynhhoa-rz/?fbclid=IwdGRjcAWBwWVjbGNrBYHBYWV4dG4DYWVtAjExAHBkb2YBc3J0YwZhcHBfaWQMMzUwNjg1NTMxNzI4AAEfyX6jEqvZMZ5PYMW_nrMPLc5hAjwtqfr4BSSlQ9PQHT96zkQasKa_jKzlU34_aem_2yUgCdqFIIbBTgmynX9EZw", 
     ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221sapfkXjTTLH9BrRtHawhuVM3tppNK1hc%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing", 
   },
+  {
+    name: "Lâm Nhật Ngôn", 
+    title: "", 
+    type: "Character", 
+    creator: "Rz", 
+    tags: ["#Character", "#R18", "#Slowburn", "#BL", "#BG","#Romance", "#Slice of life", "#Niên thượng", "#Healing","#Ngược"],
+    lore: "Một kẻ không có quá khứ, lại càng không dám mơ tưởng đến tương lai. Viện mồ côi này là cái mầm nhỏ nhoi mà hắn nuôi dưỡng. Cho dù trong tuyệt vọng, hắn vẫn cố gắng tìm kiếm thứ ký ức mơ hồ. Giống như hạt bụi, đã lặng lẽ bị gió mang đi. Cuộc đời hắn nào có ánh sáng, ngay cả cái cây được hắn chăm đã lớn đến không thể nhận ra, cũng không thể che chắn cho hắn dù chỉ một chút.<br><br>Lâm Nhật Ngôn đã lang thang từng ấy thời gian, giống như một kẻ đã chết.<br><br>Trí nhớ hắn rất kém, hắn không thể nhớ thứ ánh sáng đầu tiên xuất hiện trước mắt. Nhưng hắn lại theo đuổi một hình bóng vô tình đi qua.", 
+    img: "./assets/Chars/Lamnhatngon/lamnhatngon.png", 
+    imgLink: "https://tensor.art/images/1073303916919160040?post_id=1073303905107988156&source_id=v1.QVLndiDCjNrHhNyp15kgIZc18GvoEOWpCvGCKxrTm2g", 
+    webLink: "https://vennelwyn-del.github.io/Lam-nhat-ngon-rz/", 
+    ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2210QfcSAJ_swSH0pOUGT91hQmvTms9EVdB%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing", 
+  }, 
 ];
