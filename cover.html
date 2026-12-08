@@ -3,38 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Báo Ứng Đời Nhau · Gothic 3D Cover Studio</title>
+  <title>Báo Ứng Đời Nhau · Clean Gothic Cover</title>
 
-  <!-- Google Fonts hỗ trợ đầy đủ dấu Tiếng Việt với chất Baroque/Editorial -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet" crossorigin="anonymous" />
-
-  <!-- Thư viện chụp DOM thành ảnh PNG độ phân giải cao -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous" />
   <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
 
   <style>
     :root {
-      --bg-ui: #0b090c;
-      --bg-panel: #131016;
-      --bg-card: #1b1620;
-      --border-ui: rgba(212, 175, 55, 0.24);
-      --gold: #e6c27a;
-      --gold-deep: #9c7228;
-      --crimson: #8f1424;
-      --text-ui: #eee6dc;
-      --text-muted: #9a8f88;
-
-      /* Theme variables cho Stage */
-      --stage-bg-1: #2a070f;
-      --stage-bg-2: #070508;
-      --stage-accent: #d8a74a;
-      --stage-accent-bright: #fff0bd;
-      --stage-crimson: #7a0d1c;
-      --stage-glow: rgba(216, 167, 74, 0.28);
-      --curtain-1: #5a0814;
-      --curtain-2: #240308;
-      --curtain-3: #8c1224;
+      --bg-ui: #09080b;
+      --bg-panel: #121015;
+      --bg-card: #1a1620;
+      --border-ui: rgba(220, 195, 145, 0.22);
+      --gold: #dfc18a;
+      --text-ui: #eee7de;
+      --text-muted: #968c86;
       --preview-scale: 0.55;
       --stage-w: 1640px;
       --stage-h: 624px;
@@ -50,823 +34,389 @@
       display: flex;
     }
 
-    /* ================= SIDEBAR UI ================= */
+    /* ============ SIDEBAR ============ */
     .sidebar {
-      width: 390px;
-      min-width: 390px;
-      height: 100vh;
+      width: 370px; min-width: 370px; height: 100vh;
       background: var(--bg-panel);
       border-right: 1px solid var(--border-ui);
-      display: flex;
-      flex-direction: column;
-      z-index: 50;
+      display: flex; flex-direction: column; z-index: 50;
     }
-    .brand-header {
-      padding: 16px 18px 12px;
-      border-bottom: 1px solid var(--border-ui);
-      background: linear-gradient(180deg, rgba(143,20,36,0.22), transparent);
-    }
+    .brand-header { padding: 13px 16px 10px; border-bottom: 1px solid var(--border-ui); }
     .brand-header h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      color: var(--gold);
-      text-transform: uppercase;
+      font-size: 20px; font-weight: 700; letter-spacing: 1.4px;
+      color: var(--gold); text-transform: uppercase;
     }
-    .brand-header p {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
+    .brand-header p { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
     .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-bottom: 1px solid var(--border-ui);
-      background: #0f0c11;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border-ui); background: #0d0b0f;
     }
     .tab-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      padding: 11px 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      transition: 0.2s;
+      background: none; border: none; color: var(--text-muted);
+      padding: 10px 4px; font-size: 11px; font-weight: 600;
+      cursor: pointer; border-bottom: 2px solid transparent;
     }
-    .tab-btn.active {
-      color: var(--gold);
-      border-bottom-color: var(--gold);
-      background: rgba(230, 194, 122, 0.06);
-    }
+    .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); background: rgba(223,193,138,0.06); }
 
-    .tab-content {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 16px 24px;
-      display: none;
-    }
+    .tab-content { flex: 1; overflow-y: auto; padding: 12px 14px 20px; display: none; }
     .tab-content.active { display: block; }
-    .tab-content::-webkit-scrollbar { width: 6px; }
-    .tab-content::-webkit-scrollbar-thumb { background: rgba(230, 194, 122, 0.25); border-radius: 3px; }
 
     .section-box {
-      background: var(--bg-card);
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 12px;
+      background: var(--bg-card); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 9px; padding: 11px; margin-bottom: 10px;
     }
     .section-title {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--gold);
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.8px; color: var(--gold); margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center;
     }
-
-    label.field-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: #cdc3ba;
-      margin: 8px 0 4px;
-    }
+    label.field-label { display: flex; justify-content: space-between; font-size: 11px; color: #cbc1b9; margin: 7px 0 4px; }
     input[type="text"], input[type="url"], select {
-      width: 100%;
-      background: #0d0a0f;
-      border: 1px solid rgba(255,255,255,0.14);
-      color: var(--text-ui);
-      padding: 7px 9px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-family: inherit;
+      width: 100%; background: #0c0a0e; border: 1px solid rgba(255,255,255,0.14);
+      color: var(--text-ui); padding: 6px 8px; border-radius: 6px; font-size: 12px; font-family: inherit;
     }
-    input[type="text"]:focus, select:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--gold);
-      cursor: pointer;
-    }
+    input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 7px;
-      font-size: 11.5px;
-      font-weight: 600;
-      border: 1px solid rgba(230,194,122,0.35);
-      background: rgba(230,194,122,0.1);
-      color: var(--gold);
-      cursor: pointer;
-      transition: 0.2s;
-      font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 7px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+      border: 1px solid rgba(223,193,138,0.35); background: rgba(223,193,138,0.1);
+      color: var(--gold); cursor: pointer; font-family: inherit;
     }
-    .btn:hover { background: rgba(230,194,122,0.22); }
+    .btn:hover { background: rgba(223,193,138,0.2); }
     .btn-primary {
-      background: linear-gradient(135deg, #c9993c, #8e6118);
-      color: #fff8eb;
-      border: 1px solid #f0d08a;
-      box-shadow: 0 4px 16px rgba(201,153,60,0.3);
+      background: linear-gradient(135deg, #9d1729, #5a0a16);
+      color: #fff3ea; border: 1px solid rgba(223,193,138,0.65);
     }
-    .btn-primary:hover { filter: brightness(1.12); }
-    .btn-danger {
-      border-color: rgba(220,60,80,0.4);
-      background: rgba(180,25,45,0.2);
-      color: #ff99a4;
-    }
+    .btn-danger { border-color: rgba(220,60,80,0.4); background: rgba(180,25,45,0.2); color: #ff99a4; }
     .btn-sm { padding: 5px 8px; font-size: 10.5px; }
     .full-w { width: 100%; }
 
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 5px 0;
-      font-size: 12px;
-    }
-    .toggle-row input[type="checkbox"] {
-      width: 16px; height: 16px; accent-color: var(--gold); cursor: pointer;
-    }
-
-    .sidebar-footer {
-      padding: 12px 16px;
-      border-top: 1px solid var(--border-ui);
-      background: #0e0b10;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 5px 0; font-size: 12px; }
+    .toggle-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--gold); }
+    .sidebar-footer { padding: 10px 14px; border-top: 1px solid var(--border-ui); background: #0d0b0f; display: flex; flex-direction: column; gap: 7px; }
 
     .prop-list-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 8px;
-      border-radius: 7px;
-      border: 1px solid rgba(255,255,255,0.08);
-      background: #120e15;
-      margin-bottom: 6px;
-      cursor: pointer;
-      font-size: 11.5px;
+      display: flex; align-items: center; gap: 8px; padding: 6px 8px;
+      border-radius: 6px; border: 1px solid rgba(255,255,255,0.08);
+      background: #110e14; margin-bottom: 5px; cursor: pointer; font-size: 11px;
     }
-    .prop-list-item.active {
-      border-color: var(--gold);
-      background: rgba(230, 194, 122, 0.12);
-    }
-    .prop-thumb {
-      width: 34px; height: 34px;
-      object-fit: contain;
-      background: rgba(255,255,255,0.04);
-      border-radius: 4px;
-    }
+    .prop-list-item.active { border-color: var(--gold); background: rgba(223,193,138,0.12); }
+    .prop-thumb { width: 30px; height: 30px; object-fit: contain; border-radius: 4px; }
 
-    /* ================= WORKSPACE PREVIEW ================= */
-    .workspace {
-      flex: 1;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: radial-gradient(circle at center, #1b141d 0%, #070508 100%);
-      position: relative;
-      overflow: hidden;
-    }
+    /* ============ WORKSPACE ============ */
+    .workspace { flex: 1; height: 100vh; display: flex; flex-direction: column; background: #060507; position: relative; overflow: hidden; }
     .topbar {
-      height: 46px;
-      padding: 0 18px;
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--text-muted);
-      background: rgba(10,8,12,0.85);
-      z-index: 40;
+      height: 42px; padding: 0 16px; border-bottom: 1px solid rgba(255,255,255,0.07);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11.5px; color: var(--text-muted); background: rgba(10,8,12,0.9);
     }
-    .topbar-controls { display: flex; align-items: center; gap: 10px; }
-
-    .stage-viewport {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: auto;
-      padding: 24px;
-      position: relative;
-    }
+    .topbar-controls { display: flex; align-items: center; gap: 8px; }
+    .stage-viewport { flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; padding: 14px; position: relative; }
     .stage-scaler {
-      width: var(--stage-w);
-      height: var(--stage-h);
-      transform: scale(var(--preview-scale));
-      transform-origin: center center;
-      flex-shrink: 0;
-      box-shadow: 0 30px 90px rgba(0,0,0,0.92), 0 0 0 1px rgba(230,194,122,0.22);
+      width: var(--stage-w); height: var(--stage-h);
+      transform: scale(var(--preview-scale)); transform-origin: center center;
+      flex-shrink: 0; box-shadow: 0 24px 70px rgba(0,0,0,0.95);
     }
 
-    /* ================= COVER STAGE (1640 x 624 / 856) ================= */
+    /* ============ STAGE CANVAS (1640 x 624) ============ */
     #cover-stage {
-      width: var(--stage-w);
-      height: var(--stage-h);
-      position: relative;
-      overflow: hidden;
-      background: radial-gradient(ellipse at 50% 34%, var(--stage-bg-1) 0%, #14050a 48%, var(--stage-bg-2) 100%);
-      user-select: none;
+      width: var(--stage-w); height: var(--stage-h);
+      position: relative; overflow: hidden; user-select: none; background: #080609;
     }
 
-    /* Theme Presets */
     #cover-stage.theme-crimson {
-      --stage-bg-1: #3b0814;
-      --stage-bg-2: #060407;
-      --stage-accent: #dfb15b;
-      --stage-accent-bright: #fff2c6;
-      --stage-crimson: #8f1123;
-      --stage-glow: rgba(223, 177, 91, 0.34);
-      --curtain-1: #690917;
-      --curtain-2: #1f0206;
-      --curtain-3: #9e1529;
+      --bg-radial: radial-gradient(ellipse at 65% 48%, rgba(128, 15, 32, 0.42) 0%, rgba(34, 8, 14, 0.56) 46%, #060407 100%);
+      --frame-rim: #dfe4ec;
+      --frame-sub: #a81529;
+      --title-grad: linear-gradient(180deg, #ffffff 0%, #e4d6c5 55%, #998777 100%);
+      --accent-text: #d9aa5f;
+      --glow-color: rgba(168, 21, 41, 0.4);
     }
-    #cover-stage.theme-obsidian {
-      --stage-bg-1: #1e202b;
-      --stage-bg-2: #050508;
-      --stage-accent: #cfd8e8;
-      --stage-accent-bright: #ffffff;
-      --stage-crimson: #590c18;
-      --stage-glow: rgba(207, 216, 232, 0.25);
-      --curtain-1: #230910;
-      --curtain-2: #0a0306;
-      --curtain-3: #45111e;
+    #cover-stage.theme-gold {
+      --bg-radial: radial-gradient(ellipse at 65% 48%, rgba(110, 74, 24, 0.34) 0%, rgba(26, 16, 10, 0.64) 48%, #070507 100%);
+      --frame-rim: #e6c687;
+      --frame-sub: #8a5f20;
+      --title-grad: linear-gradient(180deg, #fff9e6 0%, #e6c687 55%, #946c2a 100%);
+      --accent-text: #e6c687;
+      --glow-color: rgba(212, 166, 84, 0.3);
     }
     #cover-stage.theme-emerald {
-      --stage-bg-1: #0a2d22;
-      --stage-bg-2: #040807;
-      --stage-accent: #d9be76;
-      --stage-accent-bright: #e8ffdf;
-      --stage-crimson: #0d5e43;
-      --stage-glow: rgba(94, 224, 160, 0.24);
-      --curtain-1: #0a291f;
-      --curtain-2: #030e0a;
-      --curtain-3: #144d3b;
+      --bg-radial: radial-gradient(ellipse at 65% 48%, rgba(12, 82, 58, 0.36) 0%, rgba(6, 24, 19, 0.65) 48%, #040706 100%);
+      --frame-rim: #d7c99b;
+      --frame-sub: #147350;
+      --title-grad: linear-gradient(180deg, #f3ffef 0%, #d7c99b 55%, #756e4b 100%);
+      --accent-text: #8adbb6;
+      --glow-color: rgba(45, 168, 114, 0.25);
     }
 
-    /* Layer 0: Cathedral Archways, Vignette & Volumetric God-Rays */
-    .bg-cathedral {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(circle at 50% 42%, var(--stage-glow) 0%, transparent 56%),
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.014) 0px, rgba(255,255,255,0.014) 1px, transparent 1px, transparent 68px);
-    }
-    .god-rays {
-      position: absolute;
-      inset: -120px -100px 0;
-      pointer-events: none;
+    .stage-bg-atmos {
+      position: absolute; inset: 0; pointer-events: none;
       background:
-        conic-gradient(from 165deg at 50% -8%,
-          transparent 0deg,
-          rgba(255, 226, 158, 0.09) 12deg,
-          transparent 24deg,
-          rgba(255, 215, 140, 0.14) 36deg,
-          transparent 50deg,
-          rgba(255, 226, 158, 0.07) 64deg,
-          transparent 80deg);
-      filter: blur(8px);
-      mix-blend-mode: screen;
+        var(--bg-radial),
+        radial-gradient(circle at 22% 25%, rgba(255,255,255,0.03), transparent 45%),
+        linear-gradient(180deg, rgba(0,0,0,0.45) 0%, transparent 22%, transparent 78%, rgba(0,0,0,0.78) 100%);
     }
-    .floor-stage {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 145px;
-      background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.55) 35%, rgba(0,0,0,0.92) 100%);
-      border-top: 1px solid rgba(255, 222, 160, 0.08);
-      pointer-events: none;
+    .subtle-border-line {
+      position: absolute; inset: 22px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.08); pointer-events: none;
     }
 
-    /* Geometric Hairlines (For All Time / Tears of Themis inspo) */
-    .gothic-geometry {
-      position: absolute;
-      inset: 22px 34px;
-      border: 1px solid rgba(230, 194, 122, 0.22);
-      pointer-events: none;
+    /* ============ LAYOUTS ============ */
+    /* Layout 1: Poster Editorial (Chữ trái · 3 Gương so le phải) */
+    #cover-stage.layout-editorial .typo-block {
+      position: absolute; left: 290px; top: 130px; width: 290px; text-align: left; z-index: 24;
     }
-    .gothic-geometry::before {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border: 1px solid rgba(230, 194, 122, 0.1);
+    #cover-stage.layout-editorial .mirrors-row {
+      position: absolute; left: 605px; top: 0; bottom: 0;
+      display: flex; align-items: center; gap: 24px; z-index: 12;
+    }
+    #cover-stage.layout-editorial .mirror-card { width: 232px; height: 432px; }
+    #cover-stage.layout-editorial .mirror-card.slot-0 { transform: translateY(20px); }
+    #cover-stage.layout-editorial .mirror-card.slot-1 { transform: translateY(-18px); }
+    #cover-stage.layout-editorial .mirror-card.slot-2 { transform: translateY(14px); }
+
+    /* Layout 2: Đối xứng giữa */
+    #cover-stage.layout-center .typo-block {
+      position: absolute; left: 0; right: 0; top: 26px; text-align: center; z-index: 24;
+    }
+    #cover-stage.layout-center .typo-divider { margin: 5px auto 6px; width: 240px; background: linear-gradient(90deg, transparent, var(--accent-text), transparent); }
+    #cover-stage.layout-center .mirrors-row {
+      position: absolute; left: 0; right: 0; top: 126px; bottom: 26px;
+      display: flex; align-items: center; justify-content: center; gap: 30px; z-index: 12;
+    }
+    #cover-stage.layout-center .mirror-card { width: 242px; height: 434px; }
+    #cover-stage.layout-center .mirror-card.slot-1 { transform: translateY(-10px); }
+
+    /* ============ TYPOGRAPHY ============ */
+    .typo-block { pointer-events: none; }
+    .typo-kicker {
+      font-size: 10px; letter-spacing: 3.8px; text-transform: uppercase;
+      color: var(--accent-text); font-weight: 600; margin-bottom: 8px; opacity: 0.92;
+    }
+    .typo-title-wrap { position: relative; display: inline-block; }
+    .typo-title-shadow {
+      font-family: 'Cormorant Garamond', serif; font-size: 46px; line-height: 1.08;
+      font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      color: #000; text-shadow: 0 4px 22px rgba(0,0,0,0.95), 0 0 28px var(--glow-color);
+    }
+    .typo-title {
+      position: absolute; inset: 0;
+      font-family: 'Cormorant Garamond', serif; font-size: 46px; line-height: 1.08;
+      font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      background: var(--title-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    #cover-stage.layout-center .typo-title-shadow,
+    #cover-stage.layout-center .typo-title { font-size: 38px; letter-spacing: 5px; }
+
+    .typo-divider {
+      width: 140px; height: 1px; margin: 12px 0 10px;
+      background: linear-gradient(90deg, var(--accent-text), transparent); opacity: 0.72;
+    }
+    .typo-bio {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 18px; line-height: 1.35; color: #e2d8ce; text-shadow: 0 2px 10px #000;
     }
 
-    /* Layer 1: Celestial Astrolabe & Roman Numeral Ring in 3D */
-    .celestial-backdrop {
-      position: absolute;
-      left: 50%;
-      top: 46%;
-      width: 780px;
-      height: 780px;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 4;
-    }
-    .astrolabe-ring-flat {
-      position: absolute;
-      inset: 70px;
-      opacity: 0.85;
-      filter: drop-shadow(0 0 24px var(--stage-glow));
-    }
-    .astrolabe-ring-3d {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 920px;
-      height: 920px;
-      transform: translate(-50%, -50%) perspective(900px) rotateX(71deg) rotateZ(-8deg);
-      opacity: 0.92;
-      filter: drop-shadow(0 18px 26px rgba(0,0,0,0.85));
+    /* ============ SLEEK MIRROR CARDS ============ */
+    .mirror-card { position: relative; flex-shrink: 0; cursor: grab; touch-action: none; }
+    .mirror-card:active { cursor: grabbing; }
+
+    .mirror-drop-shadow {
+      position: absolute; inset: 8px -6px -14px;
+      background: rgba(0, 0, 0, 0.88); filter: blur(18px); border-radius: 16px;
+      z-index: 0; pointer-events: none;
     }
 
-    /* Layer 2: 3D Sculpted Baroque Mirrors Container */
-    .mirrors-stage {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 44px;
-      padding-top: 28px;
-      z-index: 12;
-      pointer-events: none;
+    .mirror-glass {
+      position: relative; width: 100%; height: 100%; z-index: 2; overflow: hidden; background: #0d0a0f;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22), inset 0 0 28px rgba(0,0,0,0.92), 0 0 0 1px rgba(0,0,0,0.95);
     }
-    .mirror-unit {
-      position: relative;
-      width: 286px;
-      height: 416px;
-      pointer-events: auto;
-      transition: transform 0.25s ease;
-    }
-    .mirror-unit.center-mirror {
-      width: 320px;
-      height: 464px;
-      margin-top: -22px;
-      z-index: 14;
-    }
-    .mirror-unit.left-mirror {
-      margin-top: 18px;
-      z-index: 13;
-    }
-    .mirror-unit.right-mirror {
-      margin-top: 18px;
-      z-index: 13;
+    .mirror-glass.shape-rect { border-radius: 10px; }
+    .mirror-glass.shape-arch { border-radius: 118px 118px 10px 10px; }
+    .mirror-glass.shape-bevel {
+      clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0% calc(100% - 16px), 0% 16px);
     }
 
-    /* Cast Shadow on stage behind each mirror */
-    .mirror-cast-shadow {
-      position: absolute;
-      inset: 14px -10px -22px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse, rgba(0,0,0,0.88) 38%, transparent 72%);
-      filter: blur(18px);
-      transform: translateY(16px);
-      z-index: 0;
-      pointer-events: none;
+    /* Viền kép sắc nét bên trong mặt gương */
+    .mirror-inner-frame {
+      position: absolute; inset: 8px;
+      border: 1.5px solid var(--frame-rim); opacity: 0.76;
+      pointer-events: none; z-index: 6;
+      box-shadow: inset 0 0 0 3px rgba(8, 4, 8, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.75);
     }
+    .mirror-glass.shape-rect .mirror-inner-frame { border-radius: 5px; }
+    .mirror-glass.shape-arch .mirror-inner-frame { border-radius: 110px 110px 5px 5px; }
+    .mirror-glass.shape-bevel .mirror-inner-frame { inset: 7px; }
 
-    /* Glass interior */
-    .mirror-glass-wrap {
-      position: absolute;
-      left: 11.5%;
-      right: 11.5%;
-      top: 11%;
-      bottom: 10.5%;
-      z-index: 2;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, #2b212a 0%, #09060b 85%);
-      box-shadow:
-        inset 0 0 38px rgba(0,0,0,0.95),
-        inset 0 0 12px rgba(255,220,160,0.2);
-      cursor: grab;
+    /* Hoa văn góc mảnh kiểu Gothic (Tears of Themis) */
+    .mirror-corners-svg {
+      position: absolute; inset: -3px; width: calc(100% + 6px); height: calc(100% + 6px);
+      z-index: 8; pointer-events: none;
     }
-    .mirror-glass-wrap:active { cursor: grabbing; }
-    .mirror-glass-wrap.shape-oval { border-radius: 50% / 47%; }
-    .mirror-glass-wrap.shape-arch { border-radius: 50% 50% 14% 14% / 44% 44% 12% 12%; }
-    .mirror-glass-wrap.shape-shield { clip-path: polygon(50% 0%, 96% 18%, 88% 78%, 50% 100%, 12% 78%, 4% 18%); }
+    .mirror-card.style-frameless .mirror-inner-frame,
+    .mirror-card.style-frameless .mirror-corners-svg,
+    .mirror-card.style-minimal .mirror-corners-svg { display: none; }
+    .mirror-card.hide-default-frame .mirror-inner-frame,
+    .mirror-card.hide-default-frame .mirror-corners-svg { display: none; }
 
-    .creator-img-layer {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-    .creator-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform-origin: center center;
-    }
-    .creator-placeholder {
-      text-align: center;
-      color: rgba(230, 194, 122, 0.58);
-      font-family: 'Cormorant Garamond', serif;
-      padding: 20px;
-    }
-    .creator-placeholder strong { display: block; font-size: 26px; letter-spacing: 2px; }
-    .creator-placeholder span { font-size: 13px; font-style: italic; opacity: 0.75; }
+    .creator-img-layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .creator-img { width: 100%; height: 100%; object-fit: cover; transform-origin: center center; }
+    .creator-placeholder { text-align: center; color: rgba(223,193,138,0.55); font-family: 'Cormorant Garamond', serif; }
+    .creator-placeholder strong { display: block; font-size: 24px; letter-spacing: 2px; }
+    .creator-placeholder span { font-size: 12px; font-style: italic; }
 
-    /* Mood grading inside mirror */
-    .mirror-vignette {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
+    .mirror-shade {
+      position: absolute; inset: 0; z-index: 4; pointer-events: none;
       background:
-        radial-gradient(ellipse at 50% 42%, transparent 38%, rgba(8, 4, 10, 0.78) 100%),
-        linear-gradient(180deg, rgba(255,205,130,0.08) 0%, transparent 35%, rgba(0,0,0,0.65) 100%);
-      z-index: 3;
-    }
-    /* Specular diagonal glass gleam */
-    .mirror-gleam {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(122deg,
-        transparent 24%,
-        rgba(255, 248, 232, 0.06) 33%,
-        rgba(255, 255, 255, 0.21) 36%,
-        rgba(255, 248, 232, 0.05) 39%,
-        transparent 47%,
-        rgba(255, 224, 170, 0.09) 62%,
-        transparent 68%);
-      z-index: 4;
+        linear-gradient(180deg, rgba(0,0,0,0.22) 0%, transparent 25%, transparent 56%, rgba(7,4,8,0.92) 96%),
+        linear-gradient(125deg, transparent 36%, rgba(255,255,255,0.08) 41%, transparent 45%);
     }
 
-    /* Shatter Split Crack Layer */
-    .mirror-crack-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      pointer-events: none;
-      display: none;
+    .mirror-crack-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; display: none; }
+    .mirror-card.is-cracked .mirror-crack-svg { display: block; }
+    .mirror-card.is-cracked .creator-shard { clip-path: polygon(0 0, 100% 0, 100% 34%, 0 58%); transform: translate(3px, -2px); }
+
+    .card-caption { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 7; text-align: center; pointer-events: none; }
+    .caption-line { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 4px; }
+    .caption-line::before, .caption-line::after {
+      content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--frame-rim)); opacity: 0.7;
     }
-    .mirror-unit.is-cracked .mirror-crack-overlay { display: block; }
-    .mirror-unit.is-cracked .creator-shard-offset {
-      clip-path: polygon(0 0, 100% 0, 100% 39%, 15% 63%, 0 48%);
-      transform: translate(4px, -3px);
+    .caption-line::after { background: linear-gradient(90deg, var(--frame-rim), transparent); }
+    .caption-star { color: var(--frame-rim); font-size: 10px; line-height: 1; }
+    .caption-role { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-text); font-weight: 600; }
+    .caption-name {
+      font-family: 'Cormorant Garamond', serif; font-size: 21px; font-style: italic; font-weight: 600;
+      letter-spacing: 1px; color: #f6efe6; text-shadow: 0 2px 8px #000;
     }
 
-    /* Ornate 3D SVG Frame sitting around the glass */
-    .mirror-frame-svg {
-      position: absolute;
-      inset: -4%;
-      width: 108%;
-      height: 108%;
-      z-index: 6;
-      pointer-events: none;
-      filter: drop-shadow(0 16px 24px rgba(0,0,0,0.88));
-    }
-    .mirror-unit.hide-default-frame .mirror-frame-svg { display: none; }
-
-    /* Creator Nameplate Ribbon below mirror */
-    .mirror-plate {
-      position: absolute;
-      left: 50%;
-      bottom: -24px;
-      transform: translateX(-50%);
-      z-index: 8;
-      text-align: center;
-      white-space: nowrap;
-      padding: 5px 18px 6px;
-      background: linear-gradient(90deg, transparent, rgba(14,8,12,0.92) 22%, rgba(14,8,12,0.92) 78%, transparent);
-      border-top: 1px solid rgba(230,194,122,0.45);
-      border-bottom: 1px solid rgba(230,194,122,0.22);
-      pointer-events: none;
-    }
-    .plate-role {
-      font-size: 9.5px;
-      letter-spacing: 3.4px;
-      text-transform: uppercase;
-      color: var(--stage-accent);
-      font-weight: 600;
-    }
-    .plate-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      color: #fbf3e6;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.95);
-    }
-
-    /* Layer 3: 3D Velvet Theater Curtains */
-    .curtains-wrap {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 20;
-    }
-    .curtain-side {
-      position: absolute;
-      top: -12px;
-      bottom: -16px;
-      width: 310px;
-    }
-    .curtain-left { left: -24px; }
-    .curtain-right { right: -24px; transform: scaleX(-1); }
-
-    /* Layer 4: User Uploaded Remove-BG 3D Props */
-    .props-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
+    /* ============ REMOVE-BG PROPS ============ */
+    .props-layer { position: absolute; inset: 0; pointer-events: none; }
     .props-layer.z-back { z-index: 8; }
-    .props-layer.z-mid { z-index: 17; }
-    .props-layer.z-front { z-index: 25; }
+    .props-layer.z-mid { z-index: 18; }
+    .props-layer.z-front { z-index: 28; }
+    .prop-item { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: move; transform-origin: center center; touch-action: none; }
+    .prop-item.selected { outline: 1.5px dashed rgba(255,225,150,0.85); outline-offset: 6px; }
+    .prop-render-wrap { position: relative; display: inline-block; }
+    .prop-shadow-cast { position: absolute; inset: 0; pointer-events: none; transform: translate(10px, 16px) scale(1.02); filter: brightness(0) blur(12px); }
+    .prop-main-img { position: relative; display: block; max-width: none; pointer-events: none; }
 
-    .prop-item {
-      position: absolute;
-      left: 0;
-      top: 0;
-      pointer-events: auto;
-      cursor: move;
-      transform-origin: center center;
-    }
-    .prop-item.selected {
-      outline: 1.5px dashed rgba(255, 224, 140, 0.85);
-      outline-offset: 6px;
-    }
-    .prop-render-wrap {
-      position: relative;
-      display: inline-block;
-    }
-    /* Contact & directional cast shadow replica */
-    .prop-shadow-cast {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      transform: translate(10px, 16px) scale(1.02);
-      filter: brightness(0) blur(12px);
-      opacity: 0.72;
-    }
-    .prop-main-img {
-      position: relative;
-      display: block;
-      max-width: none;
-      pointer-events: none;
-    }
+    .embers-layer { position: absolute; inset: 0; z-index: 26; pointer-events: none; }
 
-    /* Layer 5: Typography Overlay (Title & Bio Quote) */
-    .typography-layer {
-      position: absolute;
-      left: 0; right: 0;
-      z-index: 26;
-      text-align: center;
-      pointer-events: none;
-    }
-    .typography-layer.pos-bottom { bottom: 18px; }
-    .typography-layer.pos-top { top: 20px; }
-
-    .top-crest-text {
-      font-size: 11px;
-      letter-spacing: 5.5px;
-      text-transform: uppercase;
-      color: var(--stage-accent);
-      font-weight: 600;
-      text-shadow: 0 2px 10px #000;
-      margin-bottom: 4px;
-    }
-    .title-wrap {
-      position: relative;
-      display: inline-block;
-    }
-    /* Tách lớp shadow riêng để tương thích background-clip: text khi xuất PNG */
-    .title-shadow {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 56px;
-      font-weight: 700;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      color: rgba(0, 0, 0, 0.92);
-      text-shadow:
-        0 3px 0 #1b0b05,
-        0 6px 24px rgba(0,0,0,0.98),
-        0 0 36px var(--stage-crimson);
-      user-select: none;
-    }
-    .title-gold {
-      position: absolute;
-      inset: 0;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 56px;
-      font-weight: 700;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      background: linear-gradient(180deg, #fffbe8 0%, var(--stage-accent-bright) 28%, var(--stage-accent) 62%, #7d5318 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 1px 0 rgba(255,248,220,0.45));
-    }
-    .bio-quote {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 20px;
-      letter-spacing: 1.4px;
-      color: #eadfd2;
-      text-shadow: 0 2px 12px #000, 0 0 18px rgba(0,0,0,0.9);
-      margin-top: -4px;
-    }
-
-    /* Layer 6: Floating Embers, Dust & Raven Feathers */
-    .embers-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 28;
-      pointer-events: none;
-    }
-
-    /* Facebook Safe Zone Guide (Ẩn khi xuất ảnh) */
-    .fb-safe-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 99;
-      pointer-events: none;
-      display: none;
-    }
+    /* ============ SAFE ZONE ============ */
+    .fb-safe-overlay { position: absolute; inset: 0; z-index: 99; pointer-events: none; display: none; }
     .fb-safe-overlay.visible { display: block; }
-    .fb-mobile-crop {
-      position: absolute;
-      top: 0; bottom: 0;
-      left: 268px; right: 268px;
-      border-left: 2px dashed rgba(68, 220, 255, 0.7);
-      border-right: 2px dashed rgba(68, 220, 255, 0.7);
-      background: linear-gradient(90deg, rgba(0,180,255,0.03), transparent 15%, transparent 85%, rgba(0,180,255,0.03));
-    }
+    .fb-mobile-crop { position: absolute; top: 0; bottom: 0; left: 268px; right: 268px; border-left: 2px dashed rgba(80,220,255,0.65); border-right: 2px dashed rgba(80,220,255,0.65); }
     .fb-mobile-crop::before {
-      content: "VÙNG HIỂN THỊ MOBILE SAFE-ZONE (TRÁNH MẤT NỘI DUNG)";
-      position: absolute;
-      top: 10px; left: 14px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #7ee8ff;
-      background: rgba(0,0,0,0.75);
-      padding: 3px 8px;
-      border-radius: 4px;
+      content: "SAFE-ZONE MOBILE (TRÁNH MẤT NỘI DUNG)"; position: absolute; top: 8px; left: 10px;
+      font-size: 10px; font-weight: 700; color: #7ee8ff; background: rgba(0,0,0,0.75); padding: 2px 7px; border-radius: 4px;
     }
     .fb-avatar-ghost {
-      position: absolute;
-      left: 286px;
-      bottom: -48px;
-      width: 210px;
-      height: 210px;
-      border-radius: 50%;
-      border: 2.5px dashed #ff5e78;
-      background: rgba(255, 50, 80, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: #ffb3bf;
-      padding: 16px;
+      position: absolute; left: 286px; bottom: -48px; width: 210px; height: 210px; border-radius: 50%;
+      border: 2px dashed #ff5e78; background: rgba(255,50,80,0.14);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      font-size: 11px; font-weight: 700; color: #ffb3bf;
     }
 
-    /* Clean Fullscreen Mode */
-    body.clean-mode .sidebar,
-    body.clean-mode .topbar { display: none; }
+    body.clean-mode .sidebar, body.clean-mode .topbar { display: none; }
     body.clean-mode .stage-viewport { padding: 0; }
-    .clean-exit-btn {
-      display: none;
-      position: fixed;
-      top: 16px; right: 16px;
-      z-index: 200;
-    }
+    .clean-exit-btn { display: none; position: fixed; top: 14px; right: 14px; z-index: 200; }
     body.clean-mode .clean-exit-btn { display: inline-flex; }
 
-    /* Toast notice */
     .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 24px;
-      background: #1b1520;
-      border: 1px solid var(--gold);
-      color: #fff3da;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 12px;
-      z-index: 300;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-      opacity: 0;
-      transform: translateY(12px);
-      transition: 0.25s;
-      pointer-events: none;
-      max-width: 420px;
+      position: fixed; bottom: 18px; right: 20px; background: #19141d; border: 1px solid var(--gold);
+      color: #fff4dd; padding: 9px 14px; border-radius: 8px; font-size: 11.5px; z-index: 300;
+      opacity: 0; transform: translateY(10px); transition: 0.25s; pointer-events: none; max-width: 380px;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      body { flex-direction: column-reverse; }
+      .workspace { height: 38vh; min-height: 220px; flex: none; }
+      .sidebar { width: 100%; min-width: 100%; height: 62vh; border-right: none; border-top: 1px solid var(--border-ui); }
+      .topbar { display: none; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- ================= SIDEBAR STUDIO ================= -->
   <aside class="sidebar">
     <div class="brand-header">
-      <h1>✦ Gothic 3D Cover Studio</h1>
-      <p>Template 3 Gương · Báo ứng đời nhau.</p>
+      <h1>✦ Gothic Cover Studio V2</h1>
+      <p>Tối giản · Sắc nét · Chuẩn Poster 3 Creators</p>
     </div>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('tab-mirrors', this)">🪞 3 Gương & CRT</button>
       <button class="tab-btn" onclick="switchTab('tab-props', this)">🗡️ Phụ Kiện 3D</button>
-      <button class="tab-btn" onclick="switchTab('tab-stage', this)">👑 Bối Cảnh & Chữ</button>
+      <button class="tab-btn" onclick="switchTab('tab-stage', this)">🖋️ Bố Cục & Chữ</button>
     </div>
 
-    <!-- TAB 1: 3 MIRRORS & CREATORS -->
+    <!-- TAB 1 -->
     <div id="tab-mirrors" class="tab-content active">
       <div class="section-box">
-        <div class="section-title">Style Khung Gương 3D</div>
+        <div class="section-title">Kiểu Khung Gương</div>
         <div class="row-2">
           <div>
             <label class="field-label">Dáng khung</label>
-            <select id="mirror-shape" onchange="updateMirrorStyles()">
-              <option value="oval">Baroque Cổ Điển</option>
-              <option value="arch">Vòm Nhà Thờ Gothic</option>
-              <option value="shield">Khiên Hoàng Gia</option>
+            <select id="mirror-shape" onchange="renderMirrorsStage()">
+              <option value="rect">Thẻ Chữ Nhật (Mẫu 2)</option>
+              <option value="arch">Vòm Mềm Thanh Lịch</option>
+              <option value="bevel">Vát Góc Pha Lê</option>
             </select>
           </div>
           <div>
-            <label class="field-label">Chất liệu viền nổi</label>
-            <select id="mirror-metal" onchange="updateMirrorStyles()">
-              <option value="gold">Vàng Cổ Điển 3D</option>
-              <option value="silver">Bạc Đen Ma Mị</option>
-              <option value="obsidian">Hắc Diện Thạch</option>
+            <label class="field-label">Viền trang trí</label>
+            <select id="mirror-style" onchange="renderMirrorsStage()">
+              <option value="gothic">Viền Kép + Góc Gothic</option>
+              <option value="minimal">Viền Mảnh Tối Giản</option>
+              <option value="frameless">Kính Trơn Không Viền</option>
             </select>
           </div>
         </div>
-        <label class="field-label">Độ nghiêng vòng cung 3D <span id="val-tilt">14°</span></label>
-        <input type="range" id="mirror-arc-tilt" min="0" max="28" value="14" oninput="updateMirrorStyles()">
-
-        <label class="field-label">Khoảng cách 3 Gương <span id="val-gap">44px</span></label>
-        <input type="range" id="mirror-gap" min="14" max="110" value="44" oninput="updateMirrorStyles()">
+        <label class="field-label">Độ nghiêng 3D nhẹ</label>
+        <select id="mirror-tilt" onchange="renderMirrorsStage()">
+          <option value="0">Phẳng sắc nét (0°)</option>
+          <option value="9">Nghiêng nhẹ hướng tâm (9°)</option>
+        </select>
       </div>
-
-      <!-- Creator 1, 2, 3 controls generated dynamically -->
       <div id="creators-controls"></div>
     </div>
 
-    <!-- TAB 2: 3D REMOVE-BG PROPS STUDIO -->
+    <!-- TAB 2 -->
     <div id="tab-props" class="tab-content">
       <div class="section-box">
         <div class="section-title">Thêm Phụ Kiện Tách Nền (PNG)</div>
-        <p style="font-size:11px; color:var(--text-muted); line-height:1.45; margin-bottom:8px;">
-          Hỗ trợ ảnh từ <b>máy tính</b>, dán <b>URL PNG</b>, hoặc copy ảnh bất kỳ rồi nhấn <b>Ctrl + V</b> thẳng vào trang!
-        </p>
-        <div style="display:flex; gap:6px; margin-bottom:8px;">
-          <input type="url" id="prop-url-input" placeholder="Dán link ảnh remove-bg tại đây...">
+        <div style="display:flex; gap:6px; margin-bottom:7px;">
+          <input type="url" id="prop-url-input" placeholder="Link PNG (VD: ./mat-na.png)">
           <button class="btn btn-sm" onclick="addPropFromUrl()">+ Link</button>
         </div>
         <input type="file" id="prop-file-input" accept="image/*" multiple style="display:none" onchange="handlePropFiles(event)">
-        <button class="btn full-w" onclick="document.getElementById('prop-file-input').click()">📁 Tải ảnh PNG tách nền từ máy (Chọn nhiều)</button>
+        <button class="btn full-w" onclick="document.getElementById('prop-file-input').click()">📁 Chọn ảnh PNG từ máy (Chọn nhiều)</button>
       </div>
 
       <div class="section-box">
         <div class="section-title">
-          <span>Danh sách lớp phụ kiện</span>
-          <span id="prop-count" style="font-weight:400; color:var(--text-muted);">0 vật thể</span>
+          <span>Các phụ kiện đã thêm</span>
+          <span id="prop-count" style="font-weight:400; color:var(--text-muted);">0</span>
         </div>
-        <div id="prop-list">
-          <p style="font-size:11px; color:var(--text-muted); text-align:center; padding:8px 0;">
-            Chưa có phụ kiện. Hãy tải ảnh đồng hồ cát, mặt nạ, rèm hoặc dán Ctrl+V!
-          </p>
-        </div>
+        <div id="prop-list"></div>
       </div>
 
-      <!-- Inspector for selected prop -->
       <div class="section-box" id="prop-inspector" style="display:none;">
         <div class="section-title">
           <span>Chỉnh Khối & Ánh Sáng 3D</span>
           <button class="btn btn-sm btn-danger" onclick="deleteSelectedProp()">Xóa</button>
         </div>
-
-        <label class="field-label">Tầng Chiều Sâu (Z-Depth)</label>
+        <label class="field-label">Vị trí lớp</label>
         <select id="p-layer" onchange="updateSelectedProp()">
-          <option value="z-back">Sau 3 Khung Gương (Hậu cảnh)</option>
-          <option value="z-mid">Giữa Gương & Rèm (Trung cảnh)</option>
-          <option value="z-front">Trước Rèm & Khung (Tiền cảnh)</option>
+          <option value="z-back">Sau 3 Gương</option>
+          <option value="z-mid">Giữa Gương & Chữ</option>
+          <option value="z-front">Tiền cảnh (Đè lên trên)</option>
         </select>
 
         <label class="field-label">Kích thước <span id="vp-scale">100%</span></label>
@@ -887,394 +437,148 @@
           </div>
         </div>
 
-        <label class="field-label">Bóng Đổ & Độ Sâu 3D <span id="vp-shadow">75%</span></label>
+        <label class="field-label">Bóng Đổ 3D <span id="vp-shadow">75%</span></label>
         <input type="range" id="p-shadow" min="0" max="100" value="75" oninput="updateSelectedProp()">
 
-        <label class="field-label">Ánh Viền Nến Hoàng Kim (Rim Light) <span id="vp-rim">40%</span></label>
+        <label class="field-label">Ánh Viền (Rim Light) <span id="vp-rim">40%</span></label>
         <input type="range" id="p-rim" min="0" max="100" value="40" oninput="updateSelectedProp()">
 
-        <label class="field-label">Hòa Trộn Ánh Sáng Tối (Mood) <span id="vp-mood">100%</span></label>
-        <input type="range" id="p-mood" min="50" max="140" value="100" oninput="updateSelectedProp()">
+        <label class="field-label">Độ Tối Hòa Trộn <span id="vp-mood">95%</span></label>
+        <input type="range" id="p-mood" min="50" max="135" value="95" oninput="updateSelectedProp()">
 
-        <label class="field-label">Độ Mờ Ống Kính (DOF) <span id="vp-blur">0px</span></label>
-        <input type="range" id="p-blur" min="0" max="6" step="0.5" value="0" oninput="updateSelectedProp()">
-
-        <div class="row-2" style="margin-top:10px;">
+        <div class="row-2" style="margin-top:8px;">
           <button class="btn btn-sm" onclick="flipSelectedProp()">⇄ Lật ngang</button>
           <button class="btn btn-sm" onclick="duplicateSelectedProp()">❐ Nhân bản</button>
         </div>
       </div>
     </div>
 
-    <!-- TAB 3: STAGE, CURTAINS & TYPOGRAPHY -->
+    <!-- TAB 3 -->
     <div id="tab-stage" class="tab-content">
       <div class="section-box">
-        <div class="section-title">Chủ Đề & Ánh Sáng</div>
-        <label class="field-label">Preset Tone Màu Majestic</label>
+        <div class="section-title">Bố Cục & Tone Màu</div>
+        <label class="field-label">Kiểu sắp xếp</label>
+        <select id="layout-select" onchange="changeLayout(this.value)">
+          <option value="layout-editorial">Poster Chữ Trái · 3 Gương So Le (Khuyên dùng)</option>
+          <option value="layout-center">Đối Xứng Giữa · Chữ Trên Đỉnh</option>
+        </select>
+
+        <label class="field-label">Tone màu Gothic</label>
         <select id="theme-select" onchange="changeTheme(this.value)">
-          <option value="theme-crimson">Crimson Opera (Đỏ Thẫm · Vàng Cổ)</option>
-          <option value="theme-obsidian">Obsidian Gothic (Đen Bạc · Tears of Themis)</option>
-          <option value="theme-emerald">Emerald Karma (Lục Bảo · Nến Nghiệp Quả)</option>
+          <option value="theme-crimson">Bạch Kim & Đỏ Thẫm (Tears of Themis)</option>
+          <option value="theme-gold">Vàng Cổ Điển & Đêm Tối</option>
+          <option value="theme-emerald">Lục Bảo & Nến Nghiệp Quả</option>
         </select>
 
-        <label class="field-label">Khổ Ảnh Bìa Facebook</label>
-        <select id="format-select" onchange="changeFormat(this.value)">
-          <option value="1640x624">Chuẩn Desktop HD (1640 × 624)</option>
-          <option value="1640x856">Chuẩn All-Device Cao (1640 × 856)</option>
-        </select>
-      </div>
-
-      <div class="section-box">
-        <div class="section-title">Bật/Tắt Chi Tiết Sân Khấu 3D</div>
-        <div class="toggle-row">
-          <span>Rèm nhung đỏ 2 bên</span>
-          <input type="checkbox" checked onchange="toggleStageEl('.curtains-wrap', this.checked)">
-        </div>
-        <div class="toggle-row">
-          <span>Vòng thiên văn La Mã 3D</span>
-          <input type="checkbox" checked onchange="toggleStageEl('.celestial-backdrop', this.checked)">
-        </div>
-        <div class="toggle-row">
-          <span>Tia sáng Thánh đường (God-rays)</span>
-          <input type="checkbox" checked onchange="toggleStageEl('.god-rays', this.checked)">
-        </div>
-        <div class="toggle-row">
-          <span>Tàn lửa vàng & Lông quạ bay</span>
+        <div class="toggle-row" style="margin-top:6px;">
+          <span>Hạt lửa & tro bay nhẹ</span>
           <input type="checkbox" checked onchange="toggleStageEl('.embers-layer', this.checked)">
         </div>
         <div class="toggle-row">
-          <span>Khung viền hình học (Geometry)</span>
-          <input type="checkbox" checked onchange="toggleStageEl('.gothic-geometry', this.checked)">
+          <span>Viền mảnh ngoài cùng</span>
+          <input type="checkbox" checked onchange="toggleStageEl('.subtle-border-line', this.checked)">
         </div>
       </div>
 
       <div class="section-box">
-        <div class="section-title">Chữ & Khẩu Hiệu (Typography)</div>
-        <label class="field-label">Dòng phụ trên</label>
-        <input type="text" id="in-crest" value="TRINITY OF RETRIBUTION · XI · XI" oninput="syncText()">
+        <div class="section-title">Chữ Bìa Page</div>
+        <label class="field-label">Dòng phụ nhỏ</label>
+        <input type="text" id="in-crest" value="BLOG CÁ NHÂN · XI · XI" oninput="syncText()">
 
-        <label class="field-label">Tên Page (Vàng kim 3D)</label>
+        <label class="field-label">Tên Page</label>
         <input type="text" id="in-title" value="BÁO ỨNG ĐỜI NHAU." oninput="syncText()">
 
-        <label class="field-label">Trích dẫn Bio</label>
+        <label class="field-label">Câu Bio Quote</label>
         <input type="text" id="in-bio" value="“What is grief, if not love persevering?”" oninput="syncText()">
-
-        <label class="field-label">Vị trí cụm chữ</label>
-        <select id="in-typo-pos" onchange="changeTypoPos(this.value)">
-          <option value="pos-bottom">Bên dưới sân khấu</option>
-          <option value="pos-top">Trên đỉnh sân khấu</option>
-        </select>
       </div>
     </div>
 
     <div class="sidebar-footer">
       <div class="toggle-row" style="padding:0 2px;">
-        <span style="font-size:11.5px; color:#7ee8ff;">👁️ Hiện Safe-Zone Avatar FB</span>
+        <span style="font-size:11px; color:#7ee8ff;">👁️ Hiện Safe-Zone Avatar FB</span>
         <input type="checkbox" id="safe-zone-toggle" onchange="toggleSafeZone(this.checked)">
       </div>
-      <button class="btn btn-primary full-w" id="export-btn" onclick="exportCoverPng()">
-        📸 CHỤP MÀN HÌNH & LƯU ẢNH HD (.PNG)
-      </button>
+      <div class="row-2">
+        <button class="btn" onclick="toggleCleanMode()">⛶ Xem sạch</button>
+        <button class="btn btn-primary" id="export-btn" onclick="exportCoverPng()">📸 Lưu Ảnh HD</button>
+      </div>
     </div>
   </aside>
 
-  <!-- ================= MAIN PREVIEW AREA ================= -->
   <main class="workspace">
     <div class="topbar">
-      <div>💡 <b>Mẹo:</b> Kéo trực tiếp trong mặt gương để căn mặt Creator · Kéo phụ kiện để đặt vị trí · <b>Ctrl + V</b> để dán ảnh tách nền</div>
+      <div>💡 <b>Mẹo:</b> Kéo trực tiếp ảnh trong gương để căn mặt · Bấm <b>Lưu Ảnh HD</b> để xuất PNG nét căng</div>
       <div class="topbar-controls">
-        <span>Thu phóng:</span>
-        <input type="range" id="zoom-slider" min="0.3" max="1" step="0.02" value="0.55" style="width:110px;" oninput="manualZoom(this.value)">
-        <button class="btn btn-sm" onclick="fitStage()">Vừa màn hình</button>
-        <button class="btn btn-sm" onclick="toggleCleanMode()">⛶ Xem sạch</button>
+        <span>Zoom:</span>
+        <input type="range" id="zoom-slider" min="0.15" max="1" step="0.02" value="0.55" style="width:100px;" oninput="manualZoom(this.value)">
+        <button class="btn btn-sm" onclick="fitStage()">Vừa màn</button>
       </div>
     </div>
 
     <div class="stage-viewport" id="stage-viewport">
       <div class="stage-scaler" id="stage-scaler">
+        <div id="cover-stage" class="theme-crimson layout-editorial">
+          <div class="stage-bg-atmos"></div>
+          <div class="subtle-border-line"></div>
 
-        <!-- ============== ACTUAL FACEBOOK COVER CANVAS ============== -->
-        <div id="cover-stage" class="theme-crimson">
-
-          <!-- Inline SVG Definitions cho hiệu ứng khắc nổi 3D LỒI LÕM thật -->
-          <svg style="position:absolute; width:0; height:0; pointer-events:none;" aria-hidden="true">
-            <defs>
-              <!-- 1. Bộ lọc Vàng Baroque 3D Lồi Lõm -->
-              <filter id="sculpt-gold" x="-15%" y="-15%" width="130%" height="130%">
-                <feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="bump"/>
-                <feDiffuseLighting in="bump" surfaceScale="5" diffuseConstant="1.15" lighting-color="#e3b659" result="diff">
-                  <fePointLight x="210" y="-40" z="210"/>
-                </feDiffuseLighting>
-                <feComposite in="diff" in2="SourceAlpha" operator="in" result="diffMasked"/>
-                <feSpecularLighting in="bump" surfaceScale="6.5" specularConstant="1.45" specularExponent="26" lighting-color="#fff4cc" result="spec">
-                  <fePointLight x="210" y="-40" z="220"/>
-                </feSpecularLighting>
-                <feComposite in="spec" in2="SourceAlpha" operator="in" result="specMasked"/>
-                <feBlend in="SourceGraphic" in2="diffMasked" mode="multiply" result="shaded"/>
-                <feComposite in="specMasked" in2="shaded" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="lit"/>
-                <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#1a0903" flood-opacity="0.7"/>
-              </filter>
-
-              <!-- 2. Bộ lọc Bạc Gothic 3D Lồi Lõm -->
-              <filter id="sculpt-silver" x="-15%" y="-15%" width="130%" height="130%">
-                <feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="bump"/>
-                <feDiffuseLighting in="bump" surfaceScale="5" diffuseConstant="1.1" lighting-color="#9ca9bc" result="diff">
-                  <fePointLight x="210" y="-40" z="210"/>
-                </feDiffuseLighting>
-                <feComposite in="diff" in2="SourceAlpha" operator="in" result="diffMasked"/>
-                <feSpecularLighting in="bump" surfaceScale="6.5" specularConstant="1.5" specularExponent="28" lighting-color="#ffffff" result="spec">
-                  <fePointLight x="210" y="-40" z="220"/>
-                </feSpecularLighting>
-                <feComposite in="spec" in2="SourceAlpha" operator="in" result="specMasked"/>
-                <feBlend in="SourceGraphic" in2="diffMasked" mode="multiply" result="shaded"/>
-                <feComposite in="specMasked" in2="shaded" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="lit"/>
-                <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#05070a" flood-opacity="0.8"/>
-              </filter>
-
-              <!-- 3. Bộ lọc Hắc Diện Thạch viền sáng 3D -->
-              <filter id="sculpt-obsidian" x="-15%" y="-15%" width="130%" height="130%">
-                <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="bump"/>
-                <feDiffuseLighting in="bump" surfaceScale="5" diffuseConstant="0.75" lighting-color="#4e4459" result="diff">
-                  <fePointLight x="210" y="-40" z="210"/>
-                </feDiffuseLighting>
-                <feComposite in="diff" in2="SourceAlpha" operator="in" result="diffMasked"/>
-                <feSpecularLighting in="bump" surfaceScale="6.5" specularConstant="1.3" specularExponent="32" lighting-color="#f2d694" result="spec">
-                  <fePointLight x="210" y="-40" z="220"/>
-                </feSpecularLighting>
-                <feComposite in="spec" in2="SourceAlpha" operator="in" result="specMasked"/>
-                <feComposite in="specMasked" in2="diffMasked" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>
-              </filter>
-
-              <!-- Gradient Vàng kim loại -->
-              <linearGradient id="goldBaseGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f5dc99"/>
-                <stop offset="45%" stop-color="#b5832d"/>
-                <stop offset="100%" stop-color="#5e3e0f"/>
-              </linearGradient>
-
-              <!-- Gradient Nhung Đỏ Rèm -->
-              <linearGradient id="velvetFoldGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="var(--curtain-2)"/>
-                <stop offset="30%" stop-color="var(--curtain-1)"/>
-                <stop offset="55%" stop-color="var(--curtain-3)"/>
-                <stop offset="80%" stop-color="var(--curtain-1)"/>
-                <stop offset="100%" stop-color="var(--curtain-2)"/>
-              </linearGradient>
-            </defs>
-          </svg>
-
-          <!-- LAYER 0: Bối cảnh nhà thờ & God Rays -->
-          <div class="bg-cathedral"></div>
-          <div class="god-rays"></div>
-          <div class="floor-stage"></div>
-          <div class="gothic-geometry"></div>
-
-          <!-- LAYER 1: Vòng Thiên Văn & Nhật Thực La Mã 3D (Mẫu 4, 5, 8) -->
-          <div class="celestial-backdrop">
-            <!-- Con mắt & Tia mặt trời (Ảnh 8) -->
-            <svg class="astrolabe-ring-flat" viewBox="0 0 600 600">
-              <g filter="url(#sculpt-gold)" stroke="url(#goldBaseGrad)" fill="none">
-                <circle cx="300" cy="300" r="215" stroke-width="1.2" opacity="0.6"/>
-                <circle cx="300" cy="300" r="195" stroke-width="2" stroke-dasharray="6 10"/>
-                <circle cx="300" cy="300" r="150" stroke-width="1" opacity="0.5"/>
-                <!-- 8 Tia kim chỉ nam dài -->
-                <path d="M300 18 L307 155 L300 175 L293 155 Z" fill="url(#goldBaseGrad)"/>
-                <path d="M300 582 L307 445 L300 425 L293 445 Z" fill="url(#goldBaseGrad)"/>
-                <path d="M18 300 L155 293 L175 300 L155 307 Z" fill="url(#goldBaseGrad)"/>
-                <path d="M582 300 L445 293 L425 300 L445 307 Z" fill="url(#goldBaseGrad)"/>
-                <path d="M90 90 L215 205 L205 215 Z" fill="url(#goldBaseGrad)" opacity="0.8"/>
-                <path d="M510 90 L385 205 L395 215 Z" fill="url(#goldBaseGrad)" opacity="0.8"/>
-                <path d="M90 510 L215 395 L205 385 Z" fill="url(#goldBaseGrad)" opacity="0.8"/>
-                <path d="M510 510 L385 395 L395 385 Z" fill="url(#goldBaseGrad)" opacity="0.8"/>
-                <!-- Con mắt trung tâm -->
-                <circle cx="300" cy="300" r="56" fill="#18090d" stroke-width="2.5"/>
-                <path d="M254 300 Q300 264 346 300 Q300 336 254 300 Z" stroke-width="2.5" fill="rgba(230,194,122,0.12)"/>
-                <circle cx="300" cy="300" r="17" fill="url(#goldBaseGrad)"/>
-              </g>
-            </svg>
-
-            <!-- Vòng quay La Mã nằm nghiêng 3D (Ảnh 4 & 5) -->
-            <svg class="astrolabe-ring-3d" viewBox="0 0 800 800">
-              <g filter="url(#sculpt-gold)">
-                <circle cx="400" cy="400" r="355" fill="none" stroke="url(#goldBaseGrad)" stroke-width="14"/>
-                <circle cx="400" cy="400" r="320" fill="none" stroke="url(#goldBaseGrad)" stroke-width="4"/>
-                <circle cx="400" cy="400" r="275" fill="none" stroke="url(#goldBaseGrad)" stroke-width="2" stroke-dasharray="14 8"/>
-                <g fill="#ffe9ad" font-family="Cormorant Garamond, serif" font-size="34" font-weight="700" text-anchor="middle">
-                  <text x="400" y="72">XII</text>
-                  <text x="572" y="118" transform="rotate(30 572 118)">I</text>
-                  <text x="690" y="242" transform="rotate(60 690 242)">II</text>
-                  <text x="735" y="410" transform="rotate(90 735 410)">III</text>
-                  <text x="690" y="575" transform="rotate(120 690 575)">IV</text>
-                  <text x="570" y="696" transform="rotate(150 570 696)">V</text>
-                  <text x="400" y="742" transform="rotate(180 400 742)">VI</text>
-                  <text x="230" y="696" transform="rotate(210 230 696)">VII</text>
-                  <text x="110" y="575" transform="rotate(240 110 575)">VIII</text>
-                  <text x="65" y="410" transform="rotate(270 65 410)">IX</text>
-                  <text x="110" y="242" transform="rotate(300 110 242)">X</text>
-                  <text x="228" y="118" transform="rotate(330 228 118)">XI</text>
-                </g>
-              </g>
-            </svg>
-          </div>
-
-          <!-- LAYER PROPS: Hậu cảnh -->
           <div class="props-layer z-back" id="layer-z-back"></div>
-
-          <!-- LAYER 2: 3 KHUNG GƯƠNG BAROQUE 3D -->
-          <div class="mirrors-stage" id="mirrors-stage"></div>
-
-          <!-- LAYER PROPS: Trung cảnh -->
+          <div class="mirrors-row" id="mirrors-row"></div>
           <div class="props-layer z-mid" id="layer-z-mid"></div>
 
-          <!-- LAYER 3: RÈM NHUNG SÂN KHẤU 3D (Mẫu 17) -->
-          <div class="curtains-wrap">
-            <!-- Rèm Trái -->
-            <svg class="curtain-side curtain-left" viewBox="0 0 320 680" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="cFoldL1" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#170205"/>
-                  <stop offset="35%" stop-color="var(--curtain-1)"/>
-                  <stop offset="68%" stop-color="var(--curtain-3)"/>
-                  <stop offset="100%" stop-color="#120104"/>
-                </linearGradient>
-                <linearGradient id="cFoldL2" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#210308"/>
-                  <stop offset="50%" stop-color="var(--curtain-3)"/>
-                  <stop offset="100%" stop-color="#110204"/>
-                </linearGradient>
-              </defs>
-              <g filter="drop-shadow(18px 8px 22px rgba(0,0,0,0.92))">
-                <!-- Nếp gấp sau -->
-                <path d="M0 0 L280 0 C225 180 185 280 120 350 C150 470 110 580 0 680 Z" fill="url(#cFoldL1)"/>
-                <!-- Nếp gấp giữa -->
-                <path d="M0 0 L215 0 C175 140 140 245 85 320 C110 440 72 560 0 680 Z" fill="url(#cFoldL2)"/>
-                <!-- Nếp gấp trước -->
-                <path d="M0 0 L135 0 C110 150 75 260 40 360 C55 470 30 580 0 680 Z" fill="url(#cFoldL1)"/>
-                <!-- Viền chỉ vàng sang trọng -->
-                <path d="M276 0 C222 180 182 280 118 350 C148 470 108 580 2 678" fill="none" stroke="url(#goldBaseGrad)" stroke-width="5"/>
-                <!-- Dây buộc & Tua rua vàng -->
-                <path d="M0 322 Q68 355 124 345" fill="none" stroke="url(#goldBaseGrad)" stroke-width="7" filter="url(#sculpt-gold)"/>
-                <circle cx="122" cy="347" r="9" fill="url(#goldBaseGrad)" filter="url(#sculpt-gold)"/>
-                <path d="M116 355 L110 412 L134 412 L128 355 Z" fill="url(#goldBaseGrad)" filter="url(#sculpt-gold)"/>
-              </g>
-            </svg>
-
-            <!-- Rèm Phải (đối xứng) -->
-            <svg class="curtain-side curtain-right" viewBox="0 0 320 680" preserveAspectRatio="none">
-              <g filter="drop-shadow(18px 8px 22px rgba(0,0,0,0.92))">
-                <path d="M0 0 L280 0 C225 180 185 280 120 350 C150 470 110 580 0 680 Z" fill="url(#cFoldL1)"/>
-                <path d="M0 0 L215 0 C175 140 140 245 85 320 C110 440 72 560 0 680 Z" fill="url(#cFoldL2)"/>
-                <path d="M0 0 L135 0 C110 150 75 260 40 360 C55 470 30 580 0 680 Z" fill="url(#cFoldL1)"/>
-                <path d="M276 0 C222 180 182 280 118 350 C148 470 108 580 2 678" fill="none" stroke="url(#goldBaseGrad)" stroke-width="5"/>
-                <path d="M0 322 Q68 355 124 345" fill="none" stroke="url(#goldBaseGrad)" stroke-width="7" filter="url(#sculpt-gold)"/>
-                <circle cx="122" cy="347" r="9" fill="url(#goldBaseGrad)" filter="url(#sculpt-gold)"/>
-                <path d="M116 355 L110 412 L134 412 L128 355 Z" fill="url(#goldBaseGrad)" filter="url(#sculpt-gold)"/>
-              </g>
-            </svg>
+          <div class="typo-block">
+            <div class="typo-kicker" id="out-crest">BLOG CÁ NHÂN · XI · XI</div>
+            <div class="typo-title-wrap">
+              <div class="typo-title-shadow" id="out-title-shadow">BÁO ỨNG ĐỜI NHAU.</div>
+              <div class="typo-title" id="out-title">BÁO ỨNG ĐỜI NHAU.</div>
+            </div>
+            <div class="typo-divider"></div>
+            <div class="typo-bio" id="out-bio">“What is grief, if not love persevering?”</div>
           </div>
 
-          <!-- LAYER PROPS: Tiền cảnh -->
           <div class="props-layer z-front" id="layer-z-front"></div>
 
-          <!-- LAYER 5: TYPOGRAPHY HOÀNG GIA -->
-          <div class="typography-layer pos-bottom" id="typography-layer">
-            <div class="top-crest-text" id="out-crest">TRINITY OF RETRIBUTION · XI · XI</div>
-            <div class="title-wrap">
-              <div class="title-shadow" id="out-title-shadow">BÁO ỨNG ĐỜI NHAU.</div>
-              <div class="title-gold" id="out-title-gold">BÁO ỨNG ĐỜI NHAU.</div>
-            </div>
-            <div class="bio-quote" id="out-bio">“What is grief, if not love persevering?”</div>
-          </div>
-
-          <!-- LAYER 6: BỤI VÀNG, TÀN LỬA & LÔNG QUẠ BAY (Mẫu 13) -->
           <svg class="embers-layer" viewBox="0 0 1640 624" preserveAspectRatio="none">
-            <g fill="#ffcc75">
-              <circle cx="380" cy="140" r="2.2" opacity="0.8"/>
-              <circle cx="445" cy="480" r="3" opacity="0.65"/>
-              <circle cx="620" cy="95" r="1.8" opacity="0.9"/>
-              <circle cx="810" cy="520" r="2.5" opacity="0.7"/>
-              <circle cx="980" cy="110" r="2" opacity="0.85"/>
-              <circle cx="1190" cy="450" r="3.2" opacity="0.55"/>
-              <circle cx="1310" cy="190" r="2" opacity="0.75"/>
-              <circle cx="290" cy="360" r="2.8" opacity="0.6"/>
-              <circle cx="715" cy="240" r="1.6" opacity="0.8"/>
-              <circle cx="940" cy="350" r="1.8" opacity="0.8"/>
+            <g fill="#ff6647" opacity="0.65">
+              <circle cx="320" cy="110" r="2.2"/><circle cx="540" cy="495" r="2.5"/>
+              <circle cx="880" cy="70" r="1.8"/><circle cx="1160" cy="540" r="2.4"/>
+              <circle cx="1410" cy="150" r="2"/><circle cx="1490" cy="420" r="2.6"/>
             </g>
-            <!-- Lông quạ đen bay rải rác -->
-            <g fill="#0c070b" stroke="rgba(210,160,90,0.22)" stroke-width="0.8" filter="drop-shadow(0 8px 12px rgba(0,0,0,0.8))">
-              <path d="M280 95 C305 88 338 96 355 112 C332 108 308 112 288 102 Z" transform="rotate(-18 315 100)"/>
-              <path d="M1280 82 C1315 74 1348 86 1365 102 C1340 99 1312 103 1288 92 Z" transform="rotate(24 1320 90)"/>
-              <path d="M475 530 C508 518 542 528 560 546 C532 541 504 546 482 538 Z" transform="rotate(12 515 535)"/>
-              <path d="M1115 510 C1148 498 1185 512 1205 528 C1176 523 1146 526 1122 518 Z" transform="rotate(-22 1155 515)"/>
+            <g fill="#ffe2a8" opacity="0.55">
+              <circle cx="430" cy="240" r="1.4"/><circle cx="720" cy="555" r="1.6"/>
+              <circle cx="1010" cy="120" r="1.5"/><circle cx="1320" cy="310" r="1.7"/>
             </g>
           </svg>
 
-          <!-- FACEBOOK SAFE-ZONE GUIDE -->
           <div class="fb-safe-overlay" id="fb-safe-overlay">
             <div class="fb-mobile-crop"></div>
             <div class="fb-avatar-ghost">VÙNG AVATAR FB (MOBILE)<br/>Tránh đặt mặt vào đây</div>
           </div>
-
         </div>
       </div>
     </div>
   </main>
 
-  <button class="btn btn-primary clean-exit-btn" onclick="toggleCleanMode()">✕ Thoát chế độ xem sạch (ESC)</button>
+  <button class="btn btn-primary clean-exit-btn" onclick="toggleCleanMode()">✕ Thoát (ESC)</button>
   <div class="toast" id="toast"></div>
 
   <script>
-    /* ================= STATE MANAGEMENT ================= */
     const creators = [
-      {
-        id: 0,
-        role: 'I · THE ARCHITECT',
-        name: 'CREATOR I',
-        img: '',
-        zoom: 1,
-        panX: 0,
-        panY: 0,
-        cracked: true,
-        hideFrame: false,
-        mood: 'normal'
-      },
-      {
-        id: 1,
-        role: 'II · THE SOVEREIGN',
-        name: 'CREATOR II',
-        img: '',
-        zoom: 1,
-        panX: 0,
-        panY: 0,
-        cracked: false,
-        hideFrame: false,
-        mood: 'normal'
-      },
-      {
-        id: 2,
-        role: 'III · THE WITNESS',
-        name: 'CREATOR III',
-        img: '',
-        zoom: 1,
-        panX: 0,
-        panY: 0,
-        cracked: true,
-        hideFrame: false,
-        mood: 'normal'
-      }
+      { id: 0, role: 'XÁ LỢI', name: 'Rz', img: '', zoom: 1, panX: 0, panY: 0, cracked: false, hideFrame: false, mood: 'normal' },
+      { id: 1, role: 'BẤT LƯƠNG', name: 'ysz', img: '', zoom: 1, panX: 0, panY: 0, cracked: false, hideFrame: false, mood: 'normal' },
+      { id: 2, role: 'BÁO ỨNG', name: 'SD', img: '', zoom: 1, panX: 0, panY: 0, cracked: false, hideFrame: false, mood: 'normal' }
     ];
 
     let props = [];
     let selectedPropId = null;
     let propIdCounter = 1;
     let currentScale = 0.55;
-    let stageW = 1640;
-    let stageH = 624;
+    const stageW = 1640;
+    const stageH = 624;
 
-    /* ================= INIT & UI BUILDERS ================= */
     window.addEventListener('DOMContentLoaded', () => {
       renderCreatorControls();
       renderMirrorsStage();
+      renderPropList();
       fitStage();
       window.addEventListener('resize', fitStage);
       initClipboardPaste();
@@ -1288,21 +592,18 @@
       document.getElementById(tabId).classList.add('active');
     }
 
-    function showToast(msg, duration = 3500) {
+    function showToast(msg, ms = 3500) {
       const t = document.getElementById('toast');
       t.innerHTML = msg;
       t.classList.add('show');
-      clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.remove('show'), duration);
+      clearTimeout(t._t);
+      t._t = setTimeout(() => t.classList.remove('show'), ms);
     }
 
-    /* ================= SCALE & VIEWPORT ================= */
     function fitStage() {
       const vp = document.getElementById('stage-viewport');
-      const padW = vp.clientWidth - 48;
-      const padH = vp.clientHeight - 48;
-      const scale = Math.min(padW / stageW, padH / stageH, 1);
-      currentScale = Math.max(0.25, +scale.toFixed(2));
+      const s = Math.min((vp.clientWidth - 28) / stageW, (vp.clientHeight - 28) / stageH, 1);
+      currentScale = Math.max(0.15, +s.toFixed(2));
       document.documentElement.style.setProperty('--preview-scale', currentScale);
       document.getElementById('zoom-slider').value = currentScale;
     }
@@ -1314,56 +615,48 @@
 
     function toggleCleanMode() {
       document.body.classList.toggle('clean-mode');
-      setTimeout(fitStage, 50);
+      setTimeout(fitStage, 60);
     }
 
-    /* ================= CREATORS & 3D MIRRORS ================= */
+    /* ============ CREATORS & MIRRORS ============ */
     function renderCreatorControls() {
-      const wrap = document.getElementById('creators-controls');
-      wrap.innerHTML = creators.map((c, idx) => `
+      document.getElementById('creators-controls').innerHTML = creators.map((c, idx) => `
         <div class="section-box">
           <div class="section-title">
-            <span>🪞 Gương ${idx + 1} · ${idx === 1 ? 'Trung Tâm' : (idx === 0 ? 'Trái' : 'Phải')}</span>
-            <label style="font-size:10.5px; color:#ccc; display:flex; align-items:center; gap:4px; cursor:pointer;">
-              <input type="checkbox" ${c.cracked ? 'checked' : ''} onchange="updateCreator(${idx}, 'cracked', this.checked)">
-              Nứt kính
+            <span>🪞 Khung ${idx + 1} · ${escapeHtml(c.name)}</span>
+            <label style="font-size:10.5px; color:#ccc; display:flex; align-items:center; gap:4px;">
+              <input type="checkbox" ${c.cracked ? 'checked' : ''} onchange="updateCreator(${idx}, 'cracked', this.checked)"> Vết nứt
             </label>
           </div>
-
           <div style="display:flex; gap:6px; margin-bottom:6px;">
             <input type="file" id="c-file-${idx}" accept="image/*" style="display:none" onchange="uploadCreatorFile(${idx}, event)">
             <button class="btn btn-sm" style="flex:1" onclick="document.getElementById('c-file-${idx}').click()">📁 Chọn ảnh CRT ${idx+1}</button>
             <button class="btn btn-sm" onclick="pasteUrlForCreator(${idx})">🔗 Link</button>
           </div>
-
           <div class="row-2">
             <div>
               <label class="field-label">Danh hiệu</label>
-              <input type="text" value="${c.role}" oninput="updateCreator(${idx}, 'role', this.value)">
+              <input type="text" value="${escapeHtml(c.role)}" oninput="updateCreator(${idx}, 'role', this.value)">
             </div>
             <div>
-              <label class="field-label">Tên Creator</label>
-              <input type="text" value="${c.name}" oninput="updateCreator(${idx}, 'name', this.value)">
+              <label class="field-label">Tên</label>
+              <input type="text" value="${escapeHtml(c.name)}" oninput="updateCreator(${idx}, 'name', this.value)">
             </div>
           </div>
-
-          <label class="field-label">Zoom ảnh mặt <span id="cz-${idx}">${Math.round(c.zoom * 100)}%</span></label>
+          <label class="field-label">Zoom mặt <span id="cz-${idx}">${Math.round(c.zoom*100)}%</span></label>
           <input type="range" min="0.5" max="2.5" step="0.02" value="${c.zoom}" oninput="updateCreator(${idx}, 'zoom', parseFloat(this.value)); document.getElementById('cz-${idx}').textContent=Math.round(this.value*100)+'%'">
-
           <div class="row-2" style="margin-top:4px;">
             <div>
-              <label class="field-label">Chế độ màu</label>
+              <label class="field-label">Màu ảnh</label>
               <select onchange="updateCreator(${idx}, 'mood', this.value)">
-                <option value="normal" ${c.mood==='normal'?'selected':''}>Gốc hài hòa</option>
-                <option value="gothic" ${c.mood==='gothic'?'selected':''}>Gothic U Tối</option>
-                <option value="crimson" ${c.mood==='crimson'?'selected':''}>Ánh Đỏ Kịch Tính</option>
-                <option value="emerald" ${c.mood==='emerald'?'selected':''}>Ám Xanh Nghiệp Quả</option>
+                <option value="normal" ${c.mood==='normal'?'selected':''}>Màu gốc</option>
+                <option value="gothic" ${c.mood==='gothic'?'selected':''}>Gothic Trầm</option>
+                <option value="crimson" ${c.mood==='crimson'?'selected':''}>Ám Đỏ Kịch</option>
               </select>
             </div>
             <div style="display:flex; align-items:flex-end;">
-              <label style="font-size:10.5px; color:#bdb1a8; display:flex; align-items:center; gap:5px; padding-bottom:6px; cursor:pointer;">
-                <input type="checkbox" ${c.hideFrame ? 'checked' : ''} onchange="updateCreator(${idx}, 'hideFrame', this.checked)">
-                Ẩn viền (ghép PNG ngoài)
+              <label style="font-size:10.5px; color:#bdb1a8; display:flex; align-items:center; gap:5px; padding-bottom:6px;">
+                <input type="checkbox" ${c.hideFrame ? 'checked' : ''} onchange="updateCreator(${idx}, 'hideFrame', this.checked)"> Ẩn viền riêng
               </label>
             </div>
           </div>
@@ -1371,232 +664,133 @@
       `).join('');
     }
 
-    function getBaroqueFrameSvg(metal, idx) {
-      let filterId = 'sculpt-gold';
-      let baseStroke = 'url(#goldBaseGrad)';
-      let gemColor = '#a61124';
-      if (metal === 'silver') {
-        filterId = 'sculpt-silver';
-        baseStroke = '#b8c4d4';
-        gemColor = '#6e1026';
-      } else if (metal === 'obsidian') {
-        filterId = 'sculpt-obsidian';
-        baseStroke = '#2b2430';
-        gemColor = '#c9932c';
-      }
-
+    function getCornersSvg() {
       return `
-        <svg class="mirror-frame-svg" viewBox="0 0 420 560">
-          <g filter="url(#${filterId})">
-            <!-- Vòng khung chính đắp nổi dày -->
-            <ellipse cx="210" cy="285" rx="168" ry="222" fill="none" stroke="${baseStroke}" stroke-width="26"/>
-            <ellipse cx="210" cy="285" rx="150" ry="204" fill="none" stroke="${baseStroke}" stroke-width="7"/>
-            <ellipse cx="210" cy="285" rx="184" ry="238" fill="none" stroke="${baseStroke}" stroke-width="5"/>
-
-            <!-- Hoa văn vương miện Baroque đỉnh gương -->
-            <path d="M210 12 C226 35 256 32 272 52 C248 64 235 66 210 64 C185 66 172 64 148 52 C164 32 194 35 210 12 Z" fill="${baseStroke}"/>
-            <path d="M135 55 C110 42 92 64 114 82 C132 76 150 72 162 66 Z" fill="${baseStroke}"/>
-            <path d="M285 55 C310 42 328 64 306 82 C288 76 270 72 258 66 Z" fill="${baseStroke}"/>
-            <circle cx="210" cy="48" r="11" fill="${gemColor}" stroke="${baseStroke}" stroke-width="3"/>
-
-            <!-- Tai hoa văn cuộn 2 bên gương -->
-            <path d="M36 225 C8 210 12 260 32 275 C12 290 12 340 42 330 C48 295 48 260 36 225 Z" fill="${baseStroke}"/>
-            <path d="M384 225 C412 210 408 260 388 275 C408 290 408 340 378 330 C372 295 372 260 384 225 Z" fill="${baseStroke}"/>
-
-            <!-- Chân đế hoa văn đáy gương -->
-            <path d="M150 496 C172 518 195 524 210 548 C225 524 248 518 270 496 C244 504 224 506 210 506 C196 506 176 504 150 496 Z" fill="${baseStroke}"/>
-            <circle cx="210" cy="516" r="8" fill="${gemColor}" stroke="${baseStroke}" stroke-width="2.5"/>
+        <svg class="mirror-corners-svg" viewBox="0 0 240 440" preserveAspectRatio="none">
+          <g stroke="var(--frame-rim)" stroke-width="1.4" fill="none" opacity="0.9">
+            <path d="M12 40 L12 12 L40 12 M12 22 C20 22 22 20 22 12"/>
+            <circle cx="12" cy="12" r="2.8" fill="var(--frame-sub)"/>
+            <path d="M228 40 L228 12 L200 12 M228 22 C220 22 218 20 218 12"/>
+            <circle cx="228" cy="12" r="2.8" fill="var(--frame-sub)"/>
+            <path d="M12 400 L12 428 L40 428 M12 418 C20 418 22 420 22 428"/>
+            <circle cx="12" cy="428" r="2.8" fill="var(--frame-sub)"/>
+            <path d="M228 400 L228 428 L200 428 M228 418 C220 418 218 420 218 428"/>
+            <circle cx="228" cy="428" r="2.8" fill="var(--frame-sub)"/>
           </g>
-        </svg>
-      `;
-    }
-
-    function getMoodFilterCss(mood) {
-      if (mood === 'gothic') return 'contrast(1.18) saturate(0.75) brightness(0.9)';
-      if (mood === 'crimson') return 'contrast(1.15) sepia(0.25) hue-rotate(-22deg) saturate(1.25)';
-      if (mood === 'emerald') return 'contrast(1.12) sepia(0.28) hue-rotate(88deg) saturate(1.15)';
-      return 'contrast(1.06) saturate(0.95)';
+        </svg>`;
     }
 
     function renderMirrorsStage() {
-      const stage = document.getElementById('mirrors-stage');
       const shape = document.getElementById('mirror-shape').value;
-      const metal = document.getElementById('mirror-metal').value;
-      const arcTilt = parseInt(document.getElementById('mirror-arc-tilt').value, 10);
-      const gap = parseInt(document.getElementById('mirror-gap').value, 10);
+      const style = document.getElementById('mirror-style').value;
+      const tilt = parseInt(document.getElementById('mirror-tilt').value, 10);
+      const row = document.getElementById('mirrors-row');
 
-      stage.style.gap = gap + 'px';
+      row.innerHTML = creators.map((c, idx) => {
+        const rotY = idx === 0 ? tilt : (idx === 2 ? -tilt : 0);
+        const filterCss = c.mood === 'gothic'
+          ? 'contrast(1.16) saturate(0.75) brightness(0.92)'
+          : (c.mood === 'crimson' ? 'contrast(1.14) sepia(0.22) hue-rotate(-20deg) saturate(1.2)' : 'contrast(1.05)');
+        const imgTf = `translate(${c.panX}px, ${c.panY}px) scale(${c.zoom})`;
 
-      stage.innerHTML = creators.map((c, idx) => {
-        const posClass = idx === 1 ? 'center-mirror' : (idx === 0 ? 'left-mirror' : 'right-mirror');
-        let rotY = 0;
-        if (idx === 0) rotY = arcTilt;
-        if (idx === 2) rotY = -arcTilt;
-        const transform3d = `perspective(1100px) rotateY(${rotY}deg)`;
-
-        const imgFilter = getMoodFilterCss(c.mood);
-        const imgTransform = `translate(${c.panX}px, ${c.panY}px) scale(${c.zoom})`;
-
-        const imgContent = c.img
-          ? `
-            <div class="creator-img-layer">
-              <img class="creator-img" src="${c.img}" style="transform:${imgTransform}; filter:${imgFilter};" alt="Creator ${idx+1}"/>
-            </div>
-            ${c.cracked ? `
-              <div class="creator-img-layer creator-shard-offset">
-                <img class="creator-img" src="${c.img}" style="transform:${imgTransform}; filter:${imgFilter};" alt=""/>
-              </div>
-            ` : ''}
-          `
-          : `
-            <div class="creator-img-layer">
-              <div class="creator-placeholder">
-                <strong>CRT ${idx + 1}</strong>
-                <span>Up ảnh tại cột trái<br/>hoặc kéo căn chỉnh mặt</span>
-              </div>
-            </div>
-          `;
+        const imgHtml = c.img
+          ? `<div class="creator-img-layer"><img class="creator-img" src="${c.img}" style="transform:${imgTf}; filter:${filterCss};"/></div>` +
+            (c.cracked ? `<div class="creator-img-layer creator-shard"><img class="creator-img" src="${c.img}" style="transform:${imgTf}; filter:${filterCss};"/></div>` : '')
+          : `<div class="creator-img-layer"><div class="creator-placeholder"><strong>CRT ${idx+1}</strong><span>Chọn ảnh từ cột trái</span></div></div>`;
 
         return `
-          <div class="mirror-unit ${posClass} ${c.cracked ? 'is-cracked' : ''} ${c.hideFrame ? 'hide-default-frame' : ''}"
-               style="transform:${transform3d};"
-               data-creator-idx="${idx}">
-            <div class="mirror-cast-shadow"></div>
-
-            <div class="mirror-glass-wrap shape-${shape}" onpointerdown="startPanCreator(event, ${idx})">
-              ${imgContent}
-              <div class="mirror-vignette"></div>
-              <div class="mirror-gleam"></div>
-
-              <!-- Vết nứt kính vỡ 3D (mẫu ảnh 3 & 14) -->
-              <svg class="mirror-crack-overlay" viewBox="0 0 300 420" preserveAspectRatio="none">
-                <path d="M298 162 L188 212 L105 248 L2 204" fill="none" stroke="rgba(0,0,0,0.85)" stroke-width="5"/>
-                <path d="M298 160 L188 210 L105 246 L2 202" fill="none" stroke="rgba(255,245,220,0.9)" stroke-width="1.8"/>
-                <path d="M188 210 L235 128 M105 246 L68 325 M148 228 L165 278" fill="none" stroke="rgba(255,245,220,0.55)" stroke-width="1.1"/>
+          <div class="mirror-card slot-${idx} style-${style} ${c.cracked?'is-cracked':''} ${c.hideFrame?'hide-default-frame':''}"
+               style="${rotY ? `transform:perspective(1000px) rotateY(${rotY}deg);` : ''}"
+               data-cidx="${idx}" onpointerdown="startPanCreator(event, ${idx})">
+            <div class="mirror-drop-shadow"></div>
+            <div class="mirror-glass shape-${shape}">
+              ${imgHtml}
+              <div class="mirror-shade"></div>
+              <div class="mirror-inner-frame"></div>
+              <svg class="mirror-crack-svg" viewBox="0 0 240 440" preserveAspectRatio="none">
+                <path d="M238 148 L152 195 L82 232 L2 192" fill="none" stroke="rgba(0,0,0,0.75)" stroke-width="3.5"/>
+                <path d="M238 147 L152 194 L82 231 L2 191" fill="none" stroke="rgba(255,250,240,0.85)" stroke-width="1.2"/>
               </svg>
+              <div class="card-caption">
+                <div class="caption-line"><span class="caption-star">✦</span></div>
+                <div class="caption-role">${escapeHtml(c.role)}</div>
+                <div class="caption-name">${escapeHtml(c.name)}</div>
+              </div>
             </div>
-
-            ${getBaroqueFrameSvg(metal, idx)}
-
-            <div class="mirror-plate">
-              <div class="plate-role">${escapeHtml(c.role)}</div>
-              <div class="plate-name">${escapeHtml(c.name)}</div>
-            </div>
-          </div>
-        `;
+            ${getCornersSvg()}
+          </div>`;
       }).join('');
     }
 
-    function updateMirrorStyles() {
-      document.getElementById('val-tilt').textContent = document.getElementById('mirror-arc-tilt').value + '°';
-      document.getElementById('val-gap').textContent = document.getElementById('mirror-gap').value + 'px';
-      renderMirrorsStage();
-    }
-
-    function updateCreator(idx, key, val) {
-      creators[idx][key] = val;
-      renderMirrorsStage();
-    }
+    function updateCreator(idx, key, val) { creators[idx][key] = val; renderMirrorsStage(); }
 
     function uploadCreatorFile(idx, e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        creators[idx].img = ev.target.result;
-        creators[idx].panX = 0;
-        creators[idx].panY = 0;
-        renderMirrorsStage();
-        showToast(`✅ Đã cập nhật ảnh cho Creator ${idx + 1}`);
-      };
-      reader.readAsDataURL(file);
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => { creators[idx].img = ev.target.result; creators[idx].panX = 0; creators[idx].panY = 0; renderMirrorsStage(); };
+      r.readAsDataURL(file);
     }
 
     async function pasteUrlForCreator(idx) {
-      const url = prompt(`Dán Link ảnh cho Creator ${idx + 1}:`);
-      if (!url) return;
+      const url = prompt(`Dán Link ảnh CRT ${idx+1}:`); if (!url) return;
       const dataUrl = await tryFetchImageAsDataUrl(url.trim());
       creators[idx].img = dataUrl || url.trim();
       renderMirrorsStage();
     }
 
-    /* Kéo trực tiếp bên trong mặt gương để căn mặt Creator */
     function startPanCreator(e, idx) {
       if (!creators[idx].img) return;
       e.preventDefault();
-      const startX = e.clientX;
-      const startY = e.clientY;
-      const origX = creators[idx].panX;
-      const origY = creators[idx].panY;
-
-      function onMove(ev) {
-        creators[idx].panX = origX + (ev.clientX - startX) / currentScale;
-        creators[idx].panY = origY + (ev.clientY - startY) / currentScale;
-        const unit = document.querySelector(`.mirror-unit[data-creator-idx="${idx}"]`);
-        if (unit) {
-          unit.querySelectorAll('.creator-img').forEach(im => {
-            im.style.transform = `translate(${creators[idx].panX}px, ${creators[idx].panY}px) scale(${creators[idx].zoom})`;
-          });
-        }
-      }
-      function onUp() {
-        window.removeEventListener('pointermove', onMove);
-        window.removeEventListener('pointerup', onUp);
-      }
+      const sx = e.clientX, sy = e.clientY, ox = creators[idx].panX, oy = creators[idx].panY;
+      const onMove = ev => {
+        creators[idx].panX = ox + (ev.clientX - sx) / currentScale;
+        creators[idx].panY = oy + (ev.clientY - sy) / currentScale;
+        const card = document.querySelector(`.mirror-card[data-cidx="${idx}"]`);
+        if (card) card.querySelectorAll('.creator-img').forEach(im => im.style.transform = `translate(${creators[idx].panX}px, ${creators[idx].panY}px) scale(${creators[idx].zoom})`);
+      };
+      const onUp = () => { window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); };
       window.addEventListener('pointermove', onMove);
       window.addEventListener('pointerup', onUp);
     }
 
-    /* ================= 3D REMOVE-BG PROPS STUDIO ================= */
+    /* ============ REMOVE-BG PROPS ============ */
     async function tryFetchImageAsDataUrl(url) {
       try {
         const res = await fetch(url, { mode: 'cors' });
-        if (!res.ok) throw new Error('HTTP error');
+        if (!res.ok) throw new Error();
         const blob = await res.blob();
-        return await new Promise((resolve) => {
-          const r = new FileReader();
-          r.onload = () => resolve(r.result);
-          r.readAsDataURL(blob);
-        });
-      } catch (err) {
-        showToast('⚠️ Link ảnh này chặn CORS! Khi bấm xuất ảnh PNG có thể bị lỗi. Mẹo: Chuột phải ảnh gốc -> <b>Copy Image</b> -> nhấn <b>Ctrl+V</b> vào đây!', 6000);
+        return await new Promise(resv => { const r = new FileReader(); r.onload = () => resv(r.result); r.readAsDataURL(blob); });
+      } catch {
+        showToast('⚠️ Link ngoài chặn CORS. Hãy tải ảnh về máy rồi up lên, hoặc Copy ảnh -> Ctrl+V!', 5000);
         return null;
       }
     }
 
     async function addPropFromUrl() {
-      const input = document.getElementById('prop-url-input');
-      const url = input.value.trim();
-      if (!url) return;
+      const inp = document.getElementById('prop-url-input');
+      const url = inp.value.trim(); if (!url) return;
       const dataUrl = await tryFetchImageAsDataUrl(url);
       spawnProp(dataUrl || url, 'Phụ kiện Link');
-      input.value = '';
+      inp.value = '';
     }
 
     function handlePropFiles(e) {
-      const files = Array.from(e.target.files);
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = ev => spawnProp(ev.target.result, file.name.replace(/\.[^.]+$/, ''));
-        reader.readAsDataURL(file);
+      Array.from(e.target.files).forEach(f => {
+        const r = new FileReader();
+        r.onload = ev => spawnProp(ev.target.result, f.name.replace(/\.[^.]+$/, ''));
+        r.readAsDataURL(f);
       });
       e.target.value = '';
     }
 
     function initClipboardPaste() {
       window.addEventListener('paste', e => {
-        const activeTag = document.activeElement.tagName;
-        if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
-        const items = (e.clipboardData || window.clipboardData).items;
-        for (const item of items) {
+        if (['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+        for (const item of (e.clipboardData || window.clipboardData).items) {
           if (item.type.startsWith('image/')) {
-            const file = item.getAsFile();
-            const reader = new FileReader();
-            reader.onload = ev => {
-              spawnProp(ev.target.result, 'Ảnh dán Ctrl+V');
-              showToast('✨ Đã dán phụ kiện 3D mới! Kéo để đặt vị trí.');
-            };
-            reader.readAsDataURL(file);
+            const r = new FileReader();
+            r.onload = ev => { spawnProp(ev.target.result, 'Ảnh dán'); showToast('✨ Đã dán phụ kiện!'); };
+            r.readAsDataURL(item.getAsFile());
           }
         }
       });
@@ -1604,320 +798,149 @@
 
     function spawnProp(src, label) {
       const id = 'prop-' + (propIdCounter++);
-      const newProp = {
-        id,
-        label: label || `Phụ kiện ${propIdCounter}`,
-        src,
-        layer: 'z-front',
-        x: stageW / 2 - 110 + (Math.random() * 120 - 60),
-        y: stageH / 2 - 110 + (Math.random() * 80 - 40),
-        scale: 75,
-        rx: 0,
-        ry: 0,
-        rz: 0,
-        flip: false,
-        shadow: 78,
-        rim: 45,
-        mood: 96,
-        blur: 0
-      };
-      props.push(newProp);
+      props.push({ id, label, src, layer: 'z-front', x: stageW/2 - 120, y: stageH/2 - 120, scale: 75, rx: 0, ry: 0, rz: 0, flip: false, shadow: 75, rim: 40, mood: 95 });
       selectedPropId = id;
-      renderPropsAll();
-      syncInspector();
+      renderPropsAll(); syncInspector();
     }
 
     function renderPropsAll() {
-      const layers = {
-        'z-back': document.getElementById('layer-z-back'),
-        'z-mid': document.getElementById('layer-z-mid'),
-        'z-front': document.getElementById('layer-z-front')
-      };
+      const layers = { 'z-back': document.getElementById('layer-z-back'), 'z-mid': document.getElementById('layer-z-mid'), 'z-front': document.getElementById('layer-z-front') };
       Object.values(layers).forEach(el => el.innerHTML = '');
-
       props.forEach(p => {
         const div = document.createElement('div');
         div.className = 'prop-item' + (p.id === selectedPropId ? ' selected' : '');
-        div.id = p.id;
-        div.style.left = p.x + 'px';
-        div.style.top = p.y + 'px';
-
-        const flipSign = p.flip ? -1 : 1;
+        div.id = p.id; div.style.left = p.x + 'px'; div.style.top = p.y + 'px';
         const s = p.scale / 100;
-        div.style.transform = `perspective(1000px) rotateX(${p.rx}deg) rotateY(${p.ry}deg) rotateZ(${p.rz}deg) scale(${s * flipSign}, ${s})`;
-
-        // Xây dựng hiệu ứng "LỒI LÕM & CHÂN THẬT 3D" cho phụ kiện remove-bg
-        const shadowOpacity = (p.shadow / 100) * 0.85;
-        const rimAlpha = (p.rim / 100) * 0.65;
-        const contactShadow = p.shadow > 0
-          ? `drop-shadow(0 ${Math.round(p.shadow * 0.14)}px ${Math.round(p.shadow * 0.22)}px rgba(0,0,0,${shadowOpacity}))`
-          : '';
-        const rimDrop = p.rim > 0
-          ? `drop-shadow(0 -2px ${Math.max(2, Math.round(p.rim * 0.08))}px rgba(255,220,145,${rimAlpha}))`
-          : '';
-        const moodFilter = `brightness(${p.mood}%) contrast(${100 + (100 - p.mood) * 0.35}%) blur(${p.blur}px)`;
-
-        div.innerHTML = `
-          <div class="prop-render-wrap">
-            ${p.shadow > 10 ? `<img class="prop-shadow-cast" src="${p.src}" style="width:260px; opacity:${shadowOpacity * 0.72};"/>` : ''}
-            <img class="prop-main-img" src="${p.src}" style="width:260px; filter:${moodFilter} ${contactShadow} ${rimDrop};" />
-          </div>
-        `;
-
+        div.style.transform = `perspective(1000px) rotateX(${p.rx}deg) rotateY(${p.ry}deg) rotateZ(${p.rz}deg) scale(${s * (p.flip ? -1 : 1)}, ${s})`;
+        const shOp = (p.shadow / 100) * 0.85, rimOp = (p.rim / 100) * 0.6;
+        const fCss = `brightness(${p.mood}%) contrast(${100 + (100 - p.mood) * 0.3}%) ` +
+          (p.shadow > 0 ? `drop-shadow(0 ${Math.round(p.shadow*0.14)}px ${Math.round(p.shadow*0.22)}px rgba(0,0,0,${shOp})) ` : '') +
+          (p.rim > 0 ? `drop-shadow(0 -2px ${Math.max(2, Math.round(p.rim*0.08))}px rgba(255,220,150,${rimOp}))` : '');
+        div.innerHTML = `<div class="prop-render-wrap">${p.shadow>15 ? `<img class="prop-shadow-cast" src="${p.src}" style="width:260px; opacity:${shOp*0.7};"/>` : ''}<img class="prop-main-img" src="${p.src}" style="width:260px; filter:${fCss};"/></div>`;
         div.addEventListener('pointerdown', ev => startDragProp(ev, p.id));
         layers[p.layer].appendChild(div);
       });
-
       renderPropList();
     }
 
     function renderPropList() {
+      document.getElementById('prop-count').textContent = props.length;
       const list = document.getElementById('prop-list');
-      document.getElementById('prop-count').textContent = `${props.length} vật thể`;
-      if (!props.length) {
-        list.innerHTML = `<p style="font-size:11px; color:var(--text-muted); text-align:center; padding:8px 0;">Chưa có phụ kiện. Hãy tải ảnh PNG tách nền hoặc nhấn Ctrl+V!</p>`;
-        return;
-      }
-      list.innerHTML = props.map(p => `
-        <div class="prop-list-item ${p.id === selectedPropId ? 'active' : ''}" onclick="selectProp('${p.id}')">
-          <img class="prop-thumb" src="${p.src}" />
-          <div style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-            <div style="font-weight:600; color:#f2e7d8;">${escapeHtml(p.label)}</div>
-            <div style="font-size:10px; color:var(--text-muted);">${p.layer === 'z-front' ? 'Tiền cảnh' : (p.layer === 'z-mid' ? 'Trung cảnh' : 'Hậu cảnh')} · ${p.scale}%</div>
-          </div>
-        </div>
-      `).join('');
+      list.innerHTML = props.length ? props.map(p => `
+        <div class="prop-list-item ${p.id===selectedPropId?'active':''}" onclick="selectProp('${p.id}')">
+          <img class="prop-thumb" src="${p.src}"/>
+          <span style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(p.label)}</span>
+        </div>`).join('') : '<p style="font-size:11px; color:var(--text-muted); text-align:center;">Chưa có phụ kiện</p>';
     }
 
-    function selectProp(id) {
-      selectedPropId = id;
-      renderPropsAll();
-      syncInspector();
-    }
+    function selectProp(id) { selectedPropId = id; renderPropsAll(); syncInspector(); }
 
     function syncInspector() {
-      const box = document.getElementById('prop-inspector');
-      const p = props.find(x => x.id === selectedPropId);
+      const box = document.getElementById('prop-inspector'), p = props.find(x => x.id === selectedPropId);
       if (!p) { box.style.display = 'none'; return; }
       box.style.display = 'block';
-
       document.getElementById('p-layer').value = p.layer;
-      document.getElementById('p-scale').value = p.scale;
-      document.getElementById('p-rx').value = p.rx;
-      document.getElementById('p-ry').value = p.ry;
-      document.getElementById('p-rz').value = p.rz;
-      document.getElementById('p-shadow').value = p.shadow;
-      document.getElementById('p-rim').value = p.rim;
-      document.getElementById('p-mood').value = p.mood;
-      document.getElementById('p-blur').value = p.blur;
-
-      document.getElementById('vp-scale').textContent = p.scale + '%';
-      document.getElementById('vp-rx').textContent = p.rx + '°';
-      document.getElementById('vp-ry').textContent = p.ry + '°';
-      document.getElementById('vp-rz').textContent = p.rz + '°';
-      document.getElementById('vp-shadow').textContent = p.shadow + '%';
-      document.getElementById('vp-rim').textContent = p.rim + '%';
-      document.getElementById('vp-mood').textContent = p.mood + '%';
-      document.getElementById('vp-blur').textContent = p.blur + 'px';
+      document.getElementById('p-scale').value = p.scale; document.getElementById('vp-scale').textContent = p.scale + '%';
+      document.getElementById('p-rx').value = p.rx; document.getElementById('vp-rx').textContent = p.rx + '°';
+      document.getElementById('p-ry').value = p.ry; document.getElementById('vp-ry').textContent = p.ry + '°';
+      document.getElementById('p-rz').value = p.rz; document.getElementById('vp-rz').textContent = p.rz + '°';
+      document.getElementById('p-shadow').value = p.shadow; document.getElementById('vp-shadow').textContent = p.shadow + '%';
+      document.getElementById('p-rim').value = p.rim; document.getElementById('vp-rim').textContent = p.rim + '%';
+      document.getElementById('p-mood').value = p.mood; document.getElementById('vp-mood').textContent = p.mood + '%';
     }
 
     function updateSelectedProp() {
-      const p = props.find(x => x.id === selectedPropId);
-      if (!p) return;
+      const p = props.find(x => x.id === selectedPropId); if (!p) return;
       p.layer = document.getElementById('p-layer').value;
-      p.scale = parseInt(document.getElementById('p-scale').value, 10);
-      p.rx = parseInt(document.getElementById('p-rx').value, 10);
-      p.ry = parseInt(document.getElementById('p-ry').value, 10);
-      p.rz = parseInt(document.getElementById('p-rz').value, 10);
-      p.shadow = parseInt(document.getElementById('p-shadow').value, 10);
-      p.rim = parseInt(document.getElementById('p-rim').value, 10);
-      p.mood = parseInt(document.getElementById('p-mood').value, 10);
-      p.blur = parseFloat(document.getElementById('p-blur').value);
-      syncInspector();
-      renderPropsAll();
+      p.scale = +document.getElementById('p-scale').value; p.rx = +document.getElementById('p-rx').value;
+      p.ry = +document.getElementById('p-ry').value; p.rz = +document.getElementById('p-rz').value;
+      p.shadow = +document.getElementById('p-shadow').value; p.rim = +document.getElementById('p-rim').value;
+      p.mood = +document.getElementById('p-mood').value;
+      syncInspector(); renderPropsAll();
     }
 
-    function flipSelectedProp() {
-      const p = props.find(x => x.id === selectedPropId);
-      if (!p) return;
-      p.flip = !p.flip;
-      renderPropsAll();
-    }
-
+    function flipSelectedProp() { const p = props.find(x => x.id === selectedPropId); if (p) { p.flip = !p.flip; renderPropsAll(); } }
     function duplicateSelectedProp() {
-      const p = props.find(x => x.id === selectedPropId);
-      if (!p) return;
-      const clone = { ...p, id: 'prop-' + (propIdCounter++), label: p.label + ' (Copy)', x: p.x + 35, y: p.y + 35 };
-      props.push(clone);
-      selectedPropId = clone.id;
-      renderPropsAll();
-      syncInspector();
+      const p = props.find(x => x.id === selectedPropId); if (!p) return;
+      const c = { ...p, id: 'prop-' + (propIdCounter++), label: p.label + ' (Copy)', x: p.x + 30, y: p.y + 30 };
+      props.push(c); selectedPropId = c.id; renderPropsAll(); syncInspector();
     }
-
     function deleteSelectedProp() {
       props = props.filter(x => x.id !== selectedPropId);
       selectedPropId = props.length ? props[props.length - 1].id : null;
-      renderPropsAll();
-      syncInspector();
+      renderPropsAll(); syncInspector();
     }
 
     function startDragProp(e, id) {
-      e.stopPropagation();
-      e.preventDefault();
-      if (selectedPropId !== id) {
-        selectedPropId = id;
-        renderPropsAll();
-        syncInspector();
-      }
-      const p = props.find(x => x.id === id);
-      const startX = e.clientX;
-      const startY = e.clientY;
-      const origX = p.x;
-      const origY = p.y;
-
-      function onMove(ev) {
-        p.x = origX + (ev.clientX - startX) / currentScale;
-        p.y = origY + (ev.clientY - startY) / currentScale;
-        const el = document.getElementById(id);
-        if (el) {
-          el.style.left = p.x + 'px';
-          el.style.top = p.y + 'px';
-        }
-      }
-      function onUp() {
-        window.removeEventListener('pointermove', onMove);
-        window.removeEventListener('pointerup', onUp);
-      }
-      window.addEventListener('pointermove', onMove);
-      window.addEventListener('pointerup', onUp);
+      e.stopPropagation(); e.preventDefault();
+      if (selectedPropId !== id) { selectedPropId = id; renderPropsAll(); syncInspector(); }
+      const p = props.find(x => x.id === id), sx = e.clientX, sy = e.clientY, ox = p.x, oy = p.y;
+      const onMove = ev => {
+        p.x = ox + (ev.clientX - sx) / currentScale; p.y = oy + (ev.clientY - sy) / currentScale;
+        const el = document.getElementById(id); if (el) { el.style.left = p.x + 'px'; el.style.top = p.y + 'px'; }
+      };
+      const onUp = () => { window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); };
+      window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp);
     }
 
-    /* Click ra nền trống thì bỏ chọn phụ kiện */
     document.getElementById('cover-stage').addEventListener('pointerdown', e => {
-      if (!e.target.closest('.prop-item')) {
-        selectedPropId = null;
-        renderPropsAll();
-        syncInspector();
-      }
+      if (!e.target.closest('.prop-item')) { selectedPropId = null; renderPropsAll(); syncInspector(); }
     });
 
-    /* ================= STAGE, THEME & TYPOGRAPHY ================= */
-    function changeTheme(themeClass) {
-      const stage = document.getElementById('cover-stage');
-      stage.classList.remove('theme-crimson', 'theme-obsidian', 'theme-emerald');
-      stage.classList.add(themeClass);
+    /* ============ STAGE & EXPORT ============ */
+    function changeLayout(val) {
+      const st = document.getElementById('cover-stage');
+      st.classList.remove('layout-editorial', 'layout-center');
+      st.classList.add(val);
     }
-
-    function changeFormat(fmt) {
-      const [w, h] = fmt.split('x').map(Number);
-      stageW = w;
-      stageH = h;
-      document.documentElement.style.setProperty('--stage-w', w + 'px');
-      document.documentElement.style.setProperty('--stage-h', h + 'px');
-      fitStage();
+    function changeTheme(val) {
+      const st = document.getElementById('cover-stage');
+      st.classList.remove('theme-crimson', 'theme-gold', 'theme-emerald');
+      st.classList.add(val);
     }
-
-    function toggleStageEl(selector, show) {
-      const el = document.querySelector(selector);
-      if (el) el.style.display = show ? '' : 'none';
-    }
-
+    function toggleStageEl(sel, show) { const el = document.querySelector(sel); if (el) el.style.display = show ? '' : 'none'; }
+    function toggleSafeZone(show) { document.getElementById('fb-safe-overlay').classList.toggle('visible', show); }
     function syncText() {
-      const crest = document.getElementById('in-crest').value;
-      const title = document.getElementById('in-title').value;
-      const bio = document.getElementById('in-bio').value;
-      document.getElementById('out-crest').textContent = crest;
-      document.getElementById('out-title-shadow').textContent = title;
-      document.getElementById('out-title-gold').textContent = title;
-      document.getElementById('out-bio').textContent = bio;
-    }
-
-    function changeTypoPos(posClass) {
-      const layer = document.getElementById('typography-layer');
-      layer.classList.remove('pos-bottom', 'pos-top');
-      layer.classList.add(posClass);
-    }
-
-    function toggleSafeZone(show) {
-      document.getElementById('fb-safe-overlay').classList.toggle('visible', show);
+      document.getElementById('out-crest').textContent = document.getElementById('in-crest').value;
+      const t = document.getElementById('in-title').value;
+      document.getElementById('out-title-shadow').textContent = t;
+      document.getElementById('out-title').textContent = t;
+      document.getElementById('out-bio').textContent = document.getElementById('in-bio').value;
     }
 
     function initGlobalKeybinds() {
       window.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && document.body.classList.contains('clean-mode')) {
-          toggleCleanMode();
-        }
-        const activeTag = document.activeElement.tagName;
-        if ((e.key === 'Delete' || e.key === 'Backspace') && activeTag !== 'INPUT' && selectedPropId) {
-          deleteSelectedProp();
-        }
+        if (e.key === 'Escape' && document.body.classList.contains('clean-mode')) toggleCleanMode();
+        if ((e.key === 'Delete' || e.key === 'Backspace') && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName) && selectedPropId) deleteSelectedProp();
       });
     }
 
-    /* ================= SCREENSHOT & EXPORT PNG ================= */
     async function exportCoverPng() {
-      const btn = document.getElementById('export-btn');
-      const prevText = btn.innerHTML;
-      btn.innerHTML = '⏳ Đang render ảnh HD...';
-      btn.disabled = true;
-
-      // Ẩn khung chọn & Safe-Zone trước khi chụp
-      const prevSelected = selectedPropId;
-      selectedPropId = null;
-      renderPropsAll();
-
-      const safeEl = document.getElementById('fb-safe-overlay');
-      const wasSafeVisible = safeEl.classList.contains('visible');
-      safeEl.classList.remove('visible');
-
+      const btn = document.getElementById('export-btn'), prev = btn.innerHTML;
+      btn.innerHTML = '⏳ Đang xuất...'; btn.disabled = true;
+      const prevSel = selectedPropId; selectedPropId = null; renderPropsAll();
+      const safe = document.getElementById('fb-safe-overlay'), wasSafe = safe.classList.contains('visible');
+      safe.classList.remove('visible');
       const stage = document.getElementById('cover-stage');
 
       try {
-        const dataUrl = await htmlToImage.toPng(stage, {
-          width: stageW,
-          height: stageH,
-          pixelRatio: 1.5, // Xuất siêu nét ~2460x936px
-          cacheBust: true
-        });
-        downloadDataUrl(dataUrl, 'bao-ung-doi-nhau-cover.png');
-        showToast('🎉 Đã chụp và tải ảnh bìa HD thành công!');
-      } catch (err) {
-        console.warn('Thử phương án fallback skipFonts:', err);
+        const dataUrl = await htmlToImage.toPng(stage, { width: stageW, height: stageH, pixelRatio: 1.5, cacheBust: true });
+        dl(dataUrl); showToast('🎉 Đã lưu ảnh PNG HD thành công!');
+      } catch {
         try {
-          const dataUrlFallback = await htmlToImage.toPng(stage, {
-            width: stageW,
-            height: stageH,
-            pixelRatio: 1.5,
-            skipFonts: true
-          });
-          downloadDataUrl(dataUrlFallback, 'bao-ung-doi-nhau-cover.png');
-          showToast('🎉 Đã lưu ảnh PNG! (Mẹo: chạy qua Live Server để giữ font sắc nét tối đa)');
-        } catch (err2) {
-          showToast('❌ Không thể tự động xuất do ảnh link ngoài bị chặn CORS! Hãy bấm nút "⛶ Xem sạch" rồi chụp màn hình Win+Shift+S, hoặc tải ảnh phụ kiện về máy rồi up lên.', 7000);
+          const dataUrl2 = await htmlToImage.toPng(stage, { width: stageW, height: stageH, pixelRatio: 1.5, skipFonts: true });
+          dl(dataUrl2); showToast('🎉 Đã lưu ảnh PNG!');
+        } catch {
+          showToast('❌ Không xuất tự động được do link ngoài chặn CORS. Bấm "Xem sạch" rồi chụp màn hình nhé!', 6000);
         }
       } finally {
-        if (wasSafeVisible) safeEl.classList.add('visible');
-        selectedPropId = prevSelected;
-        renderPropsAll();
-        btn.innerHTML = prevText;
-        btn.disabled = false;
+        if (wasSafe) safe.classList.add('visible');
+        selectedPropId = prevSel; renderPropsAll(); btn.innerHTML = prev; btn.disabled = false;
       }
     }
 
-    function downloadDataUrl(dataUrl, filename) {
-      const a = document.createElement('a');
-      a.href = dataUrl;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({
-        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
-      }[s]));
-    }
+    function dl(url) { const a = document.createElement('a'); a.href = url; a.download = 'bao-ung-doi-nhau-cover.png'; document.body.appendChild(a); a.click(); a.remove(); }
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   </script>
 </body>
 </html>
