@@ -1836,6 +1836,136 @@
     @media (prefers-reduced-motion: reduce) {
       .rq-card-inner, .rq-card, .rq-card.is-shaking, #randomQuoteScreen, .rq-result-panel, .rq-zoom-card { transition: none; animation: none; }
     }
+    /* ==========================================================================
+       ✦ DASHBOARD: TRÌNH SOẠN LINK & NHÂN VẬT ✦
+       ========================================================================== */
+    .builder-card {
+      background: rgba(20, 23, 28, 0.35);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-family: var(--font-ui);
+    }
+    body.light-mode .builder-card { background: rgba(255, 255, 255, 0.58); }
+    .builder-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .builder-sec-title { font-size: 0.92rem; font-weight: 600; color: var(--c-light); }
+    .builder-label { display: block; font-size: 0.82rem; opacity: 0.85; margin-bottom: 5px; }
+    .builder-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 600px) { .builder-grid-2 { grid-template-columns: 1fr; } }
+
+    .builder-input, .builder-select, .builder-textarea {
+      width: 100%;
+      background: rgba(24, 27, 33, 0.5);
+      border: 1px solid var(--glass-border);
+      color: var(--c-lightest);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    body.light-mode .builder-input,
+    body.light-mode .builder-select,
+    body.light-mode .builder-textarea { background: rgba(255, 255, 255, 0.85); }
+    .builder-select option { background: #1d2129; color: #f7f7f9; }
+    body.light-mode .builder-select option { background: #ffffff; color: #262b33; }
+    .builder-input:focus, .builder-select:focus, .builder-textarea:focus { border-color: var(--c-light); }
+
+    .builder-links-list { display: flex; flex-direction: column; gap: 8px; }
+    .builder-link-row {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr) 34px;
+      gap: 8px;
+      align-items: center;
+    }
+    .builder-link-row input { margin-bottom: 0; }
+    @media (max-width: 600px) {
+      .builder-link-row { grid-template-columns: minmax(0, 1fr) 34px; }
+      .builder-link-row .bl-label { grid-column: 1; grid-row: 1; }
+      .builder-link-row .btn-del-link { grid-column: 2; grid-row: 1; }
+      .builder-link-row .bl-url { grid-column: 1 / -1; grid-row: 2; }
+    }
+
+    .btn-add-link {
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--glass-border);
+      background: rgba(154, 160, 168, 0.25);
+      color: var(--c-lightest);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-add-link:hover { background: rgba(154, 160, 168, 0.45); border-color: var(--c-light); }
+    .btn-del-link {
+      width: 34px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 107, 139, 0.4);
+      background: rgba(255, 107, 139, 0.12);
+      color: #ff6b8b;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-del-link:hover { background: rgba(255, 107, 139, 0.28); }
+
+    .builder-tag-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .builder-tag-chip {
+      padding: 3px 9px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--c-lightest);
+      font-size: 0.72rem;
+      cursor: pointer;
+      opacity: 0.75;
+    }
+    .builder-tag-chip.active { background: var(--c-mid); color: #fff; opacity: 1; border-color: var(--c-lightest); }
+
+    .builder-actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+    .builder-act-btn {
+      flex: 1 1 160px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: rgba(154, 160, 168, 0.35);
+      color: var(--c-lightest);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .builder-act-btn:hover { background: rgba(154, 160, 168, 0.55); border-color: #fff; }
+    .builder-act-btn.primary { background: var(--c-mid); color: #fff; }
+
+    .builder-code-out {
+      width: 100%;
+      min-height: 165px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      background: rgba(14, 16, 20, 0.78);
+      color: #e6e8ec;
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 10px;
+      resize: vertical;
+      outline: none;
+    }
+    body.light-mode .builder-code-out { background: #232730; color: #f7f7f9; }
  </style>    
 </head>
 <body>
@@ -2157,8 +2287,9 @@
             </div>
         </div>
         <div class="dash-tabs">
-            <button class="dash-tab active" onclick="switchDashTab('notifs')">Thông báo <span id="notifBadge" style="background:#ff6b8b; padding:2px 6px; border-radius:10px; font-size:0.7rem; margin-left:4px;">0</span></button>
-            <button class="dash-tab" onclick="switchDashTab('settings')">Hồ sơ cá nhân</button>
+            <button class="dash-tab active" data-dash-tab="notifs" onclick="switchDashTab('notifs')">Thông báo <span id="notifBadge" style="background:#ff6b8b; padding:2px 6px; border-radius:10px; font-size:0.7rem; margin-left:4px;">0</span></button>
+            <button class="dash-tab" data-dash-tab="settings" onclick="switchDashTab('settings')">Hồ sơ cá nhân</button>
+            <button class="dash-tab" data-dash-tab="builder" onclick="switchDashTab('builder')">Soạn Link / Nhân vật</button>
             <button class="dash-tab" onclick="sysLogout()" style="margin-left: auto; border-color: #ff6b8b; color: #ff6b8b; background: rgba(255, 107, 139, 0.1);">Đăng xuất</button>
         </div>
         <div class="dash-content" id="tabNotifs"><div id="notifListContainer"></div></div>
@@ -2170,6 +2301,108 @@
                 <input type="password" id="setPass" class="sys-input" placeholder="Nhập mật khẩu mới">
                 <button class="sys-btn" style="margin-top: 15px;" onclick="sysSaveProfile()"> Cập nhật Thông Tin </button>
             </div>
+        </div>
+        <div class="dash-content" id="tabBuilder" style="display: none;">
+          <div class="builder-card">
+            <div class="builder-sec-head">
+              <div class="builder-sec-title">✦ Chọn nhân vật để thêm/sửa link hoặc tạo mới</div>
+            </div>
+            <select id="bldSelectChar" class="builder-select" onchange="loadCharIntoBuilder()">
+              <option value="-1">✨ Tạo nhân vật mới (Mẫu trống)</option>
+            </select>
+            <div style="font-size:0.76rem; opacity:0.75; line-height:1.45;">
+              Mẹo: Chọn nhân vật có sẵn để thêm tuyến mới nhanh, sau đó bấm <b>Xem thử ngay</b> để kiểm tra giao diện hoặc bấm <b>Copy toàn bộ characters.js</b> rồi dán đè vào file <code>characters.js</code>.
+            </div>
+          </div>
+
+          <div class="builder-card">
+            <div class="builder-sec-head">
+              <div class="builder-sec-title">1. Cẩm nang / Web nhân vật (webLink)</div>
+              <button type="button" class="btn-add-link" onclick="addBuilderLinkRow('web')">+ Thêm link Cẩm nang</button>
+            </div>
+            <div class="builder-links-list" id="bldWebList"></div>
+          </div>
+
+          <div class="builder-card">
+            <div class="builder-sec-head">
+              <div class="builder-sec-title">2. Book hàng ➻❥ (ggaiLink)</div>
+              <button type="button" class="btn-add-link" onclick="addBuilderLinkRow('ggai')">+ Thêm link Book hàng</button>
+            </div>
+            <div class="builder-links-list" id="bldGgaiList"></div>
+          </div>
+
+          <div class="builder-card">
+            <div class="builder-sec-head">
+              <div class="builder-sec-title">3. Liên kết thêm (extraLinks — tùy chọn)</div>
+              <button type="button" class="btn-add-link" onclick="addBuilderLinkRow('extra')">+ Thêm link khác</button>
+            </div>
+            <div class="builder-links-list" id="bldExtraList"></div>
+          </div>
+
+          <div class="builder-card">
+            <div class="builder-sec-head">
+              <div class="builder-sec-title">4. Thông tin nhân vật</div>
+            </div>
+            <div class="builder-grid-2">
+              <div>
+                <label class="builder-label">Tên nhân vật</label>
+                <input type="text" id="bldName" class="builder-input" oninput="refreshBuilderCode()" placeholder="VD: Lăng Mạc">
+              </div>
+              <div>
+                <label class="builder-label">Phân loại</label>
+                <select id="bldType" class="builder-select" onchange="refreshBuilderCode()">
+                  <option value="Character">Character</option>
+                  <option value="Open World">Open World</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="builder-grid-2">
+              <div>
+                <label class="builder-label">Creator (nhiều người cách nhau dấu phẩy)</label>
+                <input type="text" id="bldCreator" class="builder-input" oninput="refreshBuilderCode()" placeholder="VD: Rz hoặc Rz, ysz, SD">
+              </div>
+              <div>
+                <label class="builder-label">Warning (để trống nếu không có)</label>
+                <input type="text" id="bldWarning" class="builder-input" oninput="refreshBuilderCode()" placeholder="VD: Chứa yếu tố bạo lực...">
+              </div>
+            </div>
+
+            <label class="builder-label">Dòng giới thiệu / Quote dưới ảnh</label>
+            <input type="text" id="bldTitle" class="builder-input" oninput="refreshBuilderCode()" placeholder="VD: 𐚁. Đại thiếu gia nhà họ Lăng.">
+
+            <div class="builder-grid-2">
+              <div>
+                <label class="builder-label">Đường dẫn ảnh đại diện (img)</label>
+                <input type="text" id="bldImg" class="builder-input" oninput="refreshBuilderCode()" placeholder="./assets/Chars/...">
+              </div>
+              <div>
+                <label class="builder-label">Link nguồn ảnh (imgSource)</label>
+                <input type="text" id="bldImgSource" class="builder-input" oninput="refreshBuilderCode()" placeholder="https://tensor.art/...">
+              </div>
+            </div>
+
+            <label class="builder-label">Hashtags (chạm để chọn nhanh hoặc tự gõ cách nhau dấu phẩy)</label>
+            <div class="builder-tag-chips" id="bldTagChips"></div>
+            <input type="text" id="bldTags" class="builder-input" oninput="syncBuilderTagChips(); refreshBuilderCode();" placeholder="#Character, #R18+, #Slowburn">
+
+            <label class="builder-label">Sơ lược (Lore) — xuống dòng bình thường, code tự chuyển thành &lt;br&gt;</label>
+            <textarea id="bldLore" class="builder-textarea" rows="4" oninput="refreshBuilderCode()" placeholder="Nhập sơ lược nhân vật hoặc các tuyến..."></textarea>
+          </div>
+
+          <div class="builder-actions-row">
+            <button type="button" class="builder-act-btn" onclick="previewBuilderChar()">👁️ Xem thử ngay</button>
+            <button type="button" class="builder-act-btn primary" onclick="copyBuilderOutput('single')">📋 Copy code 1 nhân vật</button>
+            <button type="button" class="builder-act-btn primary" onclick="copyBuilderOutput('full')">📦 Copy toàn bộ characters.js</button>
+          </div>
+
+          <div class="builder-card">
+            <div class="builder-sec-head">
+              <div class="builder-sec-title">Code xuất ra (tự động cập nhật)</div>
+              <span id="bldCopyStatus" style="font-size:0.75rem; color:#8ef0b0;"></span>
+            </div>
+            <textarea id="bldCodeOutput" class="builder-code-out" readonly></textarea>
+          </div>
         </div>
     </div>
   </div>
@@ -2810,18 +3043,274 @@
     }
 
     window.switchDashTab = function(tab) {
-        document.querySelectorAll('.dash-tab').forEach(b => b.classList.remove('active'));
-        document.getElementById('tabNotifs').style.display = 'none';
-        document.getElementById('tabSettings').style.display = 'none';
-        
-        if(tab === 'notifs') {
-            document.querySelectorAll('.dash-tab')[0].classList.add('active');
-            document.getElementById('tabNotifs').style.display = 'block';
-        } else {
-            document.querySelectorAll('.dash-tab')[1].classList.add('active');
-            document.getElementById('tabSettings').style.display = 'block';
-        }
+        document.querySelectorAll('.dash-tab').forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-dash-tab') === tab);
+        });
+        document.getElementById('tabNotifs').style.display = tab === 'notifs' ? 'block' : 'none';
+        document.getElementById('tabSettings').style.display = tab === 'settings' ? 'block' : 'none';
+        const bldTab = document.getElementById('tabBuilder');
+        if (bldTab) bldTab.style.display = tab === 'builder' ? 'block' : 'none';
+        if (tab === 'builder') initBuilderUI();
     }
+
+    /* ==========================================================================
+       ✦ DASHBOARD BUILDER: THÊM NHIỀU LINK TÙY CHỈNH & XUẤT CODE characters.js ✦
+       ========================================================================== */
+    let _builderInitialized = false;
+
+    function bldEscAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function initBuilderUI() {
+      const sel = document.getElementById('bldSelectChar');
+      if (!sel) return;
+      const prevVal = sel.value;
+      sel.innerHTML = '<option value="-1">✨ Tạo nhân vật mới (Mẫu trống)</option>';
+      MY_CONFIG.characters.forEach((ch, idx) => {
+        sel.innerHTML += '<option value="' + idx + '">' + bldEscAttr(ch.name) + ' (' + bldEscAttr((ch.type || '').trim()) + ')</option>';
+      });
+      if (!_builderInitialized) {
+        _builderInitialized = true;
+        renderBuilderTagChips();
+        loadCharIntoBuilder();
+      } else {
+        sel.value = prevVal;
+      }
+    }
+
+    function renderBuilderTagChips() {
+      const box = document.getElementById('bldTagChips');
+      if (!box) return;
+      box.innerHTML = '';
+      (MY_CONFIG.allTags || []).forEach(tag => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'builder-tag-chip';
+        btn.textContent = tag;
+        btn.onclick = () => {
+          const inp = document.getElementById('bldTags');
+          const cur = inp.value.split(',').map(s => s.trim()).filter(Boolean);
+          const idx = cur.findIndex(t => t.toLowerCase() === tag.toLowerCase());
+          if (idx >= 0) cur.splice(idx, 1);
+          else cur.push(tag);
+          inp.value = cur.join(', ');
+          syncBuilderTagChips();
+          refreshBuilderCode();
+        };
+        box.appendChild(btn);
+      });
+      syncBuilderTagChips();
+    }
+
+    window.syncBuilderTagChips = function() {
+      const inp = document.getElementById('bldTags');
+      const box = document.getElementById('bldTagChips');
+      if (!inp || !box) return;
+      const curSet = new Set(inp.value.split(',').map(s => s.trim().toLowerCase()).filter(Boolean));
+      box.querySelectorAll('.builder-tag-chip').forEach(btn => {
+        btn.classList.toggle('active', curSet.has(btn.textContent.toLowerCase()));
+      });
+    };
+
+    window.addBuilderLinkRow = function(kind, labelVal = '', urlVal = '') {
+      const listId = kind === 'web' ? 'bldWebList' : (kind === 'ggai' ? 'bldGgaiList' : 'bldExtraList');
+      const listEl = document.getElementById(listId);
+      if (!listEl) return;
+
+      const row = document.createElement('div');
+      row.className = 'builder-link-row';
+      const labelPh = kind === 'web'
+        ? 'Tên link (VD: Cẩm nang Tuyến 1)'
+        : (kind === 'ggai' ? 'Tên tuyến (VD: Tuyến 1 · Thân phận cố định)' : 'Tên link (VD: Playlist riêng)');
+
+      row.innerHTML =
+        '<input type="text" class="builder-input bl-label" placeholder="' + labelPh + '" value="' + bldEscAttr(labelVal) + '">' +
+        '<input type="text" class="builder-input bl-url" placeholder="Dán link URL (https://...)" value="' + bldEscAttr(urlVal) + '">' +
+        '<button type="button" class="btn-del-link" title="Xóa link này">&times;</button>';
+
+      row.querySelectorAll('input').forEach(inp => inp.addEventListener('input', refreshBuilderCode));
+      row.querySelector('.btn-del-link').addEventListener('click', () => {
+        row.remove();
+        refreshBuilderCode();
+      });
+      listEl.appendChild(row);
+      refreshBuilderCode();
+    };
+
+    function fillBuilderLinks(kind, raw, defaultSingleLabel, multiPrefix) {
+      const listId = kind === 'web' ? 'bldWebList' : (kind === 'ggai' ? 'bldGgaiList' : 'bldExtraList');
+      const listEl = document.getElementById(listId);
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      let items = [];
+      if (typeof parseCharacterLinks === 'function') {
+        items = parseCharacterLinks(raw, defaultSingleLabel, multiPrefix);
+      } else if (typeof raw === 'string' && raw.trim()) {
+        items = [{ label: '', url: raw.trim() }];
+      } else if (Array.isArray(raw)) {
+        items = raw.map((it, idx) => typeof it === 'string'
+          ? { label: raw.length > 1 ? (multiPrefix + ' ' + (idx + 1)) : '', url: it }
+          : { label: it.label || it.name || it.title || '', url: it.url || it.link || it.href || '' }
+        ).filter(x => x.url);
+      }
+
+      if (items.length === 0) {
+        if (kind !== 'extra') addBuilderLinkRow(kind, '', '');
+      } else {
+        items.forEach(it => {
+          const showLabel = (items.length === 1 && it.label === defaultSingleLabel) ? '' : it.label;
+          addBuilderLinkRow(kind, showLabel, it.url);
+        });
+      }
+    }
+
+    window.loadCharIntoBuilder = function() {
+      const sel = document.getElementById('bldSelectChar');
+      const idx = parseInt(sel ? sel.value : '-1', 10);
+      if (idx >= 0 && MY_CONFIG.characters[idx]) {
+        const c = MY_CONFIG.characters[idx];
+        document.getElementById('bldName').value = c.name || '';
+        document.getElementById('bldType').value = (c.type || '').trim() === 'Open World' ? 'Open World' : 'Character';
+        document.getElementById('bldCreator').value = Array.isArray(c.creator) ? c.creator.join(', ') : (c.creator || sysCurrentUser || '');
+        document.getElementById('bldWarning').value = c.warning || '';
+        document.getElementById('bldTitle').value = c.title || '';
+        document.getElementById('bldImg').value = c.img || '';
+        document.getElementById('bldImgSource').value = c.imgSource || c.imgLink || '';
+        document.getElementById('bldTags').value = (c.tags || []).join(', ');
+        document.getElementById('bldLore').value = String(c.lore || '').replace(/<br\s*\/?>/gi, '\n');
+
+        fillBuilderLinks('web', c.webLink, 'Cẩm nang / Web nhân vật', 'Tuyến');
+        fillBuilderLinks('ggai', c.ggaiLink, 'Book hàng ➻❥', 'Tuyến');
+        fillBuilderLinks('extra', c.extraLinks || c.customLinks || c.links, 'Liên kết khác', 'Liên kết');
+      } else {
+        document.getElementById('bldName').value = '';
+        document.getElementById('bldType').value = 'Character';
+        document.getElementById('bldCreator').value = sysCurrentUser || 'Rz';
+        document.getElementById('bldWarning').value = '';
+        document.getElementById('bldTitle').value = '';
+        document.getElementById('bldImg').value = './assets/Chars/';
+        document.getElementById('bldImgSource').value = '';
+        document.getElementById('bldTags').value = '#Character';
+        document.getElementById('bldLore').value = '';
+
+        fillBuilderLinks('web', '', 'Cẩm nang / Web nhân vật', 'Tuyến');
+        fillBuilderLinks('ggai', '', 'Book hàng ➻❥', 'Tuyến');
+        fillBuilderLinks('extra', '', 'Liên kết khác', 'Liên kết');
+      }
+      syncBuilderTagChips();
+      refreshBuilderCode();
+    };
+
+    function collectBuilderLinks(kind, defaultSingleLabel, multiPrefix) {
+      const listId = kind === 'web' ? 'bldWebList' : (kind === 'ggai' ? 'bldGgaiList' : 'bldExtraList');
+      const listEl = document.getElementById(listId);
+      if (!listEl) return '';
+
+      const rows = Array.from(listEl.querySelectorAll('.builder-link-row')).map(row => ({
+        label: row.querySelector('.bl-label').value.trim(),
+        url: row.querySelector('.bl-url').value.trim()
+      })).filter(r => r.url !== '');
+
+      if (rows.length === 0) return '';
+      if (rows.length === 1 && kind !== 'extra' && !rows[0].label) {
+        return rows[0].url;
+      }
+      return rows.map((r, i) => ({
+        label: r.label || (rows.length > 1 ? (multiPrefix + ' ' + (i + 1)) : defaultSingleLabel),
+        url: r.url
+      }));
+    }
+
+    function buildCharObjectFromForm() {
+      const creators = document.getElementById('bldCreator').value.split(',').map(s => s.trim()).filter(Boolean);
+      const tags = document.getElementById('bldTags').value.split(',').map(s => s.trim()).filter(Boolean).map(t => t.startsWith('#') ? t : ('#' + t));
+      const warning = document.getElementById('bldWarning').value.trim();
+      const extraLinks = collectBuilderLinks('extra', 'Liên kết khác', 'Liên kết');
+
+      const obj = {
+        name: document.getElementById('bldName').value.trim() || 'Chưa đặt tên',
+        title: document.getElementById('bldTitle').value.trim(),
+        type: document.getElementById('bldType').value,
+        creator: creators.length > 1 ? creators : (creators[0] || sysCurrentUser || 'Rz'),
+        tags: tags
+      };
+      if (warning) obj.warning = warning;
+      obj.lore = document.getElementById('bldLore').value.replace(/\r?\n/g, '<br>');
+      obj.img = document.getElementById('bldImg').value.trim();
+      obj.imgSource = document.getElementById('bldImgSource').value.trim();
+      obj.webLink = collectBuilderLinks('web', 'Cẩm nang / Web nhân vật', 'Tuyến');
+      obj.ggaiLink = collectBuilderLinks('ggai', 'Book hàng ➻❥', 'Tuyến');
+      if (Array.isArray(extraLinks) && extraLinks.length > 0) {
+        obj.extraLinks = extraLinks;
+      }
+      return obj;
+    }
+
+    window.refreshBuilderCode = function() {
+      const out = document.getElementById('bldCodeOutput');
+      if (!out) return;
+      out.value = JSON.stringify(buildCharObjectFromForm(), null, 2);
+    };
+
+    window.previewBuilderChar = function() {
+      const obj = buildCharObjectFromForm();
+      const idx = parseInt(document.getElementById('bldSelectChar').value, 10);
+      if (idx >= 0 && MY_CONFIG.characters[idx]) {
+        MY_CONFIG.characters[idx] = obj;
+      } else {
+        MY_CONFIG.characters.push(obj);
+        document.getElementById('bldSelectChar').value = String(MY_CONFIG.characters.length - 1);
+        _builderInitialized = false;
+        initBuilderUI();
+        document.getElementById('bldSelectChar').value = String(MY_CONFIG.characters.length - 1);
+      }
+      renderCharacters();
+      document.getElementById('sysDashboardModal').classList.remove('active');
+      openChar(obj);
+    };
+
+    window.copyBuilderOutput = function(mode) {
+      const obj = buildCharObjectFromForm();
+      let codeText = '';
+      if (mode === 'full') {
+        const idx = parseInt(document.getElementById('bldSelectChar').value, 10);
+        const list = MY_CONFIG.characters.slice();
+        if (idx >= 0 && list[idx]) list[idx] = obj;
+        else list.push(obj);
+        codeText = 'window.CHAR_LIST = ' + JSON.stringify(list, null, 2) + ';\n';
+      } else {
+        codeText = JSON.stringify(obj, null, 2);
+      }
+
+      const out = document.getElementById('bldCodeOutput');
+      out.value = codeText;
+      const status = document.getElementById('bldCopyStatus');
+
+      const showDone = () => {
+        if (!status) return;
+        status.textContent = mode === 'full' ? '✓ Đã copy toàn bộ file characters.js!' : '✓ Đã copy code nhân vật!';
+        setTimeout(() => { status.textContent = ''; }, 3000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(codeText).then(showDone).catch(() => {
+          out.select();
+          document.execCommand('copy');
+          showDone();
+        });
+      } else {
+        out.select();
+        document.execCommand('copy');
+        showDone();
+      }
+    };
 
     window.sysSaveProfile = function() {
         let c = dbLogin[sysCurrentUser];
