@@ -1115,6 +1115,42 @@
     .c-list-item a { color: inherit; text-decoration: none; border-bottom: 1px dashed rgba(255,255,255,0.45); padding-bottom: 2px; transition: 0.2s;}
     .c-list-item a:hover { color: #fff; border-color: #fff;}
 
+    .c-links-sections { display: flex; flex-direction: column; gap: 14px; }
+    .c-link-group { display: flex; flex-direction: column; gap: 8px; }
+    .c-link-group-title {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #d4d7db;
+      opacity: 0.85;
+    }
+    .c-link-list { display: flex; flex-direction: column; gap: 8px; }
+    .c-link-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: rgba(255, 255, 255, 0.94);
+      font-family: var(--font-ui);
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+      overflow-wrap: anywhere;
+    }
+    .c-link-pill:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+    .c-link-arrow { opacity: 0.75; flex-shrink: 0; }
+    .c-link-label { flex: 1; min-width: 0; line-height: 1.35; }
+    .c-link-ext { font-size: 0.85rem; opacity: 0.6; flex-shrink: 0; }
+
     /* BẢNG COMMENT */
     .cmt-container { background: rgba(20, 23, 28, 0.4); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
     .cmt-list { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; padding-right: 5px; -webkit-overflow-scrolling: touch;}
@@ -2569,7 +2605,7 @@
     const tagsBox = document.getElementById('tagsBox');
 
     MY_CONFIG.allTags.forEach(tag => {
-      const isRed = (tag === '#R18' || tag === '#R21' || tag === '#Warning');
+      const isRed = (tag === '#R18' || tag === '#R18+' || tag === '#R21' || tag === '#Warning');
       const btn = document.createElement('button');
       btn.className = 'tag-btn ' + (isRed ? 'tag-red' : ''); btn.textContent = tag;
       btn.onclick = () => {
@@ -2600,14 +2636,18 @@
 
     function renderCharacters() {
       charGrid.innerHTML = '';
+      const normTag = (t) => {
+        const s = String(t || '').trim().toLowerCase();
+        return s === '#r18' ? '#r18+' : s;
+      };
       const filtered = MY_CONFIG.characters.filter(char => {
         const matchSearch = char.name.toLowerCase().includes(currentSearch) || char.title.toLowerCase().includes(currentSearch);
-        const matchType = currentType === "All" || char.type === currentType;
+        const matchType = currentType === "All" || (char.type || '').trim() === currentType;
         const matchCreator = currentCreator === "All" || (Array.isArray(char.creator) ? char.creator.includes(currentCreator) : char.creator === currentCreator);
         let matchTags = true;
         if (selectedTags.size > 0) {
-          const charTagsSet = new Set(char.tags || []);
-          for (let tag of selectedTags) if (!charTagsSet.has(tag)) { matchTags = false; break; }
+          const charTagsSet = new Set((char.tags || []).map(normTag));
+          for (let tag of selectedTags) if (!charTagsSet.has(normTag(tag))) { matchTags = false; break; }
         }
         return matchSearch && matchType && matchCreator && matchTags;
       });
@@ -3152,27 +3192,138 @@
     // ==========================================================================
     // RENDER HỒ SƠ NHÂN VẬT (1 THANH TRƯỢT + NỀN BLOCK TRÙNG AVATAR NHÂN VẬT)
     // ==========================================================================
+    function sanitizeLinkUrl(rawUrl) {
+      const str = String(rawUrl || '').trim();
+      if (!str || str === '#') return '';
+      if (/^https?:\/\//i.test(str) || str.startsWith('./') || str.startsWith('/')) {
+        return str;
+      }
+      if (/^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(str)) {
+        return 'https://' + str;
+      }
+      return '';
+    }
+
+    function escapeHtmlSafe(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function escapeJsSingle(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    // Hỗ trợ 4 kiểu điền link trong characters.js:
+    // 1) "https://..."
+    // 2) "Tên tuyến | https://..."
+    // 3) ["https://...", "https://..."] hoặc ["Tên tuyến 1 | https://...", ...]
+    // 4) [{ label: "Tên tuyến", url: "https://..." }, ...] (hoặc { "Tên tuyến": "https://..." })
+    function parseCharacterLinks(raw, defaultLabel, multiPrefix) {
+      if (!raw) return [];
+      const items = [];
+
+      const pushFromString = (str, idx, total) => {
+        const trimmed = String(str || '').trim();
+        if (!trimmed) return;
+        const pipeIdx = trimmed.indexOf('|');
+        if (pipeIdx > 0) {
+          const maybeLabel = trimmed.slice(0, pipeIdx).trim();
+          const maybeUrl = sanitizeLinkUrl(trimmed.slice(pipeIdx + 1));
+          if (maybeUrl) {
+            items.push({ label: maybeLabel || defaultLabel, url: maybeUrl });
+            return;
+          }
+        }
+        const url = sanitizeLinkUrl(trimmed);
+        if (url) {
+          const label = total > 1 ? (multiPrefix + ' ' + (idx + 1)) : defaultLabel;
+          items.push({ label: label, url: url });
+        }
+      };
+
+      if (typeof raw === 'string') {
+        pushFromString(raw, 0, 1);
+      } else if (Array.isArray(raw)) {
+        const valid = raw.filter(Boolean);
+        valid.forEach((entry, idx) => {
+          if (typeof entry === 'string') {
+            pushFromString(entry, idx, valid.length);
+          } else if (entry && typeof entry === 'object') {
+            const url = sanitizeLinkUrl(entry.url || entry.link || entry.href || '');
+            if (!url) return;
+            const customLabel = String(entry.label || entry.name || entry.title || '').trim();
+            const label = customLabel || (valid.length > 1 ? (multiPrefix + ' ' + (idx + 1)) : defaultLabel);
+            items.push({ label: label, url: url });
+          }
+        });
+      } else if (typeof raw === 'object') {
+        const entries = Object.entries(raw);
+        entries.forEach(([key, val], idx) => {
+          const url = sanitizeLinkUrl(val);
+          if (!url) return;
+          const customLabel = String(key || '').trim();
+          const label = customLabel || (entries.length > 1 ? (multiPrefix + ' ' + (idx + 1)) : defaultLabel);
+          items.push({ label: label, url: url });
+        });
+      }
+      return items;
+    }
+
+    function renderLinkGroupHtml(items, groupHeading) {
+      if (!items.length) return '';
+      const showHeading = items.length > 1;
+      const linksHtml = items.map(item =>
+        '<a href="' + escapeHtmlSafe(item.url) + '" target="_blank" rel="noopener noreferrer" class="c-link-pill">' +
+          '<span class="c-link-arrow">↳</span>' +
+          '<span class="c-link-label">' + escapeHtmlSafe(item.label) + '</span>' +
+          '<span class="c-link-ext">↗</span>' +
+        '</a>'
+      ).join('');
+      return (
+        '<div class="c-link-group">' +
+          (showHeading ? '<div class="c-link-group-title">' + escapeHtmlSafe(groupHeading) + '</div>' : '') +
+          '<div class="c-link-list">' + linksHtml + '</div>' +
+        '</div>'
+      );
+    }
+
     function openChar(c) {
       const safeId = getSafeId(c.name);
       const currentHearts = window.heartsData[safeId] || 0;
       const isSessionLiked = window.sessionLikes.has(safeId);
       const creatorDisp = Array.isArray(c.creator) ? c.creator.join(' × ') : c.creator;
       const creatorFirst = Array.isArray(c.creator) ? c.creator[0] : c.creator;
-      const imgSourceHref = (c.imgSource && c.imgSource !== '#') ? c.imgSource : c.img;
+
+      const rawImgSource = (c.imgSource && c.imgSource !== '#')
+        ? c.imgSource
+        : ((c.imgLink && c.imgLink !== '#') ? c.imgLink : '');
+      const imgSourceHref = sanitizeLinkUrl(rawImgSource) || c.img;
+
+      const webLinks = parseCharacterLinks(c.webLink, 'Cẩm nang / Web nhân vật', 'Tuyến');
+      const ggaiLinks = parseCharacterLinks(c.ggaiLink, 'Book hàng ➻❥', 'Tuyến');
+      const extraLinks = parseCharacterLinks(c.extraLinks || c.customLinks || c.links, 'Liên kết khác', 'Liên kết');
+      const addressLinksHtml =
+        renderLinkGroupHtml(webLinks, 'Cẩm nang / Web nhân vật') +
+        renderLinkGroupHtml(ggaiLinks, 'Book hàng ➻❥') +
+        renderLinkGroupHtml(extraLinks, 'Liên kết thêm');
 
       let warningHtml = c.warning ? '<div><div class="c-section-title" style="color: #ff6b8b;">゛WARNING ˎˊ˗</div><div class="c-warning-content">↳ «' + c.warning + '»</div></div>' : "";
-      let tagsHtml = (c.tags || []).map(t => '<span class="c-tag-item">' + t + '</span>').join('');
+      let tagsHtml = (c.tags || []).map(t => '<span class="c-tag-item">' + escapeHtmlSafe(t) + '</span>').join('');
       
       let mainInputNameHTML = sysCurrentUser 
-          ? '<div style="font-size:0.85rem; margin-bottom:8px; color:rgba(255,255,255,0.8); font-family:var(--font-ui);">Bình luận bằng: <b>' + sysCurrentUser + '</b></div>'
+          ? '<div style="font-size:0.85rem; margin-bottom:8px; color:rgba(255,255,255,0.8); font-family:var(--font-ui);">Bình luận bằng: <b>' + escapeHtmlSafe(sysCurrentUser) + '</b></div>'
           : '<input type="text" id="cmtName-' + safeId + '" class="cmt-input" placeholder="Điền tên ngoan yêu (không bắt buộc)">';
 
       modalSlabContent.innerHTML =
-        '<div class="block-avatar-bg" style="background-image: url(\'' + c.img + '\');"></div>' +
+        '<div class="block-avatar-bg" style="background-image: url(\'' + escapeHtmlSafe(c.img) + '\');"></div>' +
         '<div class="block-avatar-overlay"></div>' +
 
         '<div class="modal-top-actions">' +
-            '<button class="heart-btn-top ' + (isSessionLiked ? 'liked' : '') + '" onclick="addHeart(\'' + safeId + '\', \'' + c.creator + '\', \'' + c.name + '\', event)">' +
+            '<button class="heart-btn-top ' + (isSessionLiked ? 'liked' : '') + '" onclick="addHeart(\'' + safeId + '\', \'' + escapeJsSingle(c.creator) + '\', \'' + escapeJsSingle(c.name) + '\', event)">' +
                 'Rước về ♡ྀི <span id="count-' + safeId + '">' + currentHearts + '</span>' +
             '</button>' +
             '<button class="close-btn-pink" onclick="document.getElementById(\'charModal\').classList.remove(\'active\')">&times;</button>' +
@@ -3180,14 +3331,14 @@
 
         '<div class="char-content-wrapper">' +
             '<div class="char-left-col">' +
-                '<h2 class="c-layout-name">' + c.name + '</h2>' +
-                '<div class="c-layout-creator" onclick="openCreatorInfo(\'' + creatorFirst + '\')">𐚁.' + creatorDisp + '</div>' +
+                '<h2 class="c-layout-name">' + escapeHtmlSafe(c.name) + '</h2>' +
+                '<div class="c-layout-creator" onclick="openCreatorInfo(\'' + escapeJsSingle(creatorFirst) + '\')">𐚁.' + escapeHtmlSafe(creatorDisp) + '</div>' +
                 '<div class="c-layout-divider">- ˋˏ ༻ ❁ ༺ ˎˊ -</div>' +
                 '<div class="c-layout-img-wrapper">' +
-                    '<img src="' + c.img + '" class="c-layout-img">' +
-                    '<a href="' + imgSourceHref + '" target="_blank" rel="noopener noreferrer" class="c-img-source-badge">Nguồn hàng ♐︎</a>' +
+                    '<img src="' + escapeHtmlSafe(c.img) + '" class="c-layout-img">' +
+                    '<a href="' + escapeHtmlSafe(imgSourceHref) + '" target="_blank" rel="noopener noreferrer" class="c-img-source-badge">Nguồn hàng ♐︎</a>' +
                 '</div>' +
-                '<div class="c-layout-quote">' + c.title + '</div>' +
+                '<div class="c-layout-quote">' + escapeHtmlSafe(c.title) + '</div>' +
             '</div>' +
 
             '<div class="char-right-col">' +
@@ -3201,9 +3352,10 @@
                     '<div class="c-text-body">' + c.lore + '</div>' +
                 '</div>' +
                 '<div>' +
-                '<div class="c-section-title">^ \'- ĐỊA CHỈ ,,</div>' +
-                (c.webLink ? '<div class="c-list-item">↳ <a href="' + c.webLink + '" target="_blank" rel="noopener noreferrer">Cẩm nang / Web nhân vật</a></div>' : '') +
-                (c.ggaiLink ? '<div class="c-list-item">↳ <a href="' + c.ggaiLink + '" target="_blank" rel="noopener noreferrer">Book hàng ➻❥</a></div>' : '') +
+                    '<div class="c-section-title">^ \'- ĐỊA CHỈ ,,</div>' +
+                    '<div class="c-links-sections">' +
+                        (addressLinksHtml || '<div style="opacity:0.6; font-style:italic; font-size:0.9rem;">Chưa cập nhật liên kết.</div>') +
+                    '</div>' +
                 '</div>' +
                 '<div>' +
                     '<div class="c-section-title">◫ GÓC GIAO LƯU ,,</div>' +
