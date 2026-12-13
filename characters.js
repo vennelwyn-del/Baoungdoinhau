@@ -82,7 +82,7 @@ window.CHAR_LIST = [
     img: "./assets/Chars/Thamkhuynhhoa/ThamKhuynhHoa.png", 
     imgLink: "https://tensor.art/images/1073303916919160040?post_id=1073303905107988156&source_id=v1.QVLndiDCjNrHhNyp15kgIZc18GvoEOWpCvGCKxrTm2g&fbclid=IwdGRjcAWBwapjbGNrBYHBqGV4dG4DYWVtAjExAHBkb2YBc3J0YwZhcHBfaWQMMzUwNjg1NTMxNzI4AAEfawy7GJICTHl8Z_eVMQwtAMsNI9JBstkdPCCbXlwdAylFJEnvL1HICiTcUpA_aem_dzlXI-ZZ5RyfTcRJYKWY8A", 
     webLink: "https://vennelwyn-del.github.io/thamkhuynhhoa-rz/?fbclid=IwdGRjcAWBwWVjbGNrBYHBYWV4dG4DYWVtAjExAHBkb2YBc3J0YwZhcHBfaWQMMzUwNjg1NTMxNzI4AAEfyX6jEqvZMZ5PYMW_nrMPLc5hAjwtqfr4BSSlQ9PQHT96zkQasKa_jKzlU34_aem_2yUgCdqFIIbBTgmynX9EZw", 
-    ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221sapfkXjTTLH9BrRtHawhuVM3tppNK1hc%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing", 
+    ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221vuS94j58i1khvGaPEJ3jFHY5amN_SdSp%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing", 
   },
   {
     name: "Lâm Nhật Ngôn", 
