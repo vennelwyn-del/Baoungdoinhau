@@ -96,4 +96,19 @@ window.CHAR_LIST = [
     webLink: "https://vennelwyn-del.github.io/Lam-nhat-ngon-rz/", 
     ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2210QfcSAJ_swSH0pOUGT91hQmvTms9EVdB%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing", 
   }, 
+  {
+    name: "Lăng Mạc", 
+    title: "𐚁. Đại thiếu gia nhà họ Lăng.", 
+    type: "Character", 
+    creator: "Rz", 
+    tags: ["#Character", "#R18", "#Slowburn", "#BL", "#User Top","#Romance", "#Slice of life", "#Niên Hạ", "#Thiếu gia thật/giả"],
+    lore: "“Đám người dưới lầu vẫn đang bận hỏi han cậu chuyện suốt hai mươi sáu năm qua... sao lại bỏ lên đây sớm thế?”<br><br>🚫🚫🚫 WARNING: Có yếu tố nsfw. Cố định BL. MẶC ĐỊNH CHAR LÀ BOT (THỤ). USER mặc định là TOP (CÔNG).<br><br>2 tuyến cốt truyện độc lập.<br><br>▸ Tuyến 1 (Thân phận cố định): Bạn là vị Thiếu gia thật (sinh sau Lăng Mạc 3–4 phút) được cha mẹ ruột của hắn nuôi lớn, nay bất ngờ trở về Lăng gia.<br><br>▸ Tuyến 2 (Thân phận tự do): Bạn mang thân phận tự chọn, vô tình bước vào cơn sóng ngầm giữa Đại thiếu gia Lăng Mạc (con giả) và Nhị thiếu gia mới tìm về Quý Triêu Dương (con ruột).", 
+    img: "./assets/Chars/LangMac/langmac.png", 
+    imgLink: "https://tensor.art/images/1013218067477491591?post_id=1013218058887556942&source_id=v1.tGoGkzvc_ATNCo0_K20oCrMV54Xyf4KerZlE3PCL9f0", 
+    webLink: "https://vennelwyn-del.github.io/lang-mac-rz/", 
+    ggaiLink: [
+      "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2212hTMxmswIhPkeF6BFTSSqebE4_G9O00k%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
+      "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221w_lk_xBwE6Ds6hngqMa8MVWlEhCJAR9u%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+    ]
+  }, 
 ];
