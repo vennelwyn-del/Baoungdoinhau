@@ -97,6 +97,40 @@ window.CHAR_LIST = [
     ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2210QfcSAJ_swSH0pOUGT91hQmvTms9EVdB%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
   },
   {
+  "name": "Elenor Valemont",
+  "title": "𐚁. Tổng Chỉ Huy Quân Đoàn Lẫm Nha",
+  "type": "Character",
+  "creator": "SD",
+  "tags": [
+    "#Character",
+    "#Char Top",
+    "#Slowburn",
+    "#Fantasy",
+    "#GL",
+    "#Warning",
+    "#Hành động",
+    "#Survival",
+    "#Xuyên không",
+    "#Nhân thú",
+    "#Đấu trí"
+  ],
+  "warning": "Cốt truyện có yếu tố chiến tranh, chính trị khắc nghiệt và nội dung 18+ (bật/tắt tùy ý bằng lệnh). Nhân vật chính Elenor (33 tuổi) chỉ mở khóa tuyến tình cảm và 18+ với người chơi Nữ (≥18 tuổi), trong đó Elenor luôn giữ vị trí Top (tuyến GL only); người chơi Nam sẽ đi theo tuyến đồng minh sinh tử, quân thần sát cánh.",
+  "lore": "Bi kịch nguyên tác: Bạn xuyên vào cuốn tiểu thuyết \"Thần Mặt Trời\" đầu năm 3085, đúng lúc gã đồng hương đạo đức giả Elio được Giáo Đường phương Nam tôn làm Thánh Tử cùng lớp bảo hộ tuyệt đối 99,999 Điểm Định Mệnh (PAP). Theo cốt truyện gốc, Elio sẽ dùng Liệt Nhật Pháo và trận pháp đánh sập nguồn sống phương Bắc (3086), cấu kết với vua trẻ đa nghi Caeris phản bội và bức t.ử Đại Công Tước Elenor vào mùa đông 3087. Cái ch.t của cô đẩy con gái nhỏ Skol hóa Bạo Quân diệt thế năm 3100, còn Elio thì kích hoạt Huyết Tế Tinh Môn, hút máu hàng triệu tín đồ để trốn về Trái Đất.",
+  "img": "./assets/Chars/Elenor/elenor.jpg",
+  "imgSource": "",
+  "webLink": [
+    {
+      "label": "Website tương tác và thông tin cốt lõi",
+      "url": "https://salvinolombardi.github.io/ELENOR-VALEMONT/"
+    },
+    {
+      "label": "Cẩm nang bản full",
+      "url": "https://docs.google.com/document/d/1SpGlCV9u9nw-dsG3pPoXNhfbQJa7A129oQPltKrCmIw/edit?tab=t.0"
+    }
+  ],
+  "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2217BDgAggdwthfYp4Y5WaTAhyV0SxcBxYI%22%5D,%22action%22:%22open%22,%22userId%22:%22107971835660775466235%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
     name: "Lăng Mạc",
     title: "𐚁. Đại thiếu gia nhà họ Lăng.",
     type: "Character",
