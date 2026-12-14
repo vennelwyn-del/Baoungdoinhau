@@ -1,100 +1,214 @@
 window.CHAR_LIST = [
   {
-    name: "The Showrunner",
-    title: "The Rider xuất hiện. Hắn không giết người trong bóng tối; hắn biến tội ác thành một chương trình truyền hình nhiều tập. Bằng những cuộn băng từ VHS-C đen trắng tỉ lệ 4:3 và những cỗ máy hành quyết cơ học tinh vi, hắn gõ cửa từng nhà để tuyên án sự mục rỗng của thị trấn:",
-    type: "Open World",
-    creator: "Rz",
-    tags: ["#Warning", "#Trinh thám", "#Neo-Noir", "#Horror", "#Tâm lý học tội phạm", "#R18+"],
-    warning: "Chứa yếu tố giết người, bạo lực, phản địa đàng.",
-    lore: "Sứ giả mang tin dữ, sự chuyển động không ngừng trên sóng vô tuyến, kẻ gõ cửa định mệnh luôn đi trước cảnh sát một bước.",
-    img: "./assets/OPW/showrunnerbg.png",
-    imgSource: "https://ideogram.ai/create/image/generate/auto?asset=d9GcRBK4Vlu4jvs0abkPVw",
-    webLink: "https://vennelwyn-del.github.io/The-Showrunner-rz/",
-    ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221rFWYe6br7VRyK3uzomjwfp1vEgnmW39B%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  "name": "The Showrunner",
+  "title": "The Rider xuất hiện. Hắn không giết người trong bóng tối; hắn biến tội ác thành một chương trình truyền hình nhiều tập. Bằng những cuộn băng từ VHS-C đen trắng tỉ lệ 4:3 và những cỗ máy hành quyết cơ học tinh vi, hắn gõ cửa từng nhà để tuyên án sự mục rỗng của thị trấn:",
+  "type": "Open World",
+  "creator": "Rz",
+  "tags": [
+    "#Warning",
+    "#Trinh thám",
+    "#Neo-Noir",
+    "#Horror",
+    "#Tâm lý học tội phạm",
+    "#R18+",
+    "#Survival"
+  ],
+  "warning": "Chứa yếu tố giết người, bạo lực, phản địa đàng.",
+  "lore": "Sứ giả mang tin dữ, sự chuyển động không ngừng trên sóng vô tuyến, kẻ gõ cửa định mệnh luôn đi trước cảnh sát một bước.",
+  "img": "./assets/OPW/showrunnerbg.png",
+  "imgSource": "https://ideogram.ai/create/image/generate/auto?asset=d9GcRBK4Vlu4jvs0abkPVw",
+  "webLink": [
+    {
+      "label": "Web OPW",
+      "url": "https://vennelwyn-del.github.io/The-Showrunner-rz/"
+    }
+  ],
+  "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221rFWYe6br7VRyK3uzomjwfp1vEgnmW39B%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
   },
   {
-    name: "Hệ Thống Báo Ứng",
-    title: "TẬP ĐOÀN TÀI CHÍNH NHÂN QUẢ ĐA VŨ TRỤ - CỤC BÁO ỨNG",
-    type: "Open World",
-    creator: "Rz",
-    tags: ["#Open World", "#Hài hước", "#Đa thể loại", "#Slice of life", "#Vả mặt"],
-    lore: '📢 [THÔNG BÁO TUYỂN DỤNG ĐẶC BIỆT]<br><br>BẠN VỪA QUA ĐỜI NHƯNG VẪN CÒN NỢ? ĐỪNG LO, CƠ HỘI "TỰ DO TÀI CHÍNH NHÂN QUẢ" ĐÃ ĐẾN! ⚖️💸<br><br>Bạn vừa đột tử trên bàn làm việc sau chuỗi ngày tăng ca 996 cho tư bản?<br><br>Bạn vừa chết lãng xẹt vì sặc nước lọc do mệnh "Sao Quả Tạ"? Hay kiếp trước bạn từng bị Tra nam, Trà xanh, Thiên kim giả, Sư tôn đạo mạo hút cạn máu, cướp sạch gia sản và đẩy xuống đáy vực đến mức ÂM SẠCH ĐIỂM PHƯỚC BÁU?<br><br>👉 Xin chúc mừng! Thay vì bị tống vào lò thanh lý linh hồn chỉ đáng giá `12.5 Phước Báu` (vừa đủ trả tiền điện máy chủ trong 3 phút), linh hồn của bạn đã lọt vào mắt xanh của TẬP ĐOÀN TÀI CHÍNH NHÂN QUẢ ĐA VŨ TRỤ — CỤC BÁO ỨNG!<br><br>🔥 KHÔNG CẦN VỐN TỰ CÓ — CHỈ CẦN MỘT LINH HỒN ÂM PHƯỚC VÀ MỘT CÁI ĐẦU LẠNH!<br><br>Tại đây, chúng tôi không phát "Bàn tay vàng" miễn phí, không bán thuốc tiên chữa bách bệnh, càng không có kịch bản sảng văn ba xu nơi tổng tài mù quáng từ trên trời rơi xuống vung tiền cứu bạn.<br><br>Bạn sẽ được truyền tống trực tiếp vào những thân xác tàn tạ nhất ở 10 Khu Vực (Thập Điện Báo Ứng) ngay đúng giây phút bi kịch chạm đáy: tự tay thu thập chứng cứ pháp lý, gài bẫy hợp đồng, thao túng tâm lý và thực thi những cú "VẢ MẶT & HỎA TÁNG TRÀNG" chuẩn nghiệp vụ kiểm toán để đòi lại từng đồng Phước Báu từ lũ Kẻ Cướp Phước!',
-    img: "./assets/OPW/hethongbaoung.png",
-    imgSource: "",
-    webLink: "https://vennelwyn-del.github.io/hethongbaoung-rz/",
-    ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221a_yGWz78yotjO2NBHaTjF2c2iL6V6X8-%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  "name": "Hệ Thống Báo Ứng",
+  "title": "TẬP ĐOÀN TÀI CHÍNH NHÂN QUẢ ĐA VŨ TRỤ - CỤC BÁO ỨNG",
+  "type": "Open World",
+  "creator": "Rz",
+  "tags": [
+    "#Open World",
+    "#Hài hước",
+    "#Đa thể loại",
+    "#Slice of life",
+    "#Vả mặt"
+  ],
+  "lore": "📢 [THÔNG BÁO TUYỂN DỤNG ĐẶC BIỆT]<br><br>BẠN VỪA QUA ĐỜI NHƯNG VẪN CÒN NỢ? ĐỪNG LO, CƠ HỘI \"TỰ DO TÀI CHÍNH NHÂN QUẢ\" ĐÃ ĐẾN! ⚖️💸<br><br>Bạn vừa đột tử trên bàn làm việc sau chuỗi ngày tăng ca 996 cho tư bản?<br><br>Bạn vừa chết lãng xẹt vì sặc nước lọc do mệnh \"Sao Quả Tạ\"? Hay kiếp trước bạn từng bị Tra nam, Trà xanh, Thiên kim giả, Sư tôn đạo mạo hút cạn máu, cướp sạch gia sản và đẩy xuống đáy vực đến mức ÂM SẠCH ĐIỂM PHƯỚC BÁU?<br><br>👉 Xin chúc mừng! Thay vì bị tống vào lò thanh lý linh hồn chỉ đáng giá `12.5 Phước Báu` (vừa đủ trả tiền điện máy chủ trong 3 phút), linh hồn của bạn đã lọt vào mắt xanh của TẬP ĐOÀN TÀI CHÍNH NHÂN QUẢ ĐA VŨ TRỤ — CỤC BÁO ỨNG!<br><br>🔥 KHÔNG CẦN VỐN TỰ CÓ — CHỈ CẦN MỘT LINH HỒN ÂM PHƯỚC VÀ MỘT CÁI ĐẦU LẠNH!<br><br>Tại đây, chúng tôi không phát \"Bàn tay vàng\" miễn phí, không bán thuốc tiên chữa bách bệnh, càng không có kịch bản sảng văn ba xu nơi tổng tài mù quáng từ trên trời rơi xuống vung tiền cứu bạn.<br><br>Bạn sẽ được truyền tống trực tiếp vào những thân xác tàn tạ nhất ở 10 Khu Vực (Thập Điện Báo Ứng) ngay đúng giây phút bi kịch chạm đáy: tự tay thu thập chứng cứ pháp lý, gài bẫy hợp đồng, thao túng tâm lý và thực thi những cú \"VẢ MẶT & HỎA TÁNG TRÀNG\" chuẩn nghiệp vụ kiểm toán để đòi lại từng đồng Phước Báu từ lũ Kẻ Cướp Phước!",
+  "img": "./assets/OPW/hethongbaoung.png",
+  "imgSource": "",
+  "webLink": [
+    {
+      "label": "Web OPW",
+      "url": "https://vennelwyn-del.github.io/hethongbaoung-rz/"
+    }
+  ],
+  "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221a_yGWz78yotjO2NBHaTjF2c2iL6V6X8-%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
   },
   {
-    name: "Doãn Bách",
-    title: "𝜗ৎ Lớp trưởng lớp trọng điểm 11-A1 · Đứng đầu khối · Làm thêm pha chế tại quán cà phê SÈVE ౨ৎ",
-    type: "Character",
-    creator: "Rz",
-    tags: ["#Character", "#Ngược", "#Healing", "#Slice of life", "#BL", "#BG", "#Romance"],
-    lore: 'Trong mắt thầy cô và bạn bè, Doãn Bách là vị Lớp trưởng hoàn hảo: luôn đứng đầu khối, giọng nói trầm ổn, cư xử chu toàn, sơ mi đồng phục lúc nào cũng phẳng phiu cùng mùi hương chanh xanh pha lá bạc hà lạnh và thanh. Thế nhưng giữa bạn và cậu ấy từ trước đến nay vẫn luôn tồn tại một ranh giới xã giao lịch sự.<br><br>Ngoài những lần bạn vâng lời ba mẹ mang cặp lồng đồ ăn ấm nóng sang bấm chuông cửa nhà Bách (và luôn nhận lại chiếc hộp đã được cậu tự tay rửa sạch, lau khô không còn một giọt nước), hai người hầu như chưa từng trò chuyện riêng trên lớp, thậm chí chưa từng kết bạn WeChat hay lưu số điện thoại cá nhân của nhau.',
-    img: "./assets/Chars/Doanbach/01.png",
-    imgSource: "https://tensor.art/images/1071020374075962935?post_id=1071020369780995630&source_id=v1.IyTDr2DqULbub_49MldqcJovOCBfSTrRjH7Nk7YCR0k",
-    webLink: "https://vennelwyn-del.github.io/Doan-bach-rz/",
-    ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221xmxxlJcoBjO7vYDOa7a6hQnDljhaZX0p%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  "name": "Doãn Bách",
+  "title": "𝜗ৎ Lớp trưởng lớp trọng điểm 11-A1 · Đứng đầu khối · Làm thêm pha chế tại quán cà phê SÈVE ౨ৎ",
+  "type": "Character",
+  "creator": "Rz",
+  "tags": [
+    "#Character",
+    "#Ngược",
+    "#Healing",
+    "#Slice of life",
+    "#BL",
+    "#BG",
+    "#Romance",
+    "#Slowburn"
+  ],
+  "lore": "Trong mắt thầy cô và bạn bè, Doãn Bách là vị Lớp trưởng hoàn hảo: luôn đứng đầu khối, giọng nói trầm ổn, cư xử chu toàn, sơ mi đồng phục lúc nào cũng phẳng phiu cùng mùi hương chanh xanh pha lá bạc hà lạnh và thanh. Thế nhưng giữa bạn và cậu ấy từ trước đến nay vẫn luôn tồn tại một ranh giới xã giao lịch sự.<br><br>Ngoài những lần bạn vâng lời ba mẹ mang cặp lồng đồ ăn ấm nóng sang bấm chuông cửa nhà Bách (và luôn nhận lại chiếc hộp đã được cậu tự tay rửa sạch, lau khô không còn một giọt nước), hai người hầu như chưa từng trò chuyện riêng trên lớp, thậm chí chưa từng kết bạn WeChat hay lưu số điện thoại cá nhân của nhau.",
+  "img": "./assets/Chars/Doanbach/01.png",
+  "imgSource": "https://tensor.art/images/1071020374075962935?post_id=1071020369780995630&source_id=v1.IyTDr2DqULbub_49MldqcJovOCBfSTrRjH7Nk7YCR0k",
+  "webLink": [
+    {
+      "label": "Web Char",
+      "url": "https://vennelwyn-del.github.io/Doan-bach-rz/"
+    }
+  ],
+  "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221xmxxlJcoBjO7vYDOa7a6hQnDljhaZX0p%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
   },
   {
-    name: "Chu Thừa Lục",
-    title: "𝜗ৎ Phó Chủ tịch Vance Global APAC · Thiên tài Piano ౨ৎ",
-    type: "Character",
-    creator: "Rz",
-    tags: ["#Character", "#R18+", "#Slowburn", "#User Top", "#Slice of life", "#BL", "#Romance", "#Niên hạ"],
-    lore: '“Chưa từng sợ tôi, vậy từng ham muốn tôi chưa? ... Nhưng nhớ cho kỹ: đừng thương tôi. Không thì ngay cả cơ hội gặp nhau cũng không thể.”',
-    img: "./assets/Chars/Chuthualuc/chuthualuc.png",
-    imgSource: "https://tensor.art/images/1073303916919160040?post_id=1073303905107988156&source_id=v1.QVLndiDCjNrHhNyp15kgIZc18GvoEOWpCvGCKxrTm2g",
-    webLink: "https://vennelwyn-del.github.io/chuthualuc-rz/",
-    ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221rtYc0poROsaOiXD-LscQ2w4x7CiTGH9y%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  "name": "Chu Thừa Lục",
+  "title": "𝜗ৎ Phó Chủ tịch Vance Global APAC · Thiên tài Piano ౨ৎ",
+  "type": "Character",
+  "creator": "Rz",
+  "tags": [
+    "#Character",
+    "#R18+",
+    "#Slowburn",
+    "#User Top",
+    "#Slice of life",
+    "#BL",
+    "#Romance",
+    "#Niên hạ"
+  ],
+  "lore": "“Chưa từng sợ tôi, vậy từng ham muốn tôi chưa? ... Nhưng nhớ cho kỹ: đừng thương tôi. Không thì ngay cả cơ hội gặp nhau cũng không thể.”",
+  "img": "./assets/Chars/Chuthualuc/chuthualuc.png",
+  "imgSource": "https://tensor.art/images/1073303916919160040?post_id=1073303905107988156&source_id=v1.QVLndiDCjNrHhNyp15kgIZc18GvoEOWpCvGCKxrTm2g",
+  "webLink": [
+    {
+      "label": "Web Char",
+      "url": "https://vennelwyn-del.github.io/chuthualuc-rz/"
+    }
+  ],
+  "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221rtYc0poROsaOiXD-LscQ2w4x7CiTGH9y%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
   },
   {
-    name: "Nhất Xuyên",
-    title: "Trường trung học Nhất Xuyên (St. Vanguard Academy - 圣先锋学院)",
-    type: "Open World",
-    creator: ["Rz", "ysz", "SD"],
-    tags: ["#Open World", "#ABO", "#Học đường", "#Slice of life", "#R18+"],
-    lore: "“Tiên phong về Trí tuệ, Pháo đài của Kỷ luật.”<br><br>(Vanguard of Intellect, Citadel of Discipline) — Khẩu hiệu khắc trên phiến đá cẩm thạch tại Cổng chính Học viện.",
-    img: "./assets/OPW/nhatxuyen1.png",
-    imgSource: "https://opengen.ai/image/",
-    webLink: "https://vennelwyn-del.github.io/-Nhat-Xuyen-/",
-    ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221hmLAGWwYaJwhFgJy6T278FRbFWy49_c6%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  "name": "Nhất Xuyên",
+  "title": "Trường trung học Nhất Xuyên (St. Vanguard Academy - 圣先锋学院)",
+  "type": "Open World",
+  "creator": [
+    "Rz",
+    "ysz",
+    "SD"
+  ],
+  "tags": [
+    "#Open World",
+    "#ABO",
+    "#Học đường",
+    "#Slice of life",
+    "#R18+",
+    "#Nhiều giới"
+  ],
+  "lore": "“Tiên phong về Trí tuệ, Pháo đài của Kỷ luật.”<br><br>(Vanguard of Intellect, Citadel of Discipline) — Khẩu hiệu khắc trên phiến đá cẩm thạch tại Cổng chính Học viện.",
+  "img": "./assets/OPW/nhatxuyen1.png",
+  "imgSource": "https://opengen.ai/image/",
+  "webLink": [
+    {
+      "label": "Web OPW",
+      "url": "https://vennelwyn-del.github.io/-Nhat-Xuyen-/"
+    }
+  ],
+  "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221hmLAGWwYaJwhFgJy6T278FRbFWy49_c6%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
   },
   {
-    name: "M.E.G.",
-    title: "Backrooks Terminal V2.4.",
-    type: "Open World",
-    creator: "SD",
-    tags: ["#Open World", "#Warning", "#Backrooms", "#Horror", "#Survival"],
-    lore: "Bạn vừa no-clip ra khỏi thực tại. Chào mừng đến Level 0<br><br>Mùi thảm ẩm mốc. Ánh đèn huỳnh quang ù ù không bao giờ tắt. Những hành lang vàng vô tận, và không ai biết lối ra nằm ở đâu.<br><br>Đây là thế giới mở Backrooms nơi bạn không đọc truyện của người khác. Bạn là nhân vật chính.<br><br>Đây là thế giới mở Backrooms nơi bạn không đọc truyện của người khác. Bạn là nhân vật chính.",
-    img: "./assets/OPW/Backrooms.jpg",
-    imgSource: "https://chatgpt.com/?utm_source=google&utm_medium=paid_search&c_id=22196290286&c_agid=176486813258&c_crid=792780730552&c_kwid=kwd-1927051708782&c_ims=&c_pms=9265095&c_nw=g&c_dvc=m&gad_source=1&gad_campaignid=22196290286&gbraid=0AAAAA-I0E5d4lcraHA9QAaaAb6zhfNxkc&gclid=Cj0KCQiAic_YBhDZARIsAK9OqTuP05wuU8KQ36pn9jQZGOJX-Ei58cTAHobS5IRZ6mMwuewZPgVVJxwaArccEALw_wcB",
-    webLink: "https://salvinolombardi.github.io/BACKROOM-TERMINAL/",
-    ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2219LrklaWd9vqczCTUMvFNN9QK6OPGzKkL%22%5D,%22action%22:%22open%22,%22userId%22:%22107971835660775466235%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  "name": "M.E.G.",
+  "title": "Backrooks Terminal V2.4.",
+  "type": "Open World",
+  "creator": "SD",
+  "tags": [
+    "#Open World",
+    "#Warning",
+    "#Backrooms",
+    "#Horror",
+    "#Survival"
+  ],
+  "warning": "Cảnh báo: không có chỗ nào an toàn hoàn toàn. Hãy mang theo nước almond, đèn pin và một chút may mắn.",
+  "lore": "Bạn vừa no-clip ra khỏi thực tại. Chào mừng đến Level 0<br><br>Mùi thảm ẩm mốc. Ánh đèn huỳnh quang ù ù không bao giờ tắt. Những hành lang vàng vô tận, và không ai biết lối ra nằm ở đâu.<br><br>Đây là thế giới mở Backrooms nơi bạn không đọc truyện của người khác. Bạn là nhân vật chính.<br><br>Đây là thế giới mở Backrooms nơi bạn không đọc truyện của người khác. Bạn là nhân vật chính.",
+  "img": "./assets/OPW/Backrooms.jpg",
+  "imgSource": "https://chatgpt.com/?utm_source=google&utm_medium=paid_search&c_id=22196290286&c_agid=176486813258&c_crid=792780730552&c_kwid=kwd-1927051708782&c_ims=&c_pms=9265095&c_nw=g&c_dvc=m&gad_source=1&gad_campaignid=22196290286&gbraid=0AAAAA-I0E5d4lcraHA9QAaaAb6zhfNxkc&gclid=Cj0KCQiAic_YBhDZARIsAK9OqTuP05wuU8KQ36pn9jQZGOJX-Ei58cTAHobS5IRZ6mMwuewZPgVVJxwaArccEALw_wcB",
+  "webLink": [
+    {
+      "label": "Web OPW",
+      "url": "https://salvinolombardi.github.io/BACKROOM-TERMINAL/"
+    }
+  ],
+  "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2219LrklaWd9vqczCTUMvFNN9QK6OPGzKkL%22%5D,%22action%22:%22open%22,%22userId%22:%22107971835660775466235%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
   },
   {
-    name: "Thẩm Khuynh Hòa",
-    title: "Giám đốc Điều hành Quỹ Nghệ Thuật Kinh Hoa · Hội đồng Đầu tư Thẩm Thị Capital",
-    type: "Character",
-    creator: "Rz",
-    tags: ["#Character", "#R18+", "#Slowburn", "#User Top", "#Romance", "#Slice of life", "#GL", "#Niên hạ", "#Hôn nhân hợp đồng", "#Tán lại"],
-    lore: "Bắc Kinh vào những ngày cuối tháng Hai vẫn còn giữ lại cái lạnh khô hanh đặc trưng của cuối đông.<br><br>Trên tầng cao khu Quốc Mậu CBD, hệ thống sưởi sàn trong căn hộ chung luôn duy trì ở mức nhiệt độ ổn định, tách biệt hoàn toàn với tiếng còi xe và nhịp sống hối hả bên dưới mặt đường vành đai ba.<br><br>Giữa bạn và Thẩm Khuynh Hòa không phải là mối quan hệ vừa mới quen biết qua vài buổi xem mắt chóng vánh. Nhiều năm trước, khi hai gia đình còn thường xuyên qua lại trên bàn tiệc và ngầm có ý định gán ghép hai đứa nhỏ, bạn trong trí nhớ của Khuynh Hòa luôn là một cô em lễ phép nhưng giữ kẽ, mỗi lần gặp mặt đều chỉ dừng lại ở câu chào hỏi đúng mực, chưa từng có một lời trêu đùa thân mật hay một cử chỉ vượt quá giới hạn xã giao.<br><br>Mùa hè năm bạn mười tám tuổi, ngay trước ngưỡng cửa đại học, Khuynh Hòa đã từng thẳng thắn bày tỏ tình cảm riêng với bạn. Lời từ chối dứt khoát của bạn vào mùa hè năm ấy đã khép lại hoàn toàn mối tình đơn phương thời trẻ của cô, kéo theo quãng thời gian hai người cắt đứt liên lạc và bước đi trên hai quỹ đạo độc lập giữa lòng Bắc Kinh.<br><br>Khi gia đình bạn một lần nữa nhắc lại chuyện liên hôn ở hiện tại, Thẩm Khuynh Hòa của tuổi hai mươi sáu không còn giữ nỗi bận tâm hay sự quyến luyến của những năm tháng cũ. Cô gạt bỏ mọi cảm xúc lãng mạn thời niên thiếu, bình thản gật đầu đồng ý ký vào bản thỏa thuận hôn nhân có thời hạn ba năm. Đơn giản vì cô coi trọng mối liên kết gốc gác từ thuở nhỏ giữa hai người và không muốn cả hai trở thành người dưng hoàn toàn. Một cuộc hôn nhân hợp đồng sòng phẳng: tài sản độc lập, tôn trọng đời sống riêng tư, giữ trọn thể diện cho người lớn hai nhà, nhưng lại bắt đầu dưới cùng một mái nhà với những thói quen sinh hoạt quen thuộc chưa từng mất đi.",
-    img: "./assets/Chars/Thamkhuynhhoa/ThamKhuynhHoa.png",
-    imgSource: "https://tensor.art/images/1073303916919160040?post_id=1073303905107988156&source_id=v1.QVLndiDCjNrHhNyp15kgIZc18GvoEOWpCvGCKxrTm2g&fbclid=IwdGRjcAWBwapjbGNrBYHBqGV4dG4DYWVtAjExAHBkb2YBc3J0YwZhcHBfaWQMMzUwNjg1NTMxNzI4AAEfawy7GJICTHl8Z_eVMQwtAMsNI9JBstkdPCCbXlwdAylFJEnvL1HICiTcUpA_aem_dzlXI-ZZ5RyfTcRJYKWY8A",
-    webLink: "https://vennelwyn-del.github.io/thamkhuynhhoa-rz/?fbclid=IwdGRjcAWBwWVjbGNrBYHBYWV4dG4DYWVtAjExAHBkb2YBc3J0YwZhcHBfaWQMMzUwNjg1NTMxNzI4AAEfyX6jEqvZMZ5PYMW_nrMPLc5hAjwtqfr4BSSlQ9PQHT96zkQasKa_jKzlU34_aem_2yUgCdqFIIbBTgmynX9EZw",
-    ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221vuS94j58i1khvGaPEJ3jFHY5amN_SdSp%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  "name": "Thẩm Khuynh Hòa",
+  "title": "Giám đốc Điều hành Quỹ Nghệ Thuật Kinh Hoa · Hội đồng Đầu tư Thẩm Thị Capital",
+  "type": "Character",
+  "creator": "Rz",
+  "tags": [
+    "#Character",
+    "#R18+",
+    "#Slowburn",
+    "#User Top",
+    "#Romance",
+    "#Slice of life",
+    "#GL",
+    "#Niên hạ",
+    "#Hôn nhân hợp đồng",
+    "#Tán lại",
+    "#Healing"
+  ],
+  "lore": "Bắc Kinh vào những ngày cuối tháng Hai vẫn còn giữ lại cái lạnh khô hanh đặc trưng của cuối đông.<br><br>Trên tầng cao khu Quốc Mậu CBD, hệ thống sưởi sàn trong căn hộ chung luôn duy trì ở mức nhiệt độ ổn định, tách biệt hoàn toàn với tiếng còi xe và nhịp sống hối hả bên dưới mặt đường vành đai ba.<br><br>Giữa bạn và Thẩm Khuynh Hòa không phải là mối quan hệ vừa mới quen biết qua vài buổi xem mắt chóng vánh. Nhiều năm trước, khi hai gia đình còn thường xuyên qua lại trên bàn tiệc và ngầm có ý định gán ghép hai đứa nhỏ, bạn trong trí nhớ của Khuynh Hòa luôn là một cô em lễ phép nhưng giữ kẽ, mỗi lần gặp mặt đều chỉ dừng lại ở câu chào hỏi đúng mực, chưa từng có một lời trêu đùa thân mật hay một cử chỉ vượt quá giới hạn xã giao.<br><br>Mùa hè năm bạn mười tám tuổi, ngay trước ngưỡng cửa đại học, Khuynh Hòa đã từng thẳng thắn bày tỏ tình cảm riêng với bạn. Lời từ chối dứt khoát của bạn vào mùa hè năm ấy đã khép lại hoàn toàn mối tình đơn phương thời trẻ của cô, kéo theo quãng thời gian hai người cắt đứt liên lạc và bước đi trên hai quỹ đạo độc lập giữa lòng Bắc Kinh.<br><br>Khi gia đình bạn một lần nữa nhắc lại chuyện liên hôn ở hiện tại, Thẩm Khuynh Hòa của tuổi hai mươi sáu không còn giữ nỗi bận tâm hay sự quyến luyến của những năm tháng cũ. Cô gạt bỏ mọi cảm xúc lãng mạn thời niên thiếu, bình thản gật đầu đồng ý ký vào bản thỏa thuận hôn nhân có thời hạn ba năm. Đơn giản vì cô coi trọng mối liên kết gốc gác từ thuở nhỏ giữa hai người và không muốn cả hai trở thành người dưng hoàn toàn. Một cuộc hôn nhân hợp đồng sòng phẳng: tài sản độc lập, tôn trọng đời sống riêng tư, giữ trọn thể diện cho người lớn hai nhà, nhưng lại bắt đầu dưới cùng một mái nhà với những thói quen sinh hoạt quen thuộc chưa từng mất đi.",
+  "img": "./assets/Chars/Thamkhuynhhoa/ThamKhuynhHoa.png",
+  "imgSource": "https://tensor.art/images/1073303916919160040?post_id=1073303905107988156&source_id=v1.QVLndiDCjNrHhNyp15kgIZc18GvoEOWpCvGCKxrTm2g&fbclid=IwdGRjcAWBwapjbGNrBYHBqGV4dG4DYWVtAjExAHBkb2YBc3J0YwZhcHBfaWQMMzUwNjg1NTMxNzI4AAEfawy7GJICTHl8Z_eVMQwtAMsNI9JBstkdPCCbXlwdAylFJEnvL1HICiTcUpA_aem_dzlXI-ZZ5RyfTcRJYKWY8A",
+  "webLink": [
+    {
+      "label": "Web Char",
+      "url": "https://vennelwyn-del.github.io/thamkhuynhhoa-rz/?fbclid=IwdGRjcAWBwWVjbGNrBYHBYWV4dG4DYWVtAjExAHBkb2YBc3J0YwZhcHBfaWQMMzUwNjg1NTMxNzI4AAEfyX6jEqvZMZ5PYMW_nrMPLc5hAjwtqfr4BSSlQ9PQHT96zkQasKa_jKzlU34_aem_2yUgCdqFIIbBTgmynX9EZw"
+    }
+  ],
+  "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221vuS94j58i1khvGaPEJ3jFHY5amN_SdSp%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
   },
   {
-    name: "Lâm Nhật Ngôn",
-    title: "𐚁. Nhà Trị liệu Tâm lý Lâm sàng · Khoa Tâm lý Lâm sàng, Bệnh viện Thụy Kim Thượng Hải.",
-    type: "Character",
-    creator: "Rz",
-    tags: ["#Character", "#R18+", "#Slowburn", "#BL", "#BG", "#Char Top", "#Romance", "#Slice of life", "#Niên thượng", "#Healing", "#Ngược"],
-    lore: "Một kẻ không có quá khứ, lại càng không dám mơ tưởng đến tương lai. Viện mồ côi này là cái mầm nhỏ nhoi mà hắn nuôi dưỡng. Cho dù trong tuyệt vọng, hắn vẫn cố gắng tìm kiếm thứ ký ức mơ hồ. Giống như hạt bụi, đã lặng lẽ bị gió mang đi. Cuộc đời hắn nào có ánh sáng, ngay cả cái cây được hắn chăm đã lớn đến không thể nhận ra, cũng không thể che chắn cho hắn dù chỉ một chút.<br><br>Lâm Nhật Ngôn đã lang thang từng ấy thời gian, giống như một kẻ đã chết.<br><br>Trí nhớ hắn rất kém, hắn không thể nhớ thứ ánh sáng đầu tiên xuất hiện trước mắt. Nhưng hắn lại theo đuổi một hình bóng vô tình đi qua.",
-    img: "./assets/Chars/Lamnhatngon/lamnhatngon.png",
-    imgSource: "https://tensor.art/images/1073303916919160040?post_id=1073303905107988156&source_id=v1.QVLndiDCjNrHhNyp15kgIZc18GvoEOWpCvGCKxrTm2g",
-    webLink: "https://vennelwyn-del.github.io/Lam-nhat-ngon-rz/",
-    ggaiLink: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2210QfcSAJ_swSH0pOUGT91hQmvTms9EVdB%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  "name": "Lâm Nhật Ngôn",
+  "title": "𐚁. Nhà Trị liệu Tâm lý Lâm sàng · Khoa Tâm lý Lâm sàng, Bệnh viện Thụy Kim Thượng Hải.",
+  "type": "Character",
+  "creator": "Rz",
+  "tags": [
+    "#Character",
+    "#R18+",
+    "#Slowburn",
+    "#BL",
+    "#BG",
+    "#Char Top",
+    "#Romance",
+    "#Slice of life",
+    "#Niên thượng",
+    "#Healing",
+    "#Ngược"
+  ],
+  "lore": "Một kẻ không có quá khứ, lại càng không dám mơ tưởng đến tương lai. Viện mồ côi này là cái mầm nhỏ nhoi mà hắn nuôi dưỡng. Cho dù trong tuyệt vọng, hắn vẫn cố gắng tìm kiếm thứ ký ức mơ hồ. Giống như hạt bụi, đã lặng lẽ bị gió mang đi. Cuộc đời hắn nào có ánh sáng, ngay cả cái cây được hắn chăm đã lớn đến không thể nhận ra, cũng không thể che chắn cho hắn dù chỉ một chút.<br><br>Lâm Nhật Ngôn đã lang thang từng ấy thời gian, giống như một kẻ đã chết.<br><br>Trí nhớ hắn rất kém, hắn không thể nhớ thứ ánh sáng đầu tiên xuất hiện trước mắt. Nhưng hắn lại theo đuổi một hình bóng vô tình đi qua.",
+  "img": "./assets/Chars/Lamnhatngon/lamnhatngon.png",
+  "imgSource": "https://tensor.art/images/1073303916919160040?post_id=1073303905107988156&source_id=v1.QVLndiDCjNrHhNyp15kgIZc18GvoEOWpCvGCKxrTm2g",
+  "webLink": [
+    {
+      "label": "Web Char",
+      "url": "https://vennelwyn-del.github.io/Lam-nhat-ngon-rz/"
+    }
+  ],
+  "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2210QfcSAJ_swSH0pOUGT91hQmvTms9EVdB%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
   },
   {
   "name": "Elenor Valemont",
@@ -131,26 +245,41 @@ window.CHAR_LIST = [
   "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2217BDgAggdwthfYp4Y5WaTAhyV0SxcBxYI%22%5D,%22action%22:%22open%22,%22userId%22:%22107971835660775466235%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
   },
   {
-    name: "Lăng Mạc",
-    title: "𐚁. Đại thiếu gia nhà họ Lăng.",
-    type: "Character",
-    creator: "Rz",
-    tags: ["#Character", "#R18+", "#Slowburn", "#BL", "#User Top", "#Romance", "#Slice of life", "#Niên hạ", "#Thiếu gia thật/giả"],
-    lore: "“Đám người dưới lầu vẫn đang bận hỏi han cậu chuyện suốt hai mươi sáu năm qua... sao lại bỏ lên đây sớm thế?”<br><br>🚫🚫🚫 WARNING: Có yếu tố nsfw. Cố định BL. MẶC ĐỊNH CHAR LÀ BOT (THỤ). USER mặc định là TOP (CÔNG).<br><br>2 tuyến cốt truyện độc lập.<br><br>▸ Tuyến 1 (Thân phận cố định): Bạn là vị Thiếu gia thật (sinh sau Lăng Mạc 3–4 phút) được cha mẹ ruột của hắn nuôi lớn, nay bất ngờ trở về Lăng gia.<br><br>▸ Tuyến 2 (Thân phận tự do): Bạn mang thân phận tự chọn, vô tình bước vào cơn sóng ngầm giữa Đại thiếu gia Lăng Mạc (con giả) và Nhị thiếu gia mới tìm về Quý Triêu Dương (con ruột).",
-    img: "./assets/Chars/Langmac/langmac.png",
-    imgSource: "https://tensor.art/images/1013218067477491591?post_id=1013218058887556942&source_id=v1.tGoGkzvc_ATNCo0_K20oCrMV54Xyf4KerZlE3PCL9f0",
-    webLink: "https://vennelwyn-del.github.io/lang-mac-rz/",
-    ggaiLink: [
-      {
-        label: "Tuyến 1 · Thân phận cố định",
-        url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2212hTMxmswIhPkeF6BFTSSqebE4_G9O00k%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
-      },
-      {
-        label: "Tuyến 2 · Thân phận tự do",
-        url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221w_lk_xBwE6Ds6hngqMa8MVWlEhCJAR9u%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
-      }
-    ]
-  }
+  "name": "Lăng Mạc",
+  "title": "𐚁. Đại thiếu gia nhà họ Lăng.",
+  "type": "Character",
+  "creator": "Rz",
+  "tags": [
+    "#Character",
+    "#R18+",
+    "#Slowburn",
+    "#BL",
+    "#User Top",
+    "#Romance",
+    "#Slice of life",
+    "#Niên hạ",
+    "#Thiếu gia thật/giả"
+  ],
+  "lore": "“Đám người dưới lầu vẫn đang bận hỏi han cậu chuyện suốt hai mươi sáu năm qua... sao lại bỏ lên đây sớm thế?”<br><br>🚫🚫🚫 WARNING: Có yếu tố nsfw. Cố định BL. MẶC ĐỊNH CHAR LÀ BOT (THỤ). USER mặc định là TOP (CÔNG).<br><br>2 tuyến cốt truyện độc lập.<br><br>▸ Tuyến 1 (Thân phận cố định): Bạn là vị Thiếu gia thật (sinh sau Lăng Mạc 3–4 phút) được cha mẹ ruột của hắn nuôi lớn, nay bất ngờ trở về Lăng gia.<br><br>▸ Tuyến 2 (Thân phận tự do): Bạn mang thân phận tự chọn, vô tình bước vào cơn sóng ngầm giữa Đại thiếu gia Lăng Mạc (con giả) và Nhị thiếu gia mới tìm về Quý Triêu Dương (con ruột).",
+  "img": "./assets/Chars/Langmac/langmac.png",
+  "imgSource": "https://tensor.art/images/1013218067477491591?post_id=1013218058887556942&source_id=v1.tGoGkzvc_ATNCo0_K20oCrMV54Xyf4KerZlE3PCL9f0",
+  "webLink": [
+    {
+      "label": "Web Char",
+      "url": "https://vennelwyn-del.github.io/lang-mac-rz/"
+    }
+  ],
+  "ggaiLink": [
+    {
+      "label": "Tuyến 1 · Thân phận cố định",
+      "url": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2212hTMxmswIhPkeF6BFTSSqebE4_G9O00k%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+    },
+    {
+      "label": "Tuyến 2 · Thân phận tự do",
+      "url": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221w_lk_xBwE6Ds6hngqMa8MVWlEhCJAR9u%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+    }
+  ]
+}
 ];
 
 /* ============================================================================
