@@ -279,6 +279,37 @@ window.CHAR_LIST = [
       "url": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221w_lk_xBwE6Ds6hngqMa8MVWlEhCJAR9u%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
     }
   ]
+  },
+  {
+  "name": "⌞𝐃𝐮𝐬𝐤 𝐓𝐨 𝐃𝐚𝐰𝐧⌝",
+  "title": "𐚁. “𝓔𝓬𝓱𝓸𝓮𝓼 𝓸𝓯 𝓪 𝓶𝓲𝓵𝓵𝓮𝓷𝓷𝓲𝓾𝓶.”",
+  "type": "Open World",
+  "creator": "ysz",
+  "tags": [
+    "#Open world",
+    "#Giải mã",
+    "#Survival"
+  ],
+  "warning": "Có yếu tố phản địa đàng, bạo lực, phân hóa giai cấp, biến đổi sinh học, chợ đen, NSFW, … Người dưới 18 tuổi và người có tâm lý không vững vui lòng đừng chạm vào.",
+  "lore": "Đây là một dự án game VR thế giới mở vận hành theo các cơ chế:<br><br>⤷ Mọi giới hạn vật lý, trọng lượng hành trang, cùng các giác quan đều chân thực 100%.<br><br>⤷ Một mạng duy nhất, không có trụ hồi sinh. <br><br>⤷ Bản đồ giới hạn trong một lưu vực bán kính 25km (với một vài chi tiết nhỏ được tinh chỉnh riêng cho từng chế độ chơi).<br><br>⤷ Thế giới có ba tuyến thời gian, người chơi chọn 1 trong 3 để khởi đầu:<br><br>\t» Tuyến 1: Kỷ nguyên Tiền tận thế (Thế giới Biopunk, công nghệ sinh học phát triển mạnh mẽ, nhưng đi đôi với nó là sự phân hóa giai cấp nghiêm trọng). <br>\t» Tuyến 2: Kỷ nguyên Tận thế (Thế giới sinh tồn tận thế với dị năng giả, người biến dị, zombie và người thường). <br>\t» Tuyến 3: Kỷ nguyên Hậu tận thế (Thế giới Solarpunk, thiên nhiên được chữa lành, cư dân thân thiện, một nơi tươi đẹp thuần túy). <br><br>⤷ Có hai chế độ chơi như sau:<br><br>       » Ouroboros: Chế độ chơi có cốt truyện trọng tâm, tức là sẽ có nhiệm vụ cố định, có giới hạn thời gian (mặc định đếm ngược 30 ngày). Có cốt truyện ẩn và có kết cục ẩn. Nếu (×_×) trong quá trình chơi hoặc hết thời gian mà không hoàn thành nhiệm vụ thì sẽ bị tính là thất bại, và tuyến bạn đang chơi sẽ bị khóa xám. Nếu muốn chơi tiếp, bạn không thể chọn chơi lại tuyến đó mà phải chọn 1 trong 2 tuyến còn lại.<br><br>       » Chronos: Chế độ chơi không gò bó cốt truyện, không có nhiệm vụ cố định, là một open world thuần túy. Vì tính chất đặc thù của worldbuild nên vẫn có thời gian đếm ngược trước biến cố lớn ở các tuyến (trừ tuyến 3), nhưng người chơi được tự do chọn mốc thời gian khởi đầu và khi hết đếm ngược thì thế giới vẫn tiếp diễn sang giai đoạn mới chứ không bị tính là thất bại. Không có cốt truyện ẩn, không có kết cục ẩn. Trong chế độ này, khi người chơi (×_×) nhưng muốn chơi tiếp, bạn có thể khởi tạo lại nhân vật và chọn bất kỳ tuyến nào, không có tuyến nào bị khóa cả.<br><br>⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔<br><br>ᝰ. ysz hiện ra và nói: Tóm lại là nếu tình yêu muốn chơi open world thuần thì chọn Chronos, còn muốn giải mã plot ẩn thì chọn Ouroboros. Hai chế độ chơi dùng chung một bản đồ nhưng sẽ có vài chi tiết nhỏ khác nhau, chủ yếu do cách vận hành của hai bên khác nhau nên fix một tí để không xung đột logic thôi, chứ không có ẩn ý gì hết nha <br>( ˶˘ ³˘)♡ Cơ mà, bảo là hệ thống VR chớ thật ra không có VR lắm đâu.<br><br>⏔⏔⏔⏔⏔⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔⏔⏔⏔⏔⏔<br><br>𐚁. 𝐷𝐼𝑆𝐶𝐿𝐴𝐼𝑀𝐸𝑅: Toàn bộ bối cảnh, nhân vật, tổ chức, sự kiện lịch sử và hệ thống thế giới trong hồ sơ này hoàn toàn là sản phẩm hư cấu, được xây dựng duy nhất cho mục đích giải trí. Các khái niệm được nhắc đến trong tác phẩm chỉ là sự tìm hiểu khái quát ở bề nổi và được biến tấu để phục vụ cốt truyện giả tưởng. Nội dung tại đây hoàn toàn không mang tính học thuật hay chính xác về mặt khoa học thực tế, vui lòng không tham khảo.<br>",
+  "img": "./assets/OPW/dusktilldawn.png",
+  "imgSource": "",
+  "webLink": [
+    {
+      "label": "Cẩm nang",
+      "url": "https://sizh3ng.github.io/Neural-Archive/"
+    }
+  ],
+  "ggaiLink": [
+    {
+      "label": "Ouroboros",
+      "url": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221jc1JyQB3HZGIGl_kkUbZvGf2hl8dYzbJ%22%5D,%22action%22:%22open%22,%22userId%22:%22108452792634866728164%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+    },
+    {
+      "label": "Chronos",
+      "url": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221U_E5q8aMQC8gKLodFzH6Y9PNmy9Z7ru_%22%5D,%22action%22:%22open%22,%22userId%22:%22108452792634866728164%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+    }
+  ]
 }
 ];
 
