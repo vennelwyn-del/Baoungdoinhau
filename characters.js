@@ -310,6 +310,37 @@ window.CHAR_LIST = [
       "url": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221U_E5q8aMQC8gKLodFzH6Y9PNmy9Z7ru_%22%5D,%22action%22:%22open%22,%22userId%22:%22108452792634866728164%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
     }
   ]
+},
+{
+  "name": "Chu Thừa Lục v2.",
+  "title": "𐚁. Cận vệ trưởng · Bậc thầy Kiếm đạo, Võ quán Kiếm đạo Bán Sơn — Hồng Kông.",
+  "type": "Character",
+  "creator": "Rz",
+  "tags": [
+    "#Character",
+    "#User Top",
+    "#Slowburn",
+    "#R18+",
+    "#BL",
+    "#Niên hạ",
+    "#Đấu trí",
+    "#Warning",
+    "#Slice of life",
+    "#Mafia",
+    "#Hongkong",
+    "#Chủ tớ"
+  ],
+  "warning": "🚫🚫🚫 Có yếu tố nsfw (18+), 💀 người, buôn lậu,.... BL. MẶC ĐỊNH CHAR LÀ BOT (Thụ). USER mặc định Nam, 18–35 tuổi, TOP (Công). KHÔNG NÊN NGHE VOICE Ở NƠI CÔNG CỘNG.",
+  "lore": "Giữa những đêm mưa ẩm và lớp sương muối đặc quánh phủ kín Đỉnh Thái Bình, gia tộc của bạn là một thế lực hắc bang lâu đời tại Hồng Kông, nắm mạch máu rửa tiền xuyên qua hệ thống công ty vỏ bọc, tàu vận tải hàng hải và sòng bài ngầm.<br><br>Để qua mắt Tổ O cùng Ủy ban Chống Tham nhũng, gia tộc duy trì tấm bình phong là Võ quán Kiếm đạo ở Bán Sơn: phía trước là sàn gỗ thông sạch sẽ dạy học viên thường dân, sau cánh cửa khóa từ cách âm lại là nơi rèn cận vệ, thanh trừng nội bộ và cất giữ mật thất sổ sách.<br><br>Đứng sau lưng bạn nửa bước suốt nhiều năm là Chu Thừa Lục — người được đưa về đào tạo khắc nghiệt từ nhỏ, nay giữ chức Cận vệ trưởng kiêm bậc thầy Kiếm đạo phụ trách hậu sảnh võ quán. Dưới trướng hắn có phó đội cận vệ Trình Kiệt (A Kiệt) và bác sĩ chui Ôn Dữ quản lý phòng khám kín ở Trung Hoàn.<br><br>Hiện tại, Lão Gia bắt đầu thu hẹp việc lộ mặt nhưng cố tình chưa công bố người kế vị. Trong nhà là thế giằng co lạnh lẽo giữa bạn với phe Minh Khải (khối tài chính vỏ bọc) cùng Nhị Thúc (mảng bến cảng cũ). Ngoài rìa Cửu Long và Ma Cao, thủ lĩnh Hòa Hưng Xã là Tạ Chấn Đông (Đông Ca) luôn chực chờ giăng bẫy, còn Thanh tra Cao cấp Lý Kính Thâm bên Tổ O vẫn kiên nhẫn bám sát, chưa từng tin vào vỏ bọc sạch sẽ của võ quán.",
+  "img": "./assets/Chars/Chuthualuc/chuthualucv2",
+  "imgSource": "https://tensor.art/images/1073303916919160040?post_id=1073303905107988156&source_id=v1.tGoGkzvc_ATNCo0_K20oCrMV54Xyf4KerZlE3PCL9f0",
+  "webLink": [
+    {
+      "label": "Web char",
+      "url": "https://vennelwyn-del.github.io/chuthualuc-ver2-rz/"
+    }
+  ],
+  "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221tDdEt78jwMKjt1ymXHdIeHcb5wk7EUZS%22%5D,%22action%22:%22open%22,%22userId%22:%22114854970864132339618%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
 }
 ];
 
