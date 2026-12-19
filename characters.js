@@ -340,7 +340,7 @@ window.CHAR_LIST = [
       "url": "https://vennelwyn-del.github.io/chuthualuc-ver2-rz/"
     }
   ],
-  "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221tDdEt78jwMKjt1ymXHdIeHcb5wk7EUZS%22%5D,%22action%22:%22open%22,%22userId%22:%22114854970864132339618%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221J4mIV0etd67DenZAfTArnsGihzKSeI3t%22%5D,%22action%22:%22open%22,%22userId%22:%22114854970864132339618%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
 }
 ];
 
