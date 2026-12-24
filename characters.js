@@ -341,6 +341,34 @@ window.CHAR_LIST = [
     }
   ],
   "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221J4mIV0etd67DenZAfTArnsGihzKSeI3t%22%5D,%22action%22:%22open%22,%22userId%22:%22114854970864132339618%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+},
+{
+  "name": "Room 404",
+  "title": "𐚁. Ký túc xá Tầng 4 · Đại học Hà Nội 202x · OPW Sinh tồn.",
+  "type": "Open World",
+  "creator": "Rz",
+  "tags": [
+    "#Nhiều giới",
+    "#R18+",
+    "#Warning",
+    "#Học đường",
+    "#Horror",
+    "#Survival",
+    "#Tâm linh",
+    "#Hà Nội",
+    "#Giải mã"
+  ],
+  "warning": "🚫🚫🚫 WARNING: Kinh dị tâm linh – tâm lý, có yếu tố m/áu m/e, 💀 thật (Zero Plot Armor — User hoàn toàn có thể 💀, bị tính kế hoặc mắc kẹt vĩnh viễn). Đa tuyến BL / GL / BG. KHÔNG cảm hóa, KHÔNG yêu đương với vong. BẮT BUỘC USER 18+.",
+  "lore": "Phòng 404 nằm tít trên tầng bốn, ngay khúc cua cuối hành lang khu ký túc xá nữ.<br><br>Những tuần đầu năm nhất trôi qua chẳng có gì đáng kể. Tám đứa con gái xa nhà, tối đầu tiên dọn vào còn tắt bớt đèn, tụm lại kể chuyện ma cho quen mặt nhau. Thỉnh thoảng trong phòng cũng có đứa bị bóng đè hay mất ngủ giữa đêm, nhưng sinh viên thức khuya chuyện ấy bình thường, chẳng mấy ai để bụng. Cho đến hết tháng thứ hai, một đứa đột ngột thu dọn đồ đạc ra ngoài ở trọ, bỏ lại cái giường tầng trên sát cửa sổ trống không.<br><br>Chuyện chỉ bắt đầu lạ đi từ dạo ấy. Mới hai hôm trước thôi, giữa lúc cả đám đang nằm rôm rả chuyện trò, cả phòng bỗng lặng ngắt. Ngoài cánh cửa gỗ có tiếng cào sồn sột, rồi tiếng ai lần tay kéo mở khung cửa sổ từ phía bên ngoài tầng bốn, dai dẳng suốt hơn mười lăm phút. Năm người nằm im thít nghe rõ từng tiếng một. Thế nhưng ngay trong căn phòng chật hẹp ấy, lại có hai người chẳng hề nghe thấy lấy một tiếng động.<br><br>Đêm Noel 24/12, trời cuối năm trở lạnh. Trước giờ đóng cổng, bảy đứa rủ thêm sáu bạn nam bên tòa đối diện lén lên phòng tụ tập, tính khuya thì trải chiếu giữa lối đi cho đám con trai ngủ lại. Đèn tuýp trên trần tắt hết để khỏi hắt sáng ra hành lang, chỉ còn dây đèn nhấp nháy cạnh chiếc đèn học tỏa thứ ánh sáng vàng đục. Giữa hơi ấm chật chội của mười ba con người quây tròn trên chiếu, trò bốc thăm thử thách vừa mới bắt đầu.",
+  "img": "./assets/OPW/room404.png",
+  "imgSource": "https://chatgpt.com/",
+  "webLink": [
+    {
+      "label": "Web OPW",
+      "url": "https://vennelwyn-del.github.io/room404/"
+    }
+  ],
+  "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221zvs90VnJMQ6kjwKGjd3evXQM7xrxjdtY%22%5D,%22action%22:%22open%22,%22userId%22:%22114854970864132339618%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
 }
 ];
 
