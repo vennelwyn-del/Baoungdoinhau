@@ -98,7 +98,7 @@ window.CHAR_LIST = [
       "url": "https://vennelwyn-del.github.io/chuthualuc-rz/"
     }
   ],
-  "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221sQAgwyaGoz59klRbi0M-g6vkWl3eAH1v%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221pu61uKLdhz0MIjWXvldj1jPlxGHuXhm3%22%5D,%22action%22:%22open%22,%22userId%22:%22114854970864132339618%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
   },
   {
   "name": "Nhất Xuyên",
