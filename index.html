@@ -1966,6 +1966,33 @@
       outline: none;
     }
     body.light-mode .builder-code-out { background: #232730; color: #f7f7f9; }
+    .char-views-mini {
+      margin-top: 8px;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--c-light);
+      opacity: 0.85;
+    }
+    .site-views-badge {
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      color: var(--c-light);
+      opacity: 0.9;
+    }
+    .view-pill-top {
+      background: rgba(22, 25, 31, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #f7f7f9;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(8px);
+      cursor: default;
+    }
  </style>    
 </head>
 <body>
@@ -2104,6 +2131,7 @@
     <div class="archive-footer">
       <div class="footer-brand">BÁO ỨNG ĐỜI NHAU</div>
       <div class="footer-msg">Ôm ôm ngoan yêu tới với chúng tớ 𝜗𝜚</div>
+      <div class="site-views-badge">👁️ Lượt ghé thăm: <span id="siteViewCount">0</span></div>
     </div>
   </section>
   <section id="randomQuoteScreen" aria-labelledby="randomQuoteTitle">
@@ -2432,6 +2460,8 @@
        ========================================================================== */
     window.sessionLikes = new Set(JSON.parse(localStorage.getItem('baoUngLikedChars') || '[]'));
     window.heartsData = JSON.parse(localStorage.getItem('baoUngHearts')) || {};
+    window.viewsData = JSON.parse(localStorage.getItem('baoUngViews') || '{}');
+ window.viewedKeys = new Set(JSON.parse(localStorage.getItem('baoUngViewedKeys') || '[]'));
 
     const MY_CONFIG = {
       FIREBASE_URL: 'https://baoungdoinhau-default-rtdb.asia-southeast1.firebasedatabase.app',
@@ -2536,6 +2566,7 @@
 
     function enterArchiveFromLanding(x, y) {
       makeRipple(x, y);
+      recordUniqueView('__SITE__');
       const landing = document.getElementById('landingScreen');
       const archive = document.getElementById('archiveScreen');
       const appScroller = document.getElementById('appScroller');
@@ -2886,19 +2917,21 @@
       });
 
       filtered.forEach((char) => {
-        const card = document.createElement('div');
-        card.className = 'char-card show-anim';
-        let tagsHtml = (char.tags || []).slice(0,3).map(t => '<span>' + t + '</span>').join('');
-        card.innerHTML =
-          '<div class="char-img-box"><img src="' + char.img + '"></div>' +
-          '<div class="char-info-box">' +
-            '<h3 class="char-name-outer">' + char.name + '</h3>' +
-            '<div class="char-title-outer">“' + char.title + '”</div>' +
-            '<div class="char-tags-mini">' + tagsHtml + '</div>' +
-          '</div>';
-        card.onclick = () => openChar(char);
-        charGrid.appendChild(card);
-      });
+     const safeId = getSafeId(char.name);
+     const card = document.createElement('div');
+     card.className = 'char-card show-anim';
+     let tagsHtml = (char.tags || []).slice(0,3).map(t => '<span>' + t + '</span>').join('');
+     card.innerHTML =
+       '<div class="char-img-box"><img src="' + char.img + '"></div>' +
+       '<div class="char-info-box">' +
+         '<h3 class="char-name-outer">' + char.name + '</h3>' +
+         '<div class="char-title-outer">“' + char.title + '”</div>' +
+         '<div class="char-tags-mini">' + tagsHtml + '</div>' +
+         '<div class="char-views-mini">👁️ <span data-view-id="' + safeId + '">' + (window.viewsData[safeId] || 0) + '</span> lượt xem</div>' +
+       '</div>';
+     card.onclick = () => openChar(char);
+     charGrid.appendChild(card);
+    });
     }
     renderCharacters();
 
@@ -3782,6 +3815,7 @@
 
     function openChar(c) {
       const safeId = getSafeId(c.name);
+         recordUniqueView(safeId);
       const currentHearts = window.heartsData[safeId] || 0;
       const isSessionLiked = window.sessionLikes.has(safeId);
       const creatorDisp = Array.isArray(c.creator) ? c.creator.join(' × ') : c.creator;
@@ -3812,6 +3846,7 @@
         '<div class="block-avatar-overlay"></div>' +
 
         '<div class="modal-top-actions">' +
+                   '<span class="view-pill-top">👁️ <span data-view-id="' + safeId + '">' + (window.viewsData[safeId] || 0) + '</span></span>' +
             '<button class="heart-btn-top ' + (isSessionLiked ? 'liked' : '') + '" onclick="addHeart(\'' + safeId + '\', \'' + escapeJsSingle(c.creator) + '\', \'' + escapeJsSingle(c.name) + '\', event)">' +
                 'Rước về ♡ྀི <span id="count-' + safeId + '">' + currentHearts + '</span>' +
             '</button>' +
@@ -3900,6 +3935,60 @@
         } catch (e) {}
     }
     loadCloudHearts();
+    async function loadCloudViews() {
+      const fb = (MY_CONFIG.FIREBASE_URL || '').replace(/\/+$/, '');
+      if (!fb) return;
+      try {
+        const res = await fetch(fb + '/views/counts.json');
+        const data = await res.json();
+        if (data && typeof data === 'object') {
+          window.viewsData = data;
+          localStorage.setItem('baoUngViews', JSON.stringify(window.viewsData));
+          updateViewsUI();
+        }
+      } catch (e) {}
+    }
+
+    function updateViewsUI() {
+      const siteEl = document.getElementById('siteViewCount');
+      if (siteEl) siteEl.textContent = window.viewsData.__SITE__ || 0;
+
+      document.querySelectorAll('[data-view-id]').forEach(el => {
+        const id = el.getAttribute('data-view-id');
+        el.textContent = window.viewsData[id] || 0;
+      });
+    }
+
+    async function recordUniqueView(viewKey) {
+      if (!viewKey || window.viewedKeys.has(viewKey)) return;
+
+      window.viewedKeys.add(viewKey);
+      localStorage.setItem('baoUngViewedKeys', JSON.stringify([...window.viewedKeys]));
+
+      window.viewsData[viewKey] = (window.viewsData[viewKey] || 0) + 1;
+      localStorage.setItem('baoUngViews', JSON.stringify(window.viewsData));
+      updateViewsUI();
+
+      const fb = (MY_CONFIG.FIREBASE_URL || '').replace(/\/+$/, '');
+      if (fb) {
+        try {
+          const res = await fetch(fb + '/views/counts/' + encodeURIComponent(viewKey) + '.json', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ".sv": { "increment": 1 } })
+          });
+          const exactVal = await res.json();
+          if (typeof exactVal === 'number') {
+            window.viewsData[viewKey] = exactVal;
+            localStorage.setItem('baoUngViews', JSON.stringify(window.viewsData));
+            updateViewsUI();
+          }
+        } catch (e) {}
+      }
+    }
+
+    updateViewsUI();
+    loadCloudViews();
     setInterval(() => { if (sysCurrentUser) syncNotifsFromCloud(); }, 10000);
 
     /* ==========================================================================
