@@ -2446,8 +2446,8 @@
        ========================================================================== */
     window.sessionLikes = new Set(JSON.parse(localStorage.getItem('baoUngLikedChars') || '[]'));
     window.heartsData = JSON.parse(localStorage.getItem('baoUngHearts')) || {};
-    window.viewsData = JSON.parse(localStorage.getItem('baoUngViews') || '{}');
- window.viewedKeys = new Set(JSON.parse(localStorage.getItem('baoUngViewedKeys') || '[]'));
+    window.viewsData = JSON.parse(localStorage.getItem('baoUngViews_v2 ') || '{}');
+ window.viewedKeys = new Set(JSON.parse(localStorage.getItem('baoUngViewedKeys_v2') || '[]'));
 
     const MY_CONFIG = {
       FIREBASE_URL: 'https://baoungdoinhau-default-rtdb.asia-southeast1.firebasedatabase.app',
@@ -3930,7 +3930,7 @@
         const data = await res.json();
         if (data && typeof data === 'object') {
           window.viewsData = Object.assign({}, window.viewsData, data);
-          localStorage.setItem('baoUngViews', JSON.stringify(window.viewsData));
+          localStorage.setItem('baoUngViews_v2 ', JSON.stringify(window.viewsData));
           updateViewsUI();
         }
       } catch (e) {}
@@ -3966,10 +3966,10 @@
         if (!putRes.ok) return;
 
         window.viewedKeys.add(viewKey);
-        localStorage.setItem('baoUngViewedKeys', JSON.stringify([...window.viewedKeys]));
+        localStorage.setItem('baoUngViewedKeys_v2', JSON.stringify([...window.viewedKeys]));
 
         window.viewsData[viewKey] = nextVal;
-        localStorage.setItem('baoUngViews', JSON.stringify(window.viewsData));
+        localStorage.setItem('baoUngViews_v2 ', JSON.stringify(window.viewsData));
         updateViewsUI();
       } catch (e) {}
     }
