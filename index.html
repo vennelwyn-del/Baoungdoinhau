@@ -2070,9 +2070,7 @@
           <button class="mp-mini-next mp-icon-btn" id="mpNextBtn" title="Bài tiếp theo" aria-label="Bài tiếp theo">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><rect x="17" y="4" width="3" height="16"/></svg>
           </button>
-          <a href="#" target="_blank" rel="noopener noreferrer" class="mp-spotify-link" id="mpSpotifyLink" title="Mở trên Spotify" aria-label="Mở trên Spotify">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-          </a>
+          <button type="button" class="mp-icon-btn" id="mpMuteBtn" title="Bật / Tắt tiếng" aria-label="Bật hoặc tắt tiếng">🔊</button>
           <span class="mp-time" id="mpDurationTime">00:00</span>
         </div>
       </div>
@@ -2175,9 +2173,7 @@
           <button class="sp-tab-btn active" id="spTabDisc">Bài hát</button>
           <button class="sp-tab-btn" id="spTabList">Danh sách</button>
         </div>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="sp-top-icon-btn" id="spTopSpotifyBtn" title="Mở trên Spotify" style="color:#1db954; border-color: rgba(29,185,84,0.5);">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </a>
+        <button type="button" class="sp-top-icon-btn" id="spMuteBtn" title="Bật / Tắt tiếng" aria-label="Bật hoặc tắt tiếng">🔊</button>
       </div>
 
       <!-- TAB 1: ĐĨA NHẠC XANH LAM + SPOTIFY EMBED + ĐIỀU KHIỂN -->
@@ -2209,16 +2205,11 @@
             <div class="sp-track-title" id="spTitle">SALVATORE</div>
             <div class="sp-track-sub">
               <span id="spArtist">Lana Del Rey</span>
-              <span class="sp-badge" style="color:#1db954; border-color:rgba(29,185,84,0.5);">SPOTIFY</span>
+              <span class="sp-badge">MP3</span>
               <span class="sp-badge" id="spTrackCount">1 / 1</span>
             </div>
           </div>
           <button class="sp-like-btn" id="spLikeBtn" title="Yêu thích bài hát">♡</button>
-        </div>
-
-        <!-- KHUNG SPOTIFY EMBED CHÍNH THỨC -->
-        <div class="sp-embed-wrap" id="spEmbedWrap">
-          <div id="spEmbedHost"></div>
         </div>
 
         <div class="sp-progress-wrap">
@@ -2250,12 +2241,7 @@
         </div>
       </div>
 
-      <!-- TAB 2: DANH SÁCH & Ô DÁN LINK SPOTIFY -->
       <div class="sp-playlist-view" id="spViewList">
-        <div class="sp-paste-box">
-          <input type="text" id="spPasteInput" class="sp-paste-input" placeholder="https://open.spotify.com/playlist/4DU1rp1KuqGPZtnpPiAton?si=uRV0KGMvSbipkY5Q6Fph-w">
-          <button type="button" id="spPasteBtn" class="sp-paste-btn">Phát</button>
-        </div>
         <div class="sp-playlist-scroll" id="spPlaylistRows"></div>
       </div>
     </div>
@@ -2474,15 +2460,15 @@
           flowerImg: './assets/System/flower.png',
       },
 
-      /* 👉 MỤC 1B: DANH SÁCH SPOTIFY (CHỈ CẦN DÁN LINK open.spotify.com/track/... HOẶC playlist/... LÀ CHẠY)
-         - Bạn có thể viết gọn chỉ mỗi link: "https://open.spotify.com/track/..."
-         - Hoặc viết đủ { spotify: "...", title: "...", artist: "...", cover: "..." } */
+      /* 👉 MỤC 1B: DANH SÁCH MP3 (CHỈ CẦN DÁN LINK .mp3 LÀ CHẠY)
+         - Bạn có thể viết gọn chỉ mỗi link: "https://example.com/song.mp3"
+         - Hoặc viết đủ { src: "...", title: "...", artist: "...", cover: "..." } */
       playlist: [
         {
-          spotify: "assets/System/audio91.mp3",
-          title: "Báo ứng đời nhau",
-          artist: "Playlist tổng hợp",
-          cover: "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?q=80&w=500&auto=format&fit=crop"
+          src: "./assets/System/audio91.mp3",
+          title: "Alien Stage CURE",
+          artist: " AKUGETSU & Park Byeonghoon",
+          cover: "./assets/System/bgcenter.png"
         }
       ],
 
@@ -4039,8 +4025,8 @@
       requestAnimationFrame(anim);
     }
     anim();
-    /* ==========================================================================
-       ✦ TRÌNH PHÁT SPOTIFY EMBED + ĐĨA BẠC + GIAO DIỆN SETTING SPOTIFY ✦
+/* ==========================================================================
+       ✦ TRÌNH PHÁT NHẠC MP3 + ĐĨA BẠC + DANH SÁCH PHÁT ✦
        ========================================================================== */
     const vinylDisc = document.getElementById('vinylDisc'), vinylText = document.getElementById('vinylText');
     const mpPill = document.getElementById('musicPlayerPill');
@@ -4052,7 +4038,7 @@
     const mpPauseIcon = document.getElementById('mpPauseIcon');
     const mpPrevBtn = document.getElementById('mpPrevBtn');
     const mpNextBtn = document.getElementById('mpNextBtn');
-    const mpSpotifyLink = document.getElementById('mpSpotifyLink');
+    const mpMuteBtn = document.getElementById('mpMuteBtn');
     const mpCloseBtn = document.getElementById('mpCloseBtn');
     const mpSettingBtn = document.getElementById('mpSettingBtn');
     const mpLikeBtn = document.getElementById('mpLikeBtn');
@@ -4068,8 +4054,7 @@
     const spArtist = document.getElementById('spArtist');
     const spTrackCount = document.getElementById('spTrackCount');
     const spLikeBtn = document.getElementById('spLikeBtn');
-    const spTopSpotifyBtn = document.getElementById('spTopSpotifyBtn');
-    const spEmbedWrap = document.getElementById('spEmbedWrap');
+    const spMuteBtn = document.getElementById('spMuteBtn');
     const spSeekSlider = document.getElementById('spSeekSlider');
     const spCurrentTime = document.getElementById('spCurrentTime');
     const spDurationTime = document.getElementById('spDurationTime');
@@ -4086,104 +4071,45 @@
     const spViewDisc = document.getElementById('spViewDisc');
     const spViewList = document.getElementById('spViewList');
     const spPlaylistRows = document.getElementById('spPlaylistRows');
-    const spPasteInput = document.getElementById('spPasteInput');
-    const spPasteBtn = document.getElementById('spPasteBtn');
 
-    function parseSpotifyLink(input) {
-      if (!input) return null;
-      const str = String(input).trim();
-      const uriMatch = str.match(/^spotify:(track|playlist|album|episode|show):([a-zA-Z0-9]+)$/);
-      if (uriMatch) {
-        const type = uriMatch[1], id = uriMatch[2];
-        return {
-          type: type, id: id,
-          uri: 'spotify:' + type + ':' + id,
-          url: 'https://open.spotify.com/' + type + '/' + id,
-          embedUrl: 'https://open.spotify.com/embed/' + type + '/' + id + '?utm_source=generator&theme=0'
-        };
-      }
-      const urlMatch = str.match(/open\.spotify\.com\/(?:intl-[a-zA-Z-]+\/)?(track|playlist|album|episode|show)\/([a-zA-Z0-9]+)/);
-      if (urlMatch) {
-        const type = urlMatch[1], id = urlMatch[2];
-        return {
-          type: type, id: id,
-          uri: 'spotify:' + type + ':' + id,
-          url: 'https://open.spotify.com/' + type + '/' + id,
-          embedUrl: 'https://open.spotify.com/embed/' + type + '/' + id + '?utm_source=generator&theme=0'
-        };
-      }
-      return null;
-    }
+    const audioPlayer = new Audio();
+    audioPlayer.preload = 'metadata';
 
-    function normalizeTrackEntry(entry, idx) {
+    function normalizeMp3Entry(entry, idx) {
       if (typeof entry === 'string') {
-        const parsed = parseSpotifyLink(entry);
+        const cleanName = entry.split('/').pop().replace(/\.[^/.]+$/, '') || ('Track #' + (idx + 1));
         return {
-          spotify: parsed ? parsed.url : entry,
-          uri: parsed ? parsed.uri : '',
-          embedUrl: parsed ? parsed.embedUrl : '',
-          type: parsed ? parsed.type : 'track',
-          title: parsed ? ('Spotify ' + parsed.type + ' #' + (idx + 1)) : ('Track #' + (idx + 1)),
-          artist: 'Spotify',
-          cover: MY_CONFIG.ASSETS.cardImg,
-          needsMeta: Boolean(parsed)
+          src: entry,
+          title: cleanName,
+          artist: 'MP3 Audio',
+          cover: MY_CONFIG.ASSETS.cardImg
         };
       }
-      const rawUrl = entry.spotify || entry.url || entry.uri || '';
-      const parsed = parseSpotifyLink(rawUrl);
       return {
-        spotify: parsed ? parsed.url : rawUrl,
-        uri: parsed ? parsed.uri : '',
-        embedUrl: parsed ? parsed.embedUrl : '',
-        type: parsed ? parsed.type : 'track',
-        title: entry.title || (parsed ? ('Spotify ' + parsed.type + ' #' + (idx + 1)) : ('Track #' + (idx + 1))),
-        artist: entry.artist || 'Spotify',
-        cover: entry.cover || MY_CONFIG.ASSETS.cardImg,
-        needsMeta: Boolean(parsed && (!entry.title || !entry.cover))
+        src: entry.src || entry.url || entry.mp3 || '',
+        title: entry.title || ('Track #' + (idx + 1)),
+        artist: entry.artist || 'MP3 Audio',
+        cover: entry.cover || MY_CONFIG.ASSETS.cardImg
       };
     }
 
-    const savedCustomLinks = JSON.parse(localStorage.getItem('baoUngCustomSpotify') || '[]');
-    const rawPlaylist = [
-      ...((MY_CONFIG.playlist && MY_CONFIG.playlist.length > 0) ? MY_CONFIG.playlist : []),
-      ...savedCustomLinks
-    ];
+    const playlist = (MY_CONFIG.playlist || [])
+      .map((item, idx) => normalizeMp3Entry(item, idx))
+      .filter(t => t.src);
 
-    const playlist = rawPlaylist.length > 0
-      ? rawPlaylist.map((item, idx) => normalizeTrackEntry(item, idx))
-      : [normalizeTrackEntry("https://open.spotify.com/playlist/4DU1rp1KuqGPZtnpPiAton?si=8epMkTurSa66FpDs6eBrhw", 0)];
-
-    async function enrichSpotifyMeta(track) {
-      if (!track || !track.spotify || track._metaFetched) return;
-      track._metaFetched = true;
-      try {
-        const res = await fetch('https://open.spotify.com/oembed?url=' + encodeURIComponent(track.spotify));
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data.title && (!track.title || track.title.startsWith('Spotify '))) {
-          track.title = data.title;
-        }
-        if (data.thumbnail_url && (!track.cover || track.cover === MY_CONFIG.ASSETS.cardImg)) {
-          track.cover = data.thumbnail_url;
-        }
-        updatePlayerUI();
-      } catch (e) {}
+    if (playlist.length === 0) {
+      playlist.push({ src: '', title: 'Chưa có file MP3', artist: 'Hãy thêm link .mp3', cover: MY_CONFIG.ASSETS.cardImg });
     }
-
-    playlist.forEach(t => { if (t.needsMeta) enrichSpotifyMeta(t); });
 
     let currentTrackIdx = 0;
     let isP = false;
     let repeatMode = 'all';
-    let spController = null;
-    let spApiReady = false;
-    let spDurationMs = 0;
-    let spPositionMs = 0;
+    let isSeeking = false;
     let likedTracks = new Set(JSON.parse(localStorage.getItem('baoUngLikedTracks') || '[]'));
 
-    function formatAudioTime(ms) {
-      if (!isFinite(ms) || ms < 0) return "00:00";
-      const totalSec = Math.floor(ms / 1000);
+    function formatAudioTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '00:00';
+      const totalSec = Math.floor(sec);
       const m = Math.floor(totalSec / 60);
       const s = totalSec % 60;
       return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
@@ -4198,60 +4124,49 @@
     }
 
     function renderPlaylistRows() {
-      spPlaylistRows.innerHTML = playlist.map((t, i) => {
-        const spBtn = t.spotify
-          ? '<a href="' + t.spotify + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="mp-spotify-link" title="Mở trên Spotify"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>'
-          : '';
-        return (
-          '<div class="sp-song-row ' + (i === currentTrackIdx ? 'active' : '') + '" onclick="selectTrackFromList(' + i + ')">' +
-            '<img src="' + (t.cover || MY_CONFIG.ASSETS.cardImg) + '" onerror="this.src=MY_CONFIG.ASSETS.cardImg" class="sp-song-thumb">' +
-            '<div class="sp-song-meta">' +
-              '<div class="sp-song-name">' + (t.title || 'Spotify Track') + '</div>' +
-              '<div class="sp-song-artist">' + (t.artist || 'Spotify') + '</div>' +
-            '</div>' +
-            spBtn +
-          '</div>'
-        );
-      }).join('');
+      spPlaylistRows.innerHTML = playlist.map((t, i) =>
+        '<div class="sp-song-row ' + (i === currentTrackIdx ? 'active' : '') + '" onclick="selectTrackFromList(' + i + ')">' +
+          '<img src="' + (t.cover || MY_CONFIG.ASSETS.cardImg) + '" onerror="this.src=MY_CONFIG.ASSETS.cardImg" class="sp-song-thumb">' +
+          '<div class="sp-song-meta">' +
+            '<div class="sp-song-name">' + (t.title || 'MP3 Track') + '</div>' +
+            '<div class="sp-song-artist">' + (t.artist || 'MP3 Audio') + '</div>' +
+          '</div>' +
+          '<span style="font-size:0.75rem; opacity:0.65;">' + (i === currentTrackIdx && isP ? '▶' : '♪') + '</span>' +
+        '</div>'
+      ).join('');
     }
 
     window.selectTrackFromList = function(idx) {
-      loadSpotifyTrack(idx, true);
+      loadMp3Track(idx, true);
       switchPlayerTab('disc');
     };
 
     function updatePlayerUI() {
-      const track = playlist[currentTrackIdx];
+      const track = playlist[currentTrackIdx] || {};
       const coverUrl = track.cover || MY_CONFIG.ASSETS.cardImg;
 
-      mpTitle.textContent = track.title || "Spotify";
-      mpArtist.textContent = track.artist || "Spotify";
+      mpTitle.textContent = track.title || 'Chưa có bài hát';
+      mpArtist.textContent = track.artist || 'MP3 Audio';
       mpCoverImg.onerror = () => { mpCoverImg.src = MY_CONFIG.ASSETS.cardImg; };
       mpCoverImg.src = coverUrl;
 
-      spTitle.textContent = track.title || "Spotify";
-      spArtist.textContent = track.artist || "Spotify";
+      spTitle.textContent = track.title || 'Chưa có bài hát';
+      spArtist.textContent = track.artist || 'MP3 Audio';
       spTrackCount.textContent = (currentTrackIdx + 1) + ' / ' + playlist.length;
       spCoverImg.onerror = () => { spCoverImg.src = MY_CONFIG.ASSETS.cardImg; };
       spCoverImg.src = coverUrl;
       spBgImg.style.backgroundImage = "url('" + coverUrl + "')";
 
-      const hasSpotify = Boolean(track.spotify);
-      [mpSpotifyLink, spTopSpotifyBtn].forEach(el => {
-        if (hasSpotify) {
-          el.href = track.spotify;
-          el.classList.remove('disabled');
-        } else {
-          el.removeAttribute('href');
-          el.classList.add('disabled');
-        }
-      });
-
-      const isLiked = likedTracks.has(track.uri || track.title);
+      const trackKey = track.title + '_' + track.artist;
+      const isLiked = likedTracks.has(trackKey);
       spLikeBtn.classList.toggle('liked', isLiked);
       spLikeBtn.textContent = isLiked ? '♥' : '♡';
       mpLikeBtn.classList.toggle('liked', isLiked);
       mpLikeBtn.textContent = isLiked ? '♥' : '♡';
+
+      const muteIcon = audioPlayer.muted ? '🔇' : '🔊';
+      if (mpMuteBtn) mpMuteBtn.textContent = muteIcon;
+      if (spMuteBtn) spMuteBtn.textContent = muteIcon;
 
       spRepeatBtn.classList.toggle('active', repeatMode === 'one');
       spRepeatBtn.classList.toggle('repeat-one', repeatMode === 'one');
@@ -4259,7 +4174,7 @@
       vinylDisc.classList.toggle('spinning', isP);
       mpPill.classList.toggle('playing', isP);
       spModalBox.classList.toggle('playing', isP);
-      vinylText.textContent = isP ? "Đang Phát" : "Radio";
+      vinylText.textContent = isP ? 'Đang Phát' : 'Radio';
 
       mpPlayIcon.style.display = isP ? 'none' : 'block';
       mpPauseIcon.style.display = isP ? 'block' : 'none';
@@ -4269,48 +4184,76 @@
       renderPlaylistRows();
     }
 
-    function renderFallbackIframe(track) {
-      const host = document.getElementById('spEmbedHost');
-      if (!host || !track.embedUrl) return;
-      host.innerHTML = '<iframe src="' + track.embedUrl + '" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
-    }
-
-    function loadSpotifyTrack(idx, autoPlay = false) {
+    function loadMp3Track(idx, autoPlay = false) {
+      if (!playlist.length) return;
       currentTrackIdx = (idx + playlist.length) % playlist.length;
       const track = playlist[currentTrackIdx];
-      spPositionMs = 0;
-      spDurationMs = 0;
+
       spSeekSlider.value = 0;
-      spCurrentTime.textContent = "00:00";
-      spDurationTime.textContent = "00:00";
       mpSeekSlider.value = 0;
-      mpCurrentTime.textContent = "00:00";
-      mpDurationTime.textContent = "00:00";
+      spCurrentTime.textContent = '00:00';
+      mpCurrentTime.textContent = '00:00';
+      spDurationTime.textContent = '00:00';
+      mpDurationTime.textContent = '00:00';
 
-      if (track.needsMeta) enrichSpotifyMeta(track);
-
-      if (spController && track.uri) {
-        spController.loadUri(track.uri);
+      if (track.src) {
+        audioPlayer.src = track.src;
+        audioPlayer.load();
         if (autoPlay) {
-          setTimeout(() => { try { spController.play(); } catch (e) {} }, 250);
+          audioPlayer.play().catch(() => {});
         }
-      } else {
-        renderFallbackIframe(track);
       }
       updatePlayerUI();
     }
 
-    function toggleSpotifyPlay() {
-      if (spController) {
-        try {
-          spController.togglePlay();
-          return;
-        } catch (e) {}
+    function toggleMp3Play() {
+      const track = playlist[currentTrackIdx];
+      if (!track || !track.src) {
+        alert('Chưa có file MP3 trong danh sách!');
+        return;
       }
-      spEmbedWrap.classList.add('highlight');
-      setTimeout(() => spEmbedWrap.classList.remove('highlight'), 1000);
-      openFullPlayer();
+      if (!audioPlayer.src) {
+        audioPlayer.src = track.src;
+      }
+      if (audioPlayer.paused) {
+        audioPlayer.play().catch(() => {
+          alert('Không phát được file: ' + track.src + '. Hãy kiểm tra lại đường dẫn file MP3.');
+        });
+      } else {
+        audioPlayer.pause();
+      }
     }
+
+    audioPlayer.addEventListener('play', () => { isP = true; updatePlayerUI(); });
+    audioPlayer.addEventListener('pause', () => { isP = false; updatePlayerUI(); });
+
+    audioPlayer.addEventListener('loadedmetadata', () => {
+      const durStr = formatAudioTime(audioPlayer.duration);
+      spDurationTime.textContent = durStr;
+      mpDurationTime.textContent = durStr;
+    });
+
+    audioPlayer.addEventListener('timeupdate', () => {
+      if (isSeeking || !isFinite(audioPlayer.duration) || audioPlayer.duration <= 0) return;
+      const pct = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+      const curStr = formatAudioTime(audioPlayer.currentTime);
+      const durStr = formatAudioTime(audioPlayer.duration);
+      spSeekSlider.value = pct;
+      mpSeekSlider.value = pct;
+      spCurrentTime.textContent = curStr;
+      mpCurrentTime.textContent = curStr;
+      spDurationTime.textContent = durStr;
+      mpDurationTime.textContent = durStr;
+    });
+
+    audioPlayer.addEventListener('ended', () => {
+      if (repeatMode === 'one' || playlist.length === 1) {
+        audioPlayer.currentTime = 0;
+        audioPlayer.play().catch(() => {});
+      } else {
+        loadMp3Track(currentTrackIdx + 1, true);
+      }
+    });
 
     window.openFullPlayer = function() {
       mpPill.classList.remove('open');
@@ -4322,87 +4265,6 @@
       mpPill.classList.add('open');
     };
 
-    window.onSpotifyIframeApiReady = (IFrameAPI) => {
-      spApiReady = true;
-      const host = document.getElementById('spEmbedHost');
-      const firstTrack = playlist[currentTrackIdx];
-      if (!host || !firstTrack || !firstTrack.uri) return;
-
-      host.innerHTML = '';
-      IFrameAPI.createController(host, {
-        uri: firstTrack.uri,
-        width: '100%',
-        height: 152,
-        theme: 'dark'
-      }, (EmbedController) => {
-        spController = EmbedController;
-        EmbedController.addListener('playback_update', (e) => {
-          const data = e.data || {};
-          const wasPlaying = isP;
-          isP = !data.isPaused;
-          spPositionMs = data.position || 0;
-          spDurationMs = data.duration || 0;
-
-          if (spDurationMs > 0) {
-            const pct = (spPositionMs / spDurationMs) * 100;
-            const curStr = formatAudioTime(spPositionMs);
-            const durStr = formatAudioTime(spDurationMs);
-            spSeekSlider.value = pct;
-            spCurrentTime.textContent = curStr;
-            spDurationTime.textContent = durStr;
-            mpSeekSlider.value = pct;
-            mpCurrentTime.textContent = curStr;
-            mpDurationTime.textContent = durStr;
-
-            if (wasPlaying && data.isPaused && spPositionMs >= spDurationMs - 900) {
-              if (repeatMode === 'one' || playlist.length === 1) {
-                EmbedController.seek(0);
-                EmbedController.play();
-              } else {
-                loadSpotifyTrack(currentTrackIdx + 1, true);
-              }
-            }
-          }
-          updatePlayerUI();
-        });
-      });
-    };
-
-    (function loadSpotifyApiScript() {
-      const s = document.createElement('script');
-      s.src = 'https://open.spotify.com/embed/iframe-api/v1';
-      s.async = true;
-      document.body.appendChild(s);
-
-      setTimeout(() => {
-        if (!spApiReady && !spController) {
-          renderFallbackIframe(playlist[currentTrackIdx]);
-        }
-      }, 2500);
-    })();
-
-    function handlePasteSpotify() {
-      const val = spPasteInput.value.trim();
-      const parsed = parseSpotifyLink(val);
-      if (!parsed) {
-        alert("Link chưa đúng định dạng Spotify! Hãy dán link dạng https://open.spotify.com/track/... hoặc playlist/...");
-        return;
-      }
-      const newEntry = normalizeTrackEntry(parsed.url, playlist.length);
-      playlist.push(newEntry);
-      savedCustomLinks.push(parsed.url);
-      localStorage.setItem('baoUngCustomSpotify', JSON.stringify(savedCustomLinks));
-      spPasteInput.value = '';
-      enrichSpotifyMeta(newEntry);
-      loadSpotifyTrack(playlist.length - 1, true);
-      switchPlayerTab('disc');
-    }
-
-    spPasteBtn.addEventListener('click', handlePasteSpotify);
-    spPasteInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') handlePasteSpotify();
-    });
-
     document.getElementById('vinylPlayer').addEventListener('click', (e) => {
       e.stopPropagation();
       if (spModal.classList.contains('active')) {
@@ -4412,9 +4274,18 @@
       }
     });
 
-    [mpPlayBtn, spPlayBtn].forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); toggleSpotifyPlay(); }));
-    [mpPrevBtn, spPrevBtn].forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); loadSpotifyTrack(currentTrackIdx - 1, true); }));
-    [mpNextBtn, spNextBtn].forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); loadSpotifyTrack(currentTrackIdx + 1, true); }));
+    [mpPlayBtn, spPlayBtn].forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); toggleMp3Play(); }));
+    [mpPrevBtn, spPrevBtn].forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); loadMp3Track(currentTrackIdx - 1, true); }));
+    [mpNextBtn, spNextBtn].forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); loadMp3Track(currentTrackIdx + 1, true); }));
+
+    [mpMuteBtn, spMuteBtn].forEach(btn => {
+      if (!btn) return;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        audioPlayer.muted = !audioPlayer.muted;
+        updatePlayerUI();
+      });
+    });
 
     [document.getElementById('mpExpandFromDisc'), mpSettingBtn].forEach(el => {
       el.addEventListener('click', (e) => { e.stopPropagation(); openFullPlayer(); });
@@ -4436,7 +4307,7 @@
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const t = playlist[currentTrackIdx];
-        const key = t.uri || t.title;
+        const key = t.title + '_' + t.artist;
         if (likedTracks.has(key)) likedTracks.delete(key); else likedTracks.add(key);
         localStorage.setItem('baoUngLikedTracks', JSON.stringify([...likedTracks]));
         updatePlayerUI();
@@ -4446,18 +4317,27 @@
     [spSeekSlider, mpSeekSlider].forEach(slider => {
       slider.addEventListener('input', (e) => {
         e.stopPropagation();
+        isSeeking = true;
         const pct = parseFloat(e.target.value);
         spSeekSlider.value = pct;
         mpSeekSlider.value = pct;
-        if (spController && spDurationMs > 0) {
-          const targetSec = Math.floor(((pct / 100) * spDurationMs) / 1000);
-          spController.seek(targetSec);
+        if (isFinite(audioPlayer.duration) && audioPlayer.duration > 0) {
+          const previewTime = (pct / 100) * audioPlayer.duration;
+          spCurrentTime.textContent = formatAudioTime(previewTime);
+          mpCurrentTime.textContent = formatAudioTime(previewTime);
         }
+      });
+      slider.addEventListener('change', (e) => {
+        e.stopPropagation();
+        const pct = parseFloat(e.target.value);
+        if (isFinite(audioPlayer.duration) && audioPlayer.duration > 0) {
+          audioPlayer.currentTime = (pct / 100) * audioPlayer.duration;
+        }
+        isSeeking = false;
       });
     });
 
-    updatePlayerUI();
-
+    loadMp3Track(0, false);
     /* ==========================================================================
        ✦ GỢI Ý @TAG CREATOR KHI GÕ @ TRONG COMMENT ✦
        ========================================================================== */
