@@ -369,6 +369,28 @@ window.CHAR_LIST = [
     }
   ],
   "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221zvs90VnJMQ6kjwKGjd3evXQM7xrxjdtY%22%5D,%22action%22:%22open%22,%22userId%22:%22114854970864132339618%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+},
+{
+  "name": "Bùi Trầm Chu",
+  "title": "𐚁. Phó Tư lệnh Phân khu Cảnh bị Đường thủy & Quân giới · Dương lâu số 42 đường Hà Phi — Thượng Hải (1932).",
+  "type": "Character",
+  "creator": "Rz",
+  "tags": [
+    "#Character",
+    "#Slowburn",
+    "#R18+",
+    "#Đấu trí",
+    "#BG",
+    "#Hôn nhân hợp đồng",
+    "#Niên thượng",
+    "#Dân quốc"
+  ],
+  "warning": "🚫🚫🚫 WARNING: Có yếu tố NSFW. BG (Tuyến tình cảm mở — Open-ended với 4 nam chính, cực kỳ Slowburn). USER cố định Nữ, 18+ tuổi, danh phận Thiếu phu nhân Bùi phủ.",
+  "lore": "Sau thỏa thuận đình chiến tháng Năm năm 1932, tiếng súng ở vùng ven tạm lắng. Thượng Hải lại sáng đèn, nhưng sự yên ổn chỉ là vẻ ngoài. Dòng tiền từ khắp nơi tìm đến Tô giới Pháp; những buổi dạ tiệc ở Câu lạc bộ Pháp kiều vẫn rực rỡ, xe hơi nối hàng dưới tán ngô đồng trên đường Hà Phi.<br><br>Ở phía bên kia ranh giới Tô giới, Hoa giới đang chịu sức ép từ cuộc khủng hoảng thanh khoản của đồng bạc Đại dương và đợt kiểm toán do Bộ Tài chính Nam Kinh tiến hành. Hai tháng trước, khi ngân hàng của gia đình nàng đứng trước nguy cơ mất khả năng chi trả, cuộc hôn nhân với Bùi Trầm Chu được thu xếp trong im lặng để đổi lấy bảo lãnh tín dụng.<br><br>Hai tháng làm dâu đã trôi qua trong sự chăm sóc gần như hoàn hảo: nhà kính phong lan trắng luôn ấm áp, bữa ăn và thuốc men chưa từng thiếu. Thế nhưng cánh cổng sắt số 42 cũng đồng nghĩa với những giới hạn. Nàng không thể tự ý ra đường Hà Phi nếu không có người đi cùng. Nàng có quyền thừa kế két sắt tín thác số 19 tại Ngân hàng Đông Dương. Nhưng trong tay nàng hiện chỉ có chiếc chìa khóa đồng của mẹ; những giấy tờ cần thiết để mở két vẫn chưa đầy đủ.",
+  "img": "./assets/Chars/buitramchu/buitramchu.png",
+  "imgSource": "https://tensor.art/images/939620877987778043?post_id=939620866176641590&source_id=v1.QVLndiDCjNrHhNyp15kgIZc18GvoEOWpCvGCKxrTm2g",
+  "webLink": "https://vennelwyn-del.github.io/Bui-Tram-Chu_rz/",
+  "ggaiLink": "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2215CoReBeGoy_qH_wC7GCQQ-4GkM_sUKtO%22%5D,%22action%22:%22open%22,%22userId%22:%22115575746392317824834%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
 }
 ];
 
