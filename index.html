@@ -3926,9 +3926,10 @@
       if (!fb) return;
       try {
         const res = await fetch(fb + '/views/counts.json');
+        if (!res.ok) return;
         const data = await res.json();
         if (data && typeof data === 'object') {
-          window.viewsData = data;
+          window.viewsData = Object.assign({}, window.viewsData, data);
           localStorage.setItem('baoUngViews', JSON.stringify(window.viewsData));
           updateViewsUI();
         }
@@ -3948,29 +3949,29 @@
     async function recordUniqueView(viewKey) {
       if (!viewKey || window.viewedKeys.has(viewKey)) return;
 
-      window.viewedKeys.add(viewKey);
-      localStorage.setItem('baoUngViewedKeys', JSON.stringify([...window.viewedKeys]));
-
-      window.viewsData[viewKey] = (window.viewsData[viewKey] || 0) + 1;
-      localStorage.setItem('baoUngViews', JSON.stringify(window.viewsData));
-      updateViewsUI();
-
       const fb = (MY_CONFIG.FIREBASE_URL || '').replace(/\/+$/, '');
-      if (fb) {
-        try {
-          const res = await fetch(fb + '/views/counts/' + encodeURIComponent(viewKey) + '.json', {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ".sv": { "increment": 1 } })
-          });
-          const exactVal = await res.json();
-          if (typeof exactVal === 'number') {
-            window.viewsData[viewKey] = exactVal;
-            localStorage.setItem('baoUngViews', JSON.stringify(window.viewsData));
-            updateViewsUI();
-          }
-        } catch (e) {}
-      }
+      if (!fb) return;
+
+      try {
+        const r = await fetch(fb + '/views/counts/' + encodeURIComponent(viewKey) + '.json');
+        if (!r.ok) return;
+        const serverVal = await r.json();
+        const nextVal = (typeof serverVal === 'number' ? serverVal : 0) + 1;
+
+        const putRes = await fetch(fb + '/views/counts/' + encodeURIComponent(viewKey) + '.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(nextVal)
+        });
+        if (!putRes.ok) return;
+
+        window.viewedKeys.add(viewKey);
+        localStorage.setItem('baoUngViewedKeys', JSON.stringify([...window.viewedKeys]));
+
+        window.viewsData[viewKey] = nextVal;
+        localStorage.setItem('baoUngViews', JSON.stringify(window.viewsData));
+        updateViewsUI();
+      } catch (e) {}
     }
 
     updateViewsUI();
